@@ -49,6 +49,7 @@ class RideListing {
       canCancel = json['can_cancel'] as bool? ?? false,
       vehicle = json['vehicle_preference'] as String? ?? 'ANY',
       vehicleId = json['vehicle_id'] as String?,
+      pricePerSeat = (json['price_per_seat'] as num?)?.toDouble(),
       vehicleDetails = RideVehicleDetails.fromJson(json),
       authorRating = (json['author_rating'] as num?)?.toDouble(),
       authorRatingCount = (json['author_rating_count'] as num?)?.toInt() ?? 0,
@@ -67,6 +68,7 @@ class RideListing {
   final bool canCancel;
   final String vehicle;
   final String? vehicleId;
+  final double? pricePerSeat;
   final RideVehicleDetails? vehicleDetails;
   final double? authorRating;
   final int authorRatingCount;

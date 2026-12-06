@@ -62,18 +62,29 @@ public class RideMarketplace {
 
     @Transactional
     public UUID publish(UUID user, ListingInput input) {
+        validatePrice(input);
         var route = route(input);
         var vehicle = selectedVehicle(user, input);
         Kind kind = input.kind();
+        String priceColumn = kind == Kind.OFFER ? ", price_per_seat" : "";
+        String pricePlaceholder = kind == Kind.OFFER ? ", ?" : "";
+        Object[] parameters = kind == Kind.OFFER
+                ? new Object[] { user, route.originLabel(), route.destinationLabel(),
+                        route.origin().latitude(), route.origin().longitude(),
+                        route.destination().latitude(), route.destination().longitude(),
+                        input.departure(), input.seats(), input.vehicle().name(), input.notes(),
+                        input.pricePerSeat() }
+                : new Object[] { user, route.originLabel(), route.destinationLabel(),
+                        route.origin().latitude(), route.origin().longitude(),
+                        route.destination().latitude(), route.destination().longitude(),
+                        input.departure(), input.seats(), input.vehicle().name(), input.notes() };
         UUID id = jdbc.queryForObject("""
                 INSERT INTO %s (%s, origin_label, destination_label, origin_latitude, origin_longitude,
                     destination_latitude, destination_longitude, departure_time, %s,
-                    vehicle_preference, notes, marketplace)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, TRUE) RETURNING id
-                """.formatted(table(kind), owner(kind), seats(kind)), UUID.class, user,
-                route.originLabel(), route.destinationLabel(), route.origin().latitude(), route.origin().longitude(),
-                route.destination().latitude(), route.destination().longitude(),
-                input.departure(), input.seats(), input.vehicle().name(), input.notes());
+                    vehicle_preference, notes%s, marketplace)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?%s, TRUE) RETURNING id
+                """.formatted(table(kind), owner(kind), seats(kind), priceColumn, pricePlaceholder),
+                UUID.class, parameters);
         if (kind == Kind.OFFER) saveVehicle(id, input.vehicleId(), vehicle);
         return id;
     }
@@ -133,16 +144,36 @@ public class RideMarketplace {
             throw ApiException.conflict("STALE_LISTING", "Listing changed; reload it before editing");
         }
         var input = update.listing();
+        validatePrice(input);
         var route = route(input);
         var vehicle = selectedVehicle(user, input);
-        jdbc.update("""
-                UPDATE %s SET origin_label = ?, destination_label = ?, origin_latitude = ?, origin_longitude = ?,
-                    destination_latitude = ?, destination_longitude = ?, departure_time = ?, %s = ?,
-                    vehicle_preference = ?, notes = ?, updated_at = clock_timestamp() WHERE id = ?
-                """.formatted(table(kind), seats(kind)), route.originLabel(), route.destinationLabel(),
-                route.origin().latitude(), route.origin().longitude(), route.destination().latitude(),
-                route.destination().longitude(), input.departure(), input.seats(), input.vehicle().name(), input.notes(), id);
+        if (kind == Kind.OFFER) {
+            jdbc.update("""
+                    UPDATE %s SET origin_label = ?, destination_label = ?, origin_latitude = ?, origin_longitude = ?,
+                        destination_latitude = ?, destination_longitude = ?, departure_time = ?, %s = ?,
+                        vehicle_preference = ?, notes = ?, price_per_seat = ?, updated_at = clock_timestamp() WHERE id = ?
+                    """.formatted(table(kind), seats(kind)), route.originLabel(), route.destinationLabel(),
+                    route.origin().latitude(), route.origin().longitude(), route.destination().latitude(),
+                    route.destination().longitude(), input.departure(), input.seats(), input.vehicle().name(),
+                    input.notes(), input.pricePerSeat(), id);
+        } else {
+            jdbc.update("""
+                    UPDATE %s SET origin_label = ?, destination_label = ?, origin_latitude = ?, origin_longitude = ?,
+                        destination_latitude = ?, destination_longitude = ?, departure_time = ?, %s = ?,
+                        vehicle_preference = ?, notes = ?, updated_at = clock_timestamp() WHERE id = ?
+                    """.formatted(table(kind), seats(kind)), route.originLabel(), route.destinationLabel(),
+                    route.origin().latitude(), route.origin().longitude(), route.destination().latitude(),
+                    route.destination().longitude(), input.departure(), input.seats(), input.vehicle().name(),
+                    input.notes(), id);
+        }
         if (kind == Kind.OFFER) saveVehicle(id, input.vehicleId(), vehicle);
+    }
+
+    private void validatePrice(ListingInput input) {
+        if (input.kind() == Kind.OFFER
+                && (input.pricePerSeat() == null || input.pricePerSeat().signum() <= 0)) {
+            throw ApiException.badRequest("INVALID_PRICE", "Offer price must be greater than zero");
+        }
     }
 
     private void lockOwnedListing(UUID user, Kind kind, UUID id) {
@@ -162,13 +193,19 @@ public class RideMarketplace {
             return jdbc.queryForList(listingQuery(kind) + " AND r." + owner(kind) + " = ?" + filter
                     + " ORDER BY r.departure_time DESC, r.id LIMIT 100", user, user, user);
         }
-        return jdbc.queryForList(listingQuery(kind) + """
+        String excludeOwner = kind == Kind.OFFER ? " AND r." + owner(kind) + " <> ?" : "";
+        String sql = listingQuery(kind) + """
                 AND u.enabled AND r.status = ? AND r.departure_time > now()
                 AND r.%s > 0
                 AND NOT EXISTS (SELECT 1 FROM bookings b
                     WHERE b.ride_offer_id = r.id AND b.passenger_id = ? AND b.status = 'CONFIRMED')
+                %s
                 ORDER BY r.departure_time, r.id LIMIT 100
-                """.formatted(seats(kind)), user, user, openStatus(kind), user);
+                """.formatted(seats(kind), excludeOwner);
+        if (kind == Kind.OFFER) {
+            return jdbc.queryForList(sql, user, user, openStatus(kind), user, user);
+        }
+        return jdbc.queryForList(sql, user, user, openStatus(kind), user);
     }
 
     public Map<String, Object> listing(UUID user, Kind kind, UUID id) {
@@ -182,8 +219,8 @@ public class RideMarketplace {
 
     private String listingQuery(Kind kind) {
         String vehicleColumns = kind == Kind.OFFER
-                ? "r.vehicle_id, r.vehicle_brand, r.vehicle_model, r.vehicle_color,"
-                : "NULL::uuid AS vehicle_id, NULL::text AS vehicle_brand, NULL::text AS vehicle_model, NULL::text AS vehicle_color,";
+                ? "r.vehicle_id, r.vehicle_brand, r.vehicle_model, r.vehicle_color, r.price_per_seat,"
+                : "NULL::uuid AS vehicle_id, NULL::text AS vehicle_brand, NULL::text AS vehicle_model, NULL::text AS vehicle_color, NULL::numeric AS price_per_seat,";
         return """
                 SELECT r.id, u.full_name AS author, r.%1$s = ? AS own, r.%2$s AS seats,
                     %6$s

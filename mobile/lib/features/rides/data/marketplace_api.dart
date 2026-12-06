@@ -59,6 +59,7 @@ class MarketplaceApi {
     required int seats,
     required String vehicle,
     required String notes,
+    double? pricePerSeat,
     RideListing? editing,
     String? vehicleId,
   }) async {
@@ -76,6 +77,7 @@ class MarketplaceApi {
               vehicle,
               notes,
               vehicleId,
+              pricePerSeat,
             )
           : {
               'revision': editing.revision,
@@ -87,6 +89,7 @@ class MarketplaceApi {
                 vehicle,
                 notes,
                 vehicleId,
+                pricePerSeat,
               ),
             },
     );
@@ -100,6 +103,7 @@ class MarketplaceApi {
     String vehicle,
     String notes,
     String? vehicleId,
+    double? pricePerSeat,
   ) => {
     'kind': kind.name.toUpperCase(),
     'campus': trip.campus.name.toUpperCase(),
@@ -110,6 +114,7 @@ class MarketplaceApi {
     'vehicle': vehicle,
     'notes': notes,
     'vehicleId': ?vehicleId,
+    'pricePerSeat': ?pricePerSeat,
   };
 
   Future<void> cancelListing(RideListing listing) async {

@@ -28,7 +28,9 @@ public class RideMarketplaceController {
             @NotNull Kind kind, @NotNull Campus campus, @NotNull Boolean toCampus,
             @NotNull @Valid Point point, @NotNull @Future OffsetDateTime departure,
             @Min(1) @Max(4) int seats, @NotNull Vehicle vehicle, @Size(max = 500) String notes,
-            UUID vehicleId) {}
+            UUID vehicleId,
+            @DecimalMin("0.01") @DecimalMax("99999999.99")
+            @Digits(integer = 8, fraction = 2) java.math.BigDecimal pricePerSeat) {}
 
     public record ReviewInput(@Min(1) @Max(5) int score, @Size(max = 500) String comment) {}
     public record CostInput(@NotNull @DecimalMin("0.00") @DecimalMax("99999.99")

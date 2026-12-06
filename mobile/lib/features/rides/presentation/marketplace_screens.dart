@@ -26,11 +26,13 @@ class MarketplaceBoard extends ConsumerStatefulWidget {
   const MarketplaceBoard({
     required this.initialTab,
     this.initialHistory = false,
+    this.passengerMode = false,
     super.key,
   });
 
   final int initialTab;
   final bool initialHistory;
+  final bool passengerMode;
 
   @override
   ConsumerState<MarketplaceBoard> createState() => _MarketplaceBoardState();
@@ -40,6 +42,7 @@ class _MarketplaceBoardState extends ConsumerState<MarketplaceBoard> {
   late int _tab = widget.initialTab;
   late Future<List<Object>> _items = _load();
   bool _mine = false;
+  String? _acceptingListingId;
   late bool _history = widget.initialHistory;
 
   Future<List<Object>> _load() {
@@ -77,6 +80,46 @@ class _MarketplaceBoardState extends ConsumerState<MarketplaceBoard> {
     if (mounted) _reload();
   }
 
+  Future<void> _acceptOffer(RideListing listing) async {
+    setState(() => _acceptingListingId = listing.id);
+    try {
+      final booking = await ref.read(marketplaceApiProvider).accept(listing);
+      ref.invalidate(activeRidesProvider);
+      ref.invalidate(rideNoticesProvider);
+      if (!mounted) return;
+      final l = AppLocalizations.of(context);
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => AlertDialog(
+          icon: Icon(
+            Icons.check_circle,
+            size: 52,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          title: Text(l.tripBookingConfirmed),
+          content: Text(listing.author),
+          actions: [
+            FilledButton.icon(
+              onPressed: () => Navigator.pop(dialogContext),
+              icon: const Icon(Icons.near_me_outlined),
+              label: Text(l.tripFollow),
+            ),
+          ],
+        ),
+      );
+      if (mounted) context.pushReplacement(AppRoutes.acceptedRide(booking));
+    } catch (_) {
+      if (!mounted) return;
+      final l = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.acceptRideError)));
+      _reload();
+    } finally {
+      if (mounted) setState(() => _acceptingListingId = null);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -94,28 +137,29 @@ class _MarketplaceBoardState extends ConsumerState<MarketplaceBoard> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        SegmentedButton<int>(
-          expandedInsets: EdgeInsets.zero,
-          showSelectedIcon: false,
-          segments: [
-            for (final entry in [
-              l.rideRequests,
-              l.rideOffers,
-              l.myAcceptedRides,
-            ].asMap().entries)
-              ButtonSegment(
-                value: entry.key,
-                label: Text(
-                  entry.value,
-                  key: ValueKey('rides-tab-${entry.key}'),
-                  textAlign: TextAlign.center,
+        if (!widget.passengerMode)
+          SegmentedButton<int>(
+            expandedInsets: EdgeInsets.zero,
+            showSelectedIcon: false,
+            segments: [
+              for (final entry in [
+                l.rideRequests,
+                l.rideOffers,
+                l.myAcceptedRides,
+              ].asMap().entries)
+                ButtonSegment(
+                  value: entry.key,
+                  label: Text(
+                    entry.value,
+                    key: ValueKey('rides-tab-${entry.key}'),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-              ),
-          ],
-          selected: {_tab},
-          onSelectionChanged: (values) => _select(values.single),
-        ),
-        if (_tab < 2)
+            ],
+            selected: {_tab},
+            onSelectionChanged: (values) => _select(values.single),
+          ),
+        if (_tab < 2 && !widget.passengerMode)
           Align(
             alignment: Alignment.centerLeft,
             child: FilterChip(
@@ -139,7 +183,7 @@ class _MarketplaceBoardState extends ConsumerState<MarketplaceBoard> {
               _reload();
             },
           ),
-        if (_tab < 2)
+        if (_tab < 2 && !widget.passengerMode)
           PrimaryButton(
             label: _tab == 0 ? l.requestTitle : l.offerTitle,
             icon: Icons.add,
@@ -173,7 +217,7 @@ class _MarketplaceBoardState extends ConsumerState<MarketplaceBoard> {
                 ],
               );
             }
-            final promoted = _tab == 2
+            final promoted = _tab == 2 || widget.passengerMode
                 ? <AcceptedRide>[]
                 : active
                       .where((r) => _tab == 1 || r.requestId != null)
@@ -203,13 +247,36 @@ class _MarketplaceBoardState extends ConsumerState<MarketplaceBoard> {
               children: [
                 for (final item in items)
                   switch (item) {
-                    RideListing() => RideSummaryCard(
-                      path: item.path,
-                      author: item.author,
-                      seats: item.seats,
-                      status: rideStatusLabel(l, item.status),
-                      onTap: () =>
-                          _open(AppRoutes.listing(item.kind.name, item.id)),
+                    RideListing() => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        RideSummaryCard(
+                          path: item.path,
+                          author: item.author,
+                          seats: item.seats,
+                          vehicleDetails: item.vehicleDetails,
+                          showVehiclePhoto:
+                              widget.passengerMode &&
+                              item.kind == ListingKind.offer,
+                          pricePerSeat: item.kind == ListingKind.offer
+                              ? item.pricePerSeat
+                              : null,
+                          status: rideStatusLabel(l, item.status),
+                          onTap: () =>
+                              _open(AppRoutes.listing(item.kind.name, item.id)),
+                        ),
+                        if (widget.passengerMode) ...[
+                          const SizedBox(height: 8),
+                          PrimaryButton(
+                            label: l.acceptRide,
+                            isLoading: _acceptingListingId == item.id,
+                            onPressed:
+                                item.canAccept && _acceptingListingId == null
+                                ? () => _acceptOffer(item)
+                                : null,
+                          ),
+                        ],
+                      ],
                     ),
                     AcceptedRide() => RideSummaryCard(
                       path: item.path,
@@ -363,6 +430,10 @@ class _ListingDetailScreenState extends ConsumerState<ListingDetailScreen> {
               ),
               if (listing.vehicleDetails != null)
                 Text(listing.vehicleDetails!.label),
+              if (listing.pricePerSeat != null)
+                Text(
+                  'Prix proposé : ${listing.pricePerSeat!.toStringAsFixed(2)} DH / place',
+                ),
               if (listing.authorRating != null)
                 Row(
                   mainAxisSize: MainAxisSize.min,

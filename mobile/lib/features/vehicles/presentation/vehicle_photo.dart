@@ -5,10 +5,18 @@ import 'package:flutter/services.dart';
 
 /// Displays the photo recorded for a model in the bundled vehicle catalog.
 class VehiclePhoto extends StatelessWidget {
-  const VehiclePhoto({required this.brand, required this.model, super.key});
+  const VehiclePhoto({
+    required this.brand,
+    required this.model,
+    this.width = 72,
+    this.height = 52,
+    super.key,
+  });
 
   final String brand;
   final String model;
+  final double width;
+  final double height;
 
   static Future<Map<String, String>>? _photosFuture;
 
@@ -42,8 +50,8 @@ class VehiclePhoto extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: SizedBox(
-        width: 72,
-        height: 52,
+        width: width,
+        height: height,
         child: FutureBuilder<Map<String, String>>(
           future: _photos,
           builder: (context, snapshot) {

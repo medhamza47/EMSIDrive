@@ -106,7 +106,7 @@ class HomeScreen extends ConsumerWidget {
         imageAlignment: Alignment.center,
         flipImage: true,
         icon: Icons.people_alt_rounded,
-        onTap: () => context.go('${AppRoutes.rides}?tab=offers'),
+        onTap: () => context.go('${AppRoutes.rides}?tab=offers&passenger=true'),
       ),
       const SizedBox(height: 27),
       const _TrustCard(),

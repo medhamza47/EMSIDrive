@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../domain/marketplace_models.dart';
+import '../../vehicles/presentation/vehicle_photo.dart';
 
 import 'package:intl/intl.dart';
 
@@ -12,15 +13,21 @@ class RideSummaryCard extends StatelessWidget {
     required this.author,
     required this.onTap,
     this.seats,
+    this.pricePerSeat,
     this.activeStatus,
     this.status,
+    this.vehicleDetails,
+    this.showVehiclePhoto = false,
     super.key,
   });
   final RidePath path;
   final String author;
   final int? seats;
+  final double? pricePerSeat;
   final String? activeStatus;
   final String? status;
+  final RideVehicleDetails? vehicleDetails;
+  final bool showVehiclePhoto;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
@@ -59,7 +66,46 @@ class RideSummaryCard extends StatelessWidget {
               spacing: 14,
               children: [
                 if (status != null && activeStatus == null)
-                  Text(status!, style: theme.textTheme.labelLarge),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            status!,
+                            style: theme.textTheme.labelLarge,
+                          ),
+                        ),
+                      ),
+                      if (showVehiclePhoto) ...[
+                        const SizedBox(width: 10),
+                        if (vehicleDetails case final details?)
+                          VehiclePhoto(
+                            brand: details.brand,
+                            model: details.model,
+                            width: 92,
+                            height: 64,
+                          )
+                        else
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: ColoredBox(
+                              color: theme.colorScheme.surfaceContainerHigh,
+                              child: SizedBox(
+                                width: 92,
+                                height: 64,
+                                child: Icon(
+                                  Icons.directions_car_outlined,
+                                  color: theme.colorScheme.primary,
+                                  size: 32,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ],
+                  ),
                 if (activeStatus != null)
                   Row(
                     children: [
@@ -116,6 +162,16 @@ class RideSummaryCard extends StatelessWidget {
                           style: theme.textTheme.labelSmall,
                         ),
                       ),
+                    if (pricePerSeat != null) ...[
+                      const SizedBox(width: 6),
+                      Text(
+                        '${pricePerSeat!.toStringAsFixed(2)} DH',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
                 Row(

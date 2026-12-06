@@ -72,11 +72,15 @@ class VehicleBrandSelector extends StatelessWidget {
   const VehicleBrandSelector({
     required this.selectedBrand,
     required this.onChanged,
+    this.allowClear = true,
+    this.onModelSelected,
     super.key,
   });
 
   final String? selectedBrand;
   final ValueChanged<String?> onChanged;
+  final bool allowClear;
+  final ValueChanged<VehicleModel>? onModelSelected;
 
   Future<void> _openPicker(BuildContext context) async {
     await showModalBottomSheet<void>(
@@ -86,6 +90,7 @@ class VehicleBrandSelector extends StatelessWidget {
       showDragHandle: true,
       builder: (_) => _VehicleBrandPickerSheet(
         onBrandSelected: (brand) => onChanged(brand.name),
+        onModelSelected: onModelSelected,
       ),
     );
   }
@@ -128,11 +133,14 @@ class VehicleBrandSelector extends StatelessWidget {
               ],
               Expanded(
                 child: Text(
-                  selectedBrand ?? 'Toutes les marques',
+                  selectedBrand ??
+                      (allowClear
+                          ? 'Toutes les marques'
+                          : 'Choisir une marque'),
                   textAlign: TextAlign.start,
                 ),
               ),
-              if (selectedBrand != null)
+              if (selectedBrand != null && allowClear)
                 IconButton(
                   tooltip: 'Effacer la marque',
                   onPressed: () => onChanged(null),
@@ -150,9 +158,13 @@ class VehicleBrandSelector extends StatelessWidget {
 }
 
 class _VehicleBrandPickerSheet extends StatefulWidget {
-  const _VehicleBrandPickerSheet({required this.onBrandSelected});
+  const _VehicleBrandPickerSheet({
+    required this.onBrandSelected,
+    this.onModelSelected,
+  });
 
   final ValueChanged<VehicleBrand> onBrandSelected;
+  final ValueChanged<VehicleModel>? onModelSelected;
 
   @override
   State<_VehicleBrandPickerSheet> createState() =>
@@ -286,6 +298,15 @@ class _VehicleBrandPickerSheetState extends State<_VehicleBrandPickerSheet> {
                                       itemBuilder: (context, index) =>
                                           _VehicleModelTile(
                                             model: models[index],
+                                            onTap:
+                                                widget.onModelSelected == null
+                                                ? null
+                                                : () {
+                                                    widget.onModelSelected!(
+                                                      models[index],
+                                                    );
+                                                    Navigator.of(context).pop();
+                                                  },
                                           ),
                                     ),
                             ),
@@ -338,9 +359,10 @@ class _VehicleBrandPickerSheetState extends State<_VehicleBrandPickerSheet> {
 }
 
 class _VehicleModelTile extends StatelessWidget {
-  const _VehicleModelTile({required this.model});
+  const _VehicleModelTile({required this.model, this.onTap});
 
   final VehicleModel model;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -374,6 +396,8 @@ class _VehicleModelTile extends StatelessWidget {
         ),
       ),
       title: Text(model.name),
+      trailing: onTap == null ? null : const Icon(Icons.add_circle_outline),
+      onTap: onTap,
     );
   }
 }

@@ -11,7 +11,6 @@ import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/form_section.dart';
 import '../../profile/data/profile_repository_provider.dart';
 import '../../vehicles/data/vehicles_repository.dart';
-import '../../vehicles/presentation/vehicle_brand_selector.dart';
 import '../data/marketplace_api.dart';
 import '../domain/marketplace_models.dart';
 import '../domain/marrakech_trip.dart';
@@ -35,9 +34,10 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
   late TimeOfDay _time = TimeOfDay.fromDateTime(_initialDeparture);
   late int _vehicle = widget.isOffer ? 1 : 2;
   bool _touched = false;
+  String? _priceError;
+  double _priceDh = 0;
   int _seats = 1;
   String? _vehicleId;
-  String? _vehicleBrandFilter;
   EmsiCampus _campus = EmsiCampus.centre;
   CampusDirection _direction = CampusDirection.toCampus;
   LatLng? _cityPoint;
@@ -65,6 +65,7 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
       _vehicle = const ['MOTO', 'CAR', 'ANY'].indexOf(editing.vehicle);
       if (_vehicle < 0) _vehicle = 2;
       _notes.text = editing.notes ?? '';
+      _priceDh = editing.pricePerSeat ?? 0;
     }
   }
 
@@ -101,6 +102,11 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
 
   Future<void> _publish(LatLng cityPoint) async {
     final l = AppLocalizations.of(context);
+    if (widget.isOffer && _priceDh <= 0) {
+      _priceError = 'Le prix doit être supérieur à 0 DH.';
+      setState(() {});
+      return;
+    }
     final departure = DateTime(
       _date.year,
       _date.month,
@@ -128,6 +134,7 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
             seats: _seats,
             vehicle: const ['MOTO', 'CAR', 'ANY'][_vehicle],
             notes: _notes.text.trim(),
+            pricePerSeat: widget.isOffer ? _priceDh : null,
             editing: widget.editing,
             vehicleId: widget.isOffer ? _vehicleId : null,
           );
@@ -154,6 +161,10 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
       if (mounted) setState(() => _publishing = false);
     }
   }
+
+  String _priceLabel(double value) => value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toStringAsFixed(2);
 
   String _campusName(EmsiCampus campus, AppLocalizations l) => switch (campus) {
     EmsiCampus.targa => l.campusTarga,
@@ -200,13 +211,7 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
     final toCampus = _direction == CampusDirection.toCampus;
     final ownedVehicles = widget.isOffer ? ref.watch(vehiclesProvider) : null;
     final availableVehicles = ownedVehicles?.value
-        ?.where(
-          (vehicle) =>
-              (_vehicle != 1 || vehicle.type == 'CAR') &&
-              (_vehicleBrandFilter == null ||
-                  vehicle.brand.toLowerCase() ==
-                      _vehicleBrandFilter!.toLowerCase()),
-        )
+        ?.where((vehicle) => (_vehicle != 1 || vehicle.type == 'VOITURE'))
         .toList(growable: false);
     final selectedVehicles = ownedVehicles?.value?.where(
       (v) => v.id == _vehicleId,
@@ -358,9 +363,6 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
                               .firstOrNull;
                           if (vehicle != null) {
                             _vehicle = vehicle.type == 'MOTO' ? 0 : 1;
-                            _vehicleBrandFilter = vehicle.type == 'MOTO'
-                                ? null
-                                : vehicle.brand;
                             _seats = _vehicle == 0
                                 ? 1
                                 : _seats.clamp(1, vehicle.seats.clamp(1, 4));
@@ -373,44 +375,94 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
                 label: Text(l.vehiclesTitle),
               ),
             ],
-            Text(
-              l.vehiclePreference,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final (index, vehicle) in vehicles.indexed)
-                  ChoiceChip(
-                    label: Text(vehicle),
-                    selected: _vehicle == index,
-                    onSelected: selectedVehicle != null
-                        ? null
-                        : (_) => _edit(() {
-                            _vehicle = index;
-                            if (index == 0) _seats = 1;
-                          }),
+            if (widget.isOffer)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Prix proposé par place',
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
-              ],
-            ),
-            if (widget.isOffer && _vehicle == 1) ...[
-              VehicleBrandSelector(
-                selectedBrand: _vehicleBrandFilter,
-                onChanged: (brand) => _edit(() {
-                  _vehicleBrandFilter = brand;
-                  if (brand != null &&
-                      selectedVehicle?.brand.toLowerCase() !=
-                          brand.toLowerCase()) {
-                    _vehicleId = null;
-                  }
-                }),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: _priceError == null
+                            ? Theme.of(context).colorScheme.outline
+                            : Theme.of(context).colorScheme.error,
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      children: [
+                        IconButton.outlined(
+                          tooltip: 'Réduire de 5 DH',
+                          onPressed: _publishing || _priceDh <= 0
+                              ? null
+                              : () => setState(() {
+                                  _touched = true;
+                                  _priceDh = (_priceDh - 5)
+                                      .clamp(0, 99999995)
+                                      .toDouble();
+                                  _priceError = _priceDh <= 0
+                                      ? 'Le prix doit être supérieur à 0 DH.'
+                                      : null;
+                                }),
+                          icon: const Icon(Icons.remove),
+                        ),
+                        Expanded(
+                          child: Text(
+                            '${_priceLabel(_priceDh)} DH',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                        ),
+                        IconButton.outlined(
+                          tooltip: 'Augmenter de 5 DH',
+                          onPressed: _publishing || _priceDh >= 99999995
+                              ? null
+                              : () => setState(() {
+                                  _touched = true;
+                                  _priceDh += 5;
+                                  _priceError = null;
+                                }),
+                          icon: const Icon(Icons.add),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_priceError != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 12, top: 6),
+                      child: Text(
+                        _priceError!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ),
+                ],
+              )
+            else ...[
+              Text(
+                l.vehiclePreference,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
-              if (_vehicleBrandFilter != null &&
-                  availableVehicles?.isEmpty == true)
-                Text(
-                  'Aucune voiture de cette marque n’est enregistrée. Ajoutez-la dans « Mes véhicules ».',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final (index, vehicle) in vehicles.indexed)
+                    ChoiceChip(
+                      label: Text(vehicle),
+                      selected: _vehicle == index,
+                      onSelected: (_) => _edit(() {
+                        _vehicle = index;
+                        if (index == 0) _seats = 1;
+                      }),
+                    ),
+                ],
+              ),
             ],
             Text(l.seatCount, style: Theme.of(context).textTheme.titleSmall),
             Row(

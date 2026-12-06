@@ -188,8 +188,10 @@ GoRouter createAppRouter({
                 path: AppRoutes.rides,
                 builder: (_, state) => RidesScreen(
                   key: ValueKey(
-                    '${state.uri.queryParameters['tab']}-${state.uri.queryParameters['history']}',
+                    '${state.uri.queryParameters['tab']}-${state.uri.queryParameters['history']}-${state.uri.queryParameters['passenger']}',
                   ),
+                  passengerMode:
+                      state.uri.queryParameters['passenger'] == 'true',
                   initialHistory:
                       state.uri.queryParameters['history'] == 'true',
                   initialTab: state.uri.queryParameters['tab'] == 'requests'

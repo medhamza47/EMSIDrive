@@ -9,6 +9,7 @@ import '../../../shared/widgets/primary_button.dart';
 import '../../auth/data/session_id_provider.dart';
 import '../../profile/presentation/profile_edit_screen.dart';
 import '../data/vehicles_repository.dart';
+import 'vehicle_brand_selector.dart';
 import 'vehicle_photo.dart';
 
 class VehiclesScreen extends ConsumerStatefulWidget {
@@ -184,13 +185,17 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
   void initState() {
     super.initState();
     _session = ref.read(sessionIdProvider);
+    _selectedBrand = widget.vehicle?.type == 'MOTO'
+        ? null
+        : widget.vehicle?.brand;
   }
 
   final _form = GlobalKey<FormState>();
   late final _brand = TextEditingController(text: widget.vehicle?.brand);
   late final _model = TextEditingController(text: widget.vehicle?.model);
   late final _color = TextEditingController(text: widget.vehicle?.color);
-  late String _type = widget.vehicle?.type ?? 'VOITURE';
+  String? _selectedBrand;
+  late String _type = widget.vehicle?.type == 'MOTO' ? 'MOTO' : 'VOITURE';
   late int _seats = widget.vehicle?.seats ?? 4;
   bool _saving = false;
   String? _error;
@@ -282,15 +287,60 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
                       ? null
                       : (value) => setState(() => _type = value!),
                 ),
-                TextFormField(
-                  controller: _brand,
-                  enabled: !_saving,
-                  maxLength: 60,
-                  decoration: InputDecoration(labelText: l.vehiclesBrand),
-                  validator: (value) => value == null || value.trim().isEmpty
-                      ? l.vehiclesRequired
-                      : null,
-                ),
+                if (_type == 'VOITURE')
+                  FormField<String>(
+                    initialValue: _selectedBrand,
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? l.vehiclesRequired
+                        : null,
+                    builder: (field) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        VehicleBrandSelector(
+                          selectedBrand: _selectedBrand,
+                          allowClear: false,
+                          onModelSelected: (model) {
+                            setState(() {
+                              _selectedBrand = model.brand;
+                              _brand.text = model.brand;
+                              _model.text = model.name;
+                            });
+                            field.didChange(model.brand);
+                          },
+                          onChanged: _saving
+                              ? (_) {}
+                              : (brand) {
+                                  setState(() {
+                                    _selectedBrand = brand;
+                                    _brand.text = brand ?? '';
+                                    _model.clear();
+                                  });
+                                  field.didChange(brand);
+                                },
+                        ),
+                        if (field.hasError)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 12, top: 6),
+                            child: Text(
+                              field.errorText!,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  )
+                else
+                  TextFormField(
+                    controller: _brand,
+                    enabled: !_saving,
+                    maxLength: 60,
+                    decoration: InputDecoration(labelText: l.vehiclesBrand),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? l.vehiclesRequired
+                        : null,
+                  ),
                 TextFormField(
                   controller: _model,
                   enabled: !_saving,
