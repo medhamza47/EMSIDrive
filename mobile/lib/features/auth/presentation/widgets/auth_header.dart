@@ -25,10 +25,13 @@ class AuthHeader extends StatelessWidget {
       children: <Widget>[
         Center(
           child: Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.xl, bottom: AppSpacing.xl),
+            padding: const EdgeInsets.only(
+              top: AppSpacing.md,
+              bottom: AppSpacing.md,
+            ),
             child: Image.asset(
-              AppAssets.logoFor(theme.brightness),
-              width: 220,
+              AppAssets.logo,
+              width: 200,
               fit: BoxFit.contain,
               semanticLabel: title,
             ),

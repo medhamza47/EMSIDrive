@@ -5,6 +5,10 @@ import 'dart:ui' show Brightness;
 /// Centralized so a renamed file only breaks one line and widgets never embed
 /// string literals.
 abstract final class AppAssets {
+  /// Marrakech illustration used behind the login form.
+  static const String loginBackground =
+      'assets/images/Fond minimaliste marocain avec route courbe.png';
+
   /// EMSIDrive wordmark on a transparent background, for the light theme.
   static const String logo = 'assets/images/logo.png';
 

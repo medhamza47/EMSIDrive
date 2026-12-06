@@ -364,11 +364,22 @@ class _ListingDetailScreenState extends ConsumerState<ListingDetailScreen> {
               if (listing.vehicleDetails != null)
                 Text(listing.vehicleDetails!.label),
               if (listing.authorRating != null)
-                Text(
-                  l.tripRatingLabel(
-                    listing.authorRating!.toStringAsFixed(1),
-                    listing.authorRatingCount,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.star_rounded,
+                      size: 18,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      l.tripRatingLabel(
+                        listing.authorRating!.toStringAsFixed(1),
+                        listing.authorRatingCount,
+                      ),
+                    ),
+                  ],
                 ),
               if (listing.notes case final notes? when notes.isNotEmpty)
                 Text(notes),

@@ -8,6 +8,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_text_field.dart';
 import '../../../shared/widgets/primary_button.dart';
+import 'widgets/auth_page_frame.dart';
 import '../data/auth_repository_provider.dart';
 import '../data/dto/auth_requests.dart';
 import 'auth_error_presenter.dart';
@@ -31,10 +32,12 @@ class RegisterScreen extends ConsumerStatefulWidget {
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _fullNameController = TextEditingController();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmationController = TextEditingController();
 
   bool _submitted = false;
   bool _sending = false;
@@ -43,14 +46,17 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   @override
   void dispose() {
-    _fullNameController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
     _passwordController.dispose();
+    _confirmationController.dispose();
     super.dispose();
   }
 
-  AuthValidators get _validators => AuthValidators(AppLocalizations.of(context));
+  AuthValidators get _validators =>
+      AuthValidators(AppLocalizations.of(context));
 
   void _clearServerErrors() {
     if (_serverErrors.isEmpty && _bannerMessage == null) {
@@ -78,7 +84,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final form = RegisterRequestDto(
       email: _emailController.text.trim(),
       password: _passwordController.text,
-      fullName: _fullNameController.text.trim(),
+      fullName:
+          '${_firstNameController.text.trim()} ${_lastNameController.text.trim()}',
       phoneNumber: phone.isEmpty ? null : phone,
     );
     setState(() => _sending = true);
@@ -106,129 +113,142 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: _sending
-              ? null
-              : () {
-                  if (context.canPop()) {
-                    context.pop();
-                  } else {
-                    context.go(AppRoutes.login);
-                  }
-                },
-          icon: const Icon(Icons.arrow_back),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-        ),
-      ),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.pageHorizontal,
-              vertical: AppSpacing.pageVertical,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: AutofillGroup(
-                child: Form(
-                  key: _formKey,
-                  autovalidateMode: _submitted
-                      ? AutovalidateMode.onUserInteraction
-                      : AutovalidateMode.disabled,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      AuthHeader(
-                        title: l10n.registerTitle,
-                        subtitle: l10n.registerSubtitle,
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      AppTextField(
-                        label: l10n.fullNameLabel,
-                        controller: _fullNameController,
-                        hint: l10n.fullNameHint,
-                        prefixIcon: Icons.person_outline,
-                        textInputAction: TextInputAction.next,
-                        textCapitalization: TextCapitalization.words,
-                        autofillHints: const <String>[AutofillHints.name],
-                        validator: _validators.fullName,
-                        errorText: _serverErrors['fullName'],
-                        onChanged: (_) => _clearServerErrors(),
-                        onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      AppTextField(
-                        label: l10n.emailLabel,
-                        controller: _emailController,
-                        hint: l10n.emailHint,
-                        prefixIcon: Icons.alternate_email,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        autofillHints: const <String>[AutofillHints.email],
-                        validator: _validators.email,
-                        errorText: _serverErrors['email'],
-                        onChanged: (_) => _clearServerErrors(),
-                        onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      AppTextField(
-                        label: l10n.phoneNumberLabel,
-                        controller: _phoneController,
-                        hint: l10n.phoneNumberHint,
-                        prefixIcon: Icons.phone_outlined,
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.next,
-                        autofillHints: const <String>[AutofillHints.telephoneNumber],
-                        validator: _validators.phoneNumber,
-                        errorText: _serverErrors['phoneNumber'],
-                        onChanged: (_) => _clearServerErrors(),
-                        onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      AppTextField(
-                        label: l10n.passwordLabel,
-                        controller: _passwordController,
-                        hint: l10n.passwordHelper,
-                        obscureText: true,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const <String>[AutofillHints.newPassword],
-                        validator: _validators.registerPassword,
-                        errorText: _serverErrors['password'],
-                        onChanged: (_) => _clearServerErrors(),
-                        onFieldSubmitted: (_) => _submit(),
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      if (_bannerMessage case final message?) ...<Widget>[
-                        AuthErrorBanner(message: message),
-                        const SizedBox(height: AppSpacing.lg),
-                      ],
-                      PrimaryButton(
-                        label: l10n.registerSubmitLabel,
-                        expanded: true,
-                        isLoading: _sending,
-                        onPressed: _submit,
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      AuthFooterLink(
-                        prompt: l10n.registerHasAccountPrompt,
-                        action: l10n.loginLinkLabel,
-                        onPressed: _sending
-                            ? null
-                            : () {
-                                if (context.canPop()) {
-                                  context.pop();
-                                } else {
-                                  context.go(AppRoutes.login);
-                                }
-                              },
-                      ),
-                    ],
-                  ),
-                ),
+    return AuthPageFrame(
+      showBackButton: true,
+      isBusy: _sending,
+      onBack: () {
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutes.login);
+        }
+      },
+      child: AutofillGroup(
+        child: Form(
+          key: _formKey,
+          autovalidateMode: _submitted
+              ? AutovalidateMode.onUserInteraction
+              : AutovalidateMode.disabled,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              AuthHeader(
+                title: l10n.registerTitle,
+                subtitle: l10n.registerSubtitle,
               ),
-            ),
+              const SizedBox(height: AppSpacing.xl),
+              AppTextField(
+                label: l10n.firstNameLabel,
+                controller: _firstNameController,
+                hint: l10n.firstNameHint,
+                prefixIcon: Icons.person_outline,
+                textInputAction: TextInputAction.next,
+                textCapitalization: TextCapitalization.words,
+                autofillHints: const <String>[AutofillHints.name],
+                validator: _validators.fullName,
+                onChanged: (_) => _clearServerErrors(),
+                onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AppTextField(
+                label: l10n.lastNameLabel,
+                controller: _lastNameController,
+                hint: l10n.lastNameHint,
+                prefixIcon: Icons.badge_outlined,
+                textInputAction: TextInputAction.next,
+                textCapitalization: TextCapitalization.words,
+                validator: (value) {
+                  final requiredError = _validators.fullName(value);
+                  if (requiredError != null) return requiredError;
+                  return _validators.fullName(
+                    '${_firstNameController.text.trim()} ${_lastNameController.text.trim()}',
+                  );
+                },
+                errorText: _serverErrors['fullName'],
+                onChanged: (_) => _clearServerErrors(),
+                onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AppTextField(
+                label: l10n.emailLabel,
+                controller: _emailController,
+                hint: l10n.emailHint,
+                prefixIcon: Icons.alternate_email,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                autofillHints: const <String>[AutofillHints.email],
+                validator: _validators.email,
+                errorText: _serverErrors['email'],
+                onChanged: (_) => _clearServerErrors(),
+                onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AppTextField(
+                label: l10n.phoneNumberLabel,
+                controller: _phoneController,
+                hint: l10n.phoneNumberHint,
+                prefixIcon: Icons.phone_outlined,
+                keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.next,
+                autofillHints: const <String>[AutofillHints.telephoneNumber],
+                validator: _validators.phoneNumber,
+                errorText: _serverErrors['phoneNumber'],
+                onChanged: (_) => _clearServerErrors(),
+                onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AppTextField(
+                label: l10n.passwordLabel,
+                controller: _passwordController,
+                hint: l10n.passwordHelper,
+                prefixIcon: Icons.lock_outline,
+                obscureText: true,
+                textInputAction: TextInputAction.next,
+                autofillHints: const <String>[AutofillHints.newPassword],
+                validator: _validators.registerPassword,
+                errorText: _serverErrors['password'],
+                onChanged: (_) => _clearServerErrors(),
+                onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              AppTextField(
+                label: l10n.confirmPasswordLabel,
+                controller: _confirmationController,
+                prefixIcon: Icons.lock_outline,
+                obscureText: true,
+                textInputAction: TextInputAction.done,
+                validator: _validators.passwordConfirmation(
+                  () => _passwordController.text,
+                ),
+                onChanged: (_) => _clearServerErrors(),
+                onFieldSubmitted: (_) => _submit(),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              if (_bannerMessage case final message?) ...<Widget>[
+                AuthErrorBanner(message: message),
+                const SizedBox(height: AppSpacing.lg),
+              ],
+              PrimaryButton(
+                label: l10n.registerSubmitLabel,
+                expanded: true,
+                isLoading: _sending,
+                onPressed: _submit,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              AuthFooterLink(
+                prompt: l10n.registerHasAccountPrompt,
+                action: l10n.loginLinkLabel,
+                onPressed: _sending
+                    ? null
+                    : () {
+                        if (context.canPop()) {
+                          context.pop();
+                        } else {
+                          context.go(AppRoutes.login);
+                        }
+                      },
+              ),
+            ],
           ),
         ),
       ),

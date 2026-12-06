@@ -223,13 +223,13 @@ abstract class AppLocalizations {
   /// Title of the forgot password screen
   ///
   /// In fr, this message translates to:
-  /// **'Mot de passe oublié'**
+  /// **'Mot de passe oublié ?'**
   String get forgotPasswordTitle;
 
   /// Explanation under the forgot password title
   ///
   /// In fr, this message translates to:
-  /// **'Saisissez votre adresse EMSI. Nous vous enverrons un code à 6 chiffres pour choisir un nouveau mot de passe.'**
+  /// **'Entrez votre adresse email étudiant pour recevoir un code de réinitialisation.'**
   String get forgotPasswordSubtitle;
 
   /// Button sending the reset code
@@ -237,6 +237,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyer le code'**
   String get forgotPasswordSubmitLabel;
+
+  /// Link returning from an authentication step to login
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la connexion'**
+  String get backToLoginLabel;
 
   /// Title of the reset password screen
   ///
@@ -343,13 +349,13 @@ abstract class AppLocalizations {
   /// Title of the register screen
   ///
   /// In fr, this message translates to:
-  /// **'Inscription'**
+  /// **'Créer un compte'**
   String get registerTitle;
 
   /// Subtitle of the register screen
   ///
   /// In fr, this message translates to:
-  /// **'Créez votre compte avec votre email étudiant EMSI.'**
+  /// **'Rejoignez la communauté EMSI Marrakech.'**
   String get registerSubtitle;
 
   /// Label of the full name field
@@ -363,6 +369,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Yassine El Amrani'**
   String get fullNameHint;
+
+  /// First name field on the student registration screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom'**
+  String get firstNameLabel;
+
+  /// First name placeholder on the student registration screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Ali'**
+  String get firstNameHint;
+
+  /// Last name field on the student registration screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get lastNameLabel;
+
+  /// Last name placeholder on the student registration screen
+  ///
+  /// In fr, this message translates to:
+  /// **'Mahraoui'**
+  String get lastNameHint;
 
   /// Label of the optional phone number field
   ///
@@ -415,7 +445,7 @@ abstract class AppLocalizations {
   /// Title of the email confirmation screen shown during registration
   ///
   /// In fr, this message translates to:
-  /// **'Vérifiez votre e-mail'**
+  /// **'Vérifiez votre adresse email'**
   String get verifyEmailTitle;
 
   /// Explanation under the email confirmation title
@@ -427,7 +457,7 @@ abstract class AppLocalizations {
   /// Button creating the account with the emailed code
   ///
   /// In fr, this message translates to:
-  /// **'Confirmer et créer mon compte'**
+  /// **'Continuer'**
   String get verifyEmailSubmitLabel;
 
   /// Link going back to the registration form
@@ -541,7 +571,7 @@ abstract class AppLocalizations {
   /// Greeting prefix shown above the student first name on the home screen
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour'**
+  /// **'Bonjour,'**
   String get homeGreeting;
 
   /// Title of the home action leading to the ride search
@@ -565,7 +595,7 @@ abstract class AppLocalizations {
   /// Subtitle of the home action leading to publishing a ride
   ///
   /// In fr, this message translates to:
-  /// **'Une place à partager ?'**
+  /// **'Partagez votre trajet avec d\'autres étudiants.'**
   String get homeOfferRideSubtitle;
 
   /// Title of the upcoming trips section on the home screen
@@ -2737,7 +2767,7 @@ abstract class AppLocalizations {
   /// No description provided for @homePlanSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Mes horaires, mes trajets.'**
+  /// **'Consultez vos trajets et réservations.'**
   String get homePlanSubtitle;
 
   /// No description provided for @homeSeeAll.
@@ -3619,7 +3649,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripRatingLabel.
   ///
   /// In fr, this message translates to:
-  /// **'★ {rating}/5 · {count} avis'**
+  /// **'{rating}/5 · {count} avis'**
   String tripRatingLabel(String rating, int count);
 
   /// No description provided for @tripSummaryTitle.

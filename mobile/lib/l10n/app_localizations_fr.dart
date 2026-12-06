@@ -76,14 +76,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get forgotPasswordLabel => 'Mot de passe oublié ?';
 
   @override
-  String get forgotPasswordTitle => 'Mot de passe oublié';
+  String get forgotPasswordTitle => 'Mot de passe oublié ?';
 
   @override
   String get forgotPasswordSubtitle =>
-      'Saisissez votre adresse EMSI. Nous vous enverrons un code à 6 chiffres pour choisir un nouveau mot de passe.';
+      'Entrez votre adresse email étudiant pour recevoir un code de réinitialisation.';
 
   @override
   String get forgotPasswordSubmitLabel => 'Envoyer le code';
+
+  @override
+  String get backToLoginLabel => 'Retour à la connexion';
 
   @override
   String get resetPasswordTitle => 'Nouveau mot de passe';
@@ -146,17 +149,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loginNoAccountPrompt => 'Pas encore de compte ?';
 
   @override
-  String get registerTitle => 'Inscription';
+  String get registerTitle => 'Créer un compte';
 
   @override
-  String get registerSubtitle =>
-      'Créez votre compte avec votre email étudiant EMSI.';
+  String get registerSubtitle => 'Rejoignez la communauté EMSI Marrakech.';
 
   @override
   String get fullNameLabel => 'Nom complet';
 
   @override
   String get fullNameHint => 'Yassine El Amrani';
+
+  @override
+  String get firstNameLabel => 'Prénom';
+
+  @override
+  String get firstNameHint => 'Ali';
+
+  @override
+  String get lastNameLabel => 'Nom';
+
+  @override
+  String get lastNameHint => 'Mahraoui';
 
   @override
   String get phoneNumberLabel => 'Téléphone (optionnel)';
@@ -184,7 +198,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre compte a été créé. Bienvenue sur EMSIDrive !';
 
   @override
-  String get verifyEmailTitle => 'Vérifiez votre e-mail';
+  String get verifyEmailTitle => 'Vérifiez votre adresse email';
 
   @override
   String verifyEmailSubtitle(String email) {
@@ -192,7 +206,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get verifyEmailSubmitLabel => 'Confirmer et créer mon compte';
+  String get verifyEmailSubmitLabel => 'Continuer';
 
   @override
   String get verifyEmailChangeAddressLabel => 'Modifier l’adresse e-mail';
@@ -266,7 +280,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le serveur met trop de temps à répondre. Réessayez.';
 
   @override
-  String get homeGreeting => 'Bonjour';
+  String get homeGreeting => 'Bonjour,';
 
   @override
   String get homeSearchRideTitle => 'Trouver un trajet';
@@ -278,7 +292,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeOfferRideTitle => 'Proposer un trajet';
 
   @override
-  String get homeOfferRideSubtitle => 'Une place à partager ?';
+  String get homeOfferRideSubtitle =>
+      'Partagez votre trajet avec d\'autres étudiants.';
 
   @override
   String get homeUpcomingTripsTitle => 'Prochains trajets';
@@ -1498,7 +1513,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homePlanTitle => 'Mon planning';
 
   @override
-  String get homePlanSubtitle => 'Mes horaires, mes trajets.';
+  String get homePlanSubtitle => 'Consultez vos trajets et réservations.';
 
   @override
   String get homeSeeAll => 'Tout voir';
@@ -2004,7 +2019,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tripRatingLabel(String rating, int count) {
-    return '★ $rating/5 · $count avis';
+    return '$rating/5 · $count avis';
   }
 
   @override

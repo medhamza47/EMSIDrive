@@ -9,10 +9,10 @@ abstract final class AppRadius {
   static const double xl = 24;
 
   /// Radius used by cards and sheet surfaces.
-  static const double card = lg;
+  static const double card = 20;
 
   /// Radius used by buttons and inputs.
-  static const double control = md;
+  static const double control = 16;
 
   /// Radius that turns a shape into a pill (badges, chips).
   static const double pill = 999;

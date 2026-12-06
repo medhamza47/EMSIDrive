@@ -147,11 +147,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             textAlign: TextAlign.center,
                           ),
                           if (profile.rating != null)
-                            Text(
-                              l.tripRatingLabel(
-                                profile.rating!.toStringAsFixed(1),
-                                profile.ratingCount,
-                              ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.star_rounded,
+                                  size: 18,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  l.tripRatingLabel(
+                                    profile.rating!.toStringAsFixed(1),
+                                    profile.ratingCount,
+                                  ),
+                                ),
+                              ],
                             ),
                           if (profile.major?.isNotEmpty ?? false)
                             Chip(label: Text(profile.major!)),

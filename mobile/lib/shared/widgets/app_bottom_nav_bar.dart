@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/router/routes.dart';
+import '../../core/theme/brand_palette.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Bottom navigation bar with the four top level destinations.
@@ -45,21 +46,43 @@ class AppBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
     Widget icon(AppTab tab, IconData data) => Icon(data);
 
-    return NavigationBar(
-      selectedIndex: currentTab.index,
-      onDestinationSelected: (index) => onTabSelected(AppTab.values[index]),
-      height: 68,
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-      destinations: <Widget>[
-        for (final tab in AppTab.values)
-          NavigationDestination(
-            icon: icon(tab, _icons[tab]!.icon),
-            selectedIcon: icon(tab, _icons[tab]!.selectedIcon),
-            label: _label(l10n, tab),
-          ),
-      ],
+    return NavigationBarTheme(
+      data: NavigationBarThemeData(
+        backgroundColor: Colors.white,
+        indicatorColor: BrandPalette.green.withValues(alpha: 0.10),
+        iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((states) {
+          return IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? BrandPalette.green
+                : scheme.onSurfaceVariant,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((states) {
+          return Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: states.contains(WidgetState.selected)
+                ? BrandPalette.green
+                : scheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          );
+        }),
+      ),
+      child: NavigationBar(
+        selectedIndex: currentTab.index,
+        onDestinationSelected: (index) => onTabSelected(AppTab.values[index]),
+        height: 68,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: <Widget>[
+          for (final tab in AppTab.values)
+            NavigationDestination(
+              icon: icon(tab, _icons[tab]!.icon),
+              selectedIcon: icon(tab, _icons[tab]!.selectedIcon),
+              label: _label(l10n, tab),
+            ),
+        ],
+      ),
     );
   }
 

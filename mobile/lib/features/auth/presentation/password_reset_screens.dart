@@ -14,6 +14,7 @@ import 'auth_validators.dart';
 import 'widgets/auth_error_banner.dart';
 import 'widgets/auth_header.dart';
 import 'widgets/email_code_widgets.dart';
+import 'widgets/auth_page_frame.dart';
 
 /// First step of the forgotten password flow: asks for the EMSI email and
 /// requests a 6-digit code. The server answers the same way for unknown
@@ -31,7 +32,9 @@ class ForgotPasswordScreen extends ConsumerStatefulWidget {
 
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final _emailController = TextEditingController(text: widget.initialEmail);
+  late final _emailController = TextEditingController(
+    text: widget.initialEmail,
+  );
 
   bool _submitted = false;
   bool _sending = false;
@@ -75,8 +78,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final validators = AuthValidators(l10n);
-    return _ResetScaffold(
-      busy: _sending,
+    return AuthPageFrame(
+      showBackButton: true,
+      isBusy: _sending,
       child: Form(
         key: _formKey,
         autovalidateMode: _submitted
@@ -120,6 +124,11 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               expanded: true,
               isLoading: _sending,
               onPressed: _submit,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            TextButton(
+              onPressed: _sending ? null : () => context.go(AppRoutes.login),
+              child: Text(l10n.backToLoginLabel),
             ),
           ],
         ),
@@ -199,7 +208,9 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
       final l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.resetPasswordSuccessMessage)));
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.resetPasswordSuccessMessage)),
+        );
       context.go(AppRoutes.login);
     } on AppFailure catch (failure) {
       if (mounted) _showFailure(failure);
@@ -230,8 +241,9 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final validators = AuthValidators(l10n);
-    return _ResetScaffold(
-      busy: _submitting,
+    return AuthPageFrame(
+      showBackButton: true,
+      isBusy: _submitting,
       child: AutofillGroup(
         child: Form(
           key: _formKey,
@@ -296,49 +308,6 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                 onPressed: _submit,
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Shared page frame: back arrow to the login, centered scrollable form.
-class _ResetScaffold extends StatelessWidget {
-  const _ResetScaffold({required this.busy, required this.child});
-
-  final bool busy;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: busy
-              ? null
-              : () {
-                  if (context.canPop()) {
-                    context.pop();
-                  } else {
-                    context.go(AppRoutes.login);
-                  }
-                },
-          icon: const Icon(Icons.arrow_back),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-        ),
-      ),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.pageHorizontal,
-              vertical: AppSpacing.pageVertical,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: child,
-            ),
           ),
         ),
       ),

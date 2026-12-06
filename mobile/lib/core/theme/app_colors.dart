@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'brand_palette.dart';
+
 /// Raw brand palette for EMSIDrive.
 ///
 /// Values mirror the design tokens documented in `CONTEXT.md` §5. Widgets must
@@ -7,49 +9,49 @@ import 'package:flutter/material.dart';
 /// [ThemeData.colorScheme] or from the semantic tokens extension so that light
 /// and dark themes stay consistent.
 abstract final class AppColors {
-  /// EMSI dark green — app bars, titles, primary actions.
-  static const Color primary = Color(0xFF015629);
+  /// EMSI green — app bars, titles and primary actions.
+  static const Color primary = BrandPalette.green;
 
-  /// EMSI light green — secondary actions, badges, active states.
-  static const Color accent = Color(0xFF7ECC18);
+  /// EMSI secondary green — secondary actions, badges and active states.
+  static const Color accent = BrandPalette.secondaryGreen;
 
   // Light theme.
-  static const Color primaryContainerLight = Color(0xFFC9EBD8);
-  static const Color onPrimaryContainerLight = Color(0xFF00210F);
-  static const Color secondaryContainerLight = Color(0xFFE4F8CC);
-  static const Color onSecondaryContainerLight = Color(0xFF143300);
-  static const Color tertiaryLight = Color(0xFF4A6352);
-  static const Color tertiaryContainerLight = Color(0xFFCCE9D6);
-  static const Color onTertiaryContainerLight = Color(0xFF06210F);
-  static const Color surfaceLight = Color(0xFFF5F7F8);
-  static const Color onSurfaceLight = Color(0xFF1A1C1A);
-  static const Color surfaceContainerLowestLight = Color(0xFFFFFFFF);
-  static const Color surfaceContainerLowLight = Color(0xFFFFFFFF);
-  static const Color surfaceContainerLight = Color(0xFFF0F3EF);
-  static const Color surfaceContainerHighLight = Color(0xFFEAEDE9);
-  static const Color surfaceContainerHighestLight = Color(0xFFE4E7E3);
-  static const Color onSurfaceVariantLight = Color(0xFF414942);
-  static const Color outlineLight = Color(0xFF717971);
-  static const Color outlineVariantLight = Color(0xFFDEE5E1);
+  static const Color primaryContainerLight = Color(0xFFE4F2E9);
+  static const Color onPrimaryContainerLight = BrandPalette.black;
+  static const Color secondaryContainerLight = Color(0xFFE2F4EA);
+  static const Color onSecondaryContainerLight = BrandPalette.black;
+  static const Color tertiaryLight = BrandPalette.secondaryGreen;
+  static const Color tertiaryContainerLight = Color(0xFFE8F6EE);
+  static const Color onTertiaryContainerLight = BrandPalette.black;
+  static const Color surfaceLight = BrandPalette.lightGray;
+  static const Color onSurfaceLight = BrandPalette.black;
+  static const Color surfaceContainerLowestLight = BrandPalette.white;
+  static const Color surfaceContainerLowLight = BrandPalette.white;
+  static const Color surfaceContainerLight = BrandPalette.lightGray;
+  static const Color surfaceContainerHighLight = Color(0xFFF0F4F1);
+  static const Color surfaceContainerHighestLight = Color(0xFFE9EFEB);
+  static const Color onSurfaceVariantLight = BrandPalette.black;
+  static const Color outlineLight = Color(0xFF77837B);
+  static const Color outlineVariantLight = Color(0xFFDCE5DF);
 
   // Dark theme.
-  static const Color primaryDark = Color(0xFF7FD8A4);
+  static const Color primaryDark = Color(0xFF61C78D);
   static const Color onPrimaryDark = Color(0xFF00391B);
   static const Color primaryContainerDark = Color(0xFF00522A);
   static const Color onPrimaryContainerDark = Color(0xFF9CF7BC);
-  static const Color secondaryContainerDark = Color(0xFF2C4600);
-  static const Color onSecondaryContainerDark = Color(0xFFC7F58F);
+  static const Color secondaryContainerDark = Color(0xFF174C32);
+  static const Color onSecondaryContainerDark = BrandPalette.white;
   static const Color tertiaryDark = Color(0xFFA7D3B8);
   static const Color onTertiaryDark = Color(0xFF10381F);
   static const Color tertiaryContainerDark = Color(0xFF2A4E33);
   static const Color onTertiaryContainerDark = Color(0xFFC3EBD0);
-  static const Color surfaceDark = Color(0xFF0F1511);
-  static const Color onSurfaceDark = Color(0xFFE0E3DE);
-  static const Color surfaceContainerLowestDark = Color(0xFF0A0F0B);
-  static const Color surfaceContainerLowDark = Color(0xFF171D18);
-  static const Color surfaceContainerDark = Color(0xFF1B211C);
-  static const Color surfaceContainerHighDark = Color(0xFF252B26);
-  static const Color surfaceContainerHighestDark = Color(0xFF303631);
+  static const Color surfaceDark = BrandPalette.black;
+  static const Color onSurfaceDark = BrandPalette.white;
+  static const Color surfaceContainerLowestDark = Color(0xFF111C16);
+  static const Color surfaceContainerLowDark = Color(0xFF18221C);
+  static const Color surfaceContainerDark = Color(0xFF1D2922);
+  static const Color surfaceContainerHighDark = Color(0xFF26332B);
+  static const Color surfaceContainerHighestDark = Color(0xFF303E35);
   static const Color onSurfaceVariantDark = Color(0xFFBFC9C1);
   static const Color outlineDark = Color(0xFF89938B);
   static const Color outlineVariantDark = Color(0xFF414942);

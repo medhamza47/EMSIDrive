@@ -1,0 +1,564 @@
+{
+  "logos": [
+    {
+      "brand": "Abarth",
+      "image": "assets/vehicles/brands/abarth.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/abarth-logo.svg",
+      "author": "Abarth (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Alfa Romeo",
+      "image": "assets/vehicles/brands/alfaromeo.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/alfa-romeo-logo.svg",
+      "author": "Alfa Romeo (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Alpine",
+      "image": "assets/vehicles/brands/alpine.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/alpine-logo.svg",
+      "author": "Alpine (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Aston Martin",
+      "image": "assets/vehicles/brands/astonmartin.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/aston-martin-logo.svg",
+      "author": "Aston Martin (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Audi",
+      "image": "assets/vehicles/brands/audi.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/audi-logo.svg",
+      "author": "Audi (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "BAIC",
+      "image": "assets/vehicles/brands/baic.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/baic-logo.svg",
+      "author": "BAIC (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "BMW",
+      "image": "assets/vehicles/brands/bmw.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/bmw-logo.svg",
+      "author": "BMW (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "BYD",
+      "image": "assets/vehicles/brands/byd.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/byd-logo.svg",
+      "author": "BYD (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Changan",
+      "image": "assets/vehicles/brands/changan.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/changan-logo.png",
+      "author": "Changan (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Chery",
+      "image": "assets/vehicles/brands/chery.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/chery-logo.png",
+      "author": "Chery (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Citroën",
+      "image": "assets/vehicles/brands/citroen.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/citroen-logo.svg",
+      "author": "Citroën (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Cupra",
+      "image": "assets/vehicles/brands/cupra.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/cupra-logo.svg",
+      "author": "Cupra (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Dacia",
+      "image": "assets/vehicles/brands/dacia.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/dacia-logo.svg",
+      "author": "Dacia (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "DEEPAL",
+      "image": "assets/vehicles/brands/deepal.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/deepal-logo.svg",
+      "author": "DEEPAL (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "DENZA",
+      "image": "assets/vehicles/brands/denza.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/denza-logo.svg",
+      "author": "DENZA (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "DFSK",
+      "image": "assets/vehicles/brands/dfsk.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/dfsk-logo.svg",
+      "author": "DFSK (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Dongfeng",
+      "image": "assets/vehicles/brands/dongfeng.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/dongfeng-logo.png",
+      "author": "Dongfeng (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "DS",
+      "image": "assets/vehicles/brands/ds.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/ds-logo.svg",
+      "author": "DS (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "EXEED",
+      "image": "assets/vehicles/brands/exeed.png",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Exeed_logo.png",
+      "author": "Exeed",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo"
+    },
+    {
+      "brand": "Ferrari",
+      "image": "assets/vehicles/brands/ferrari.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/ferrari-logo.svg",
+      "author": "Ferrari (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Fiat",
+      "image": "assets/vehicles/brands/fiat.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/fiat-logo.svg",
+      "author": "Fiat (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Ford",
+      "image": "assets/vehicles/brands/ford.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/ford-logo.png",
+      "author": "Ford (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Foton",
+      "image": "assets/vehicles/brands/foton.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Foton_Motor_logo.svg",
+      "author": "Foton Motor",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo"
+    },
+    {
+      "brand": "GAC",
+      "image": "assets/vehicles/brands/gac.png",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%D7%9C%D7%95%D7%92%D7%95_%D7%A9%D7%9C_%D7%A7%D7%91%D7%95%D7%A6%D7%AA_GAC.png",
+      "author": "GAC",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "brand": "GAZ",
+      "image": "assets/vehicles/brands/gaz.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/gaz-logo.png",
+      "author": "GAZ (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Geely",
+      "image": "assets/vehicles/brands/geely.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/geely-logo.svg",
+      "author": "Geely (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "GWM",
+      "image": "assets/vehicles/brands/gwm.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:GWM_2025_logo.svg",
+      "author": "Great Wall Motor Company Limited",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo"
+    },
+    {
+      "brand": "Honda",
+      "image": "assets/vehicles/brands/honda.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/honda-logo.png",
+      "author": "Honda (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Hyundai",
+      "image": "assets/vehicles/brands/hyundai.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/hyundai-logo.svg",
+      "author": "Hyundai (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "iCAUR",
+      "image": "assets/vehicles/brands/icaur.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ICar_2025_logo.svg",
+      "author": "Chery Automobile",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo"
+    },
+    {
+      "brand": "Isuzu",
+      "image": "assets/vehicles/brands/isuzu.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/isuzu-logo.svg",
+      "author": "Isuzu (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "JAC",
+      "image": "assets/vehicles/brands/jac.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/jac-logo.png",
+      "author": "JAC (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Jaecoo",
+      "image": "assets/vehicles/brands/jaecoo.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/jaecoo-logo.svg",
+      "author": "Jaecoo (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Jaguar",
+      "image": "assets/vehicles/brands/jaguar.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/jaguar-logo.svg",
+      "author": "Jaguar (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Jeep",
+      "image": "assets/vehicles/brands/jeep.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/jeep-logo.svg",
+      "author": "Jeep (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Jetour",
+      "image": "assets/vehicles/brands/jetour.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/jetour-logo.svg",
+      "author": "Jetour (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "KGM",
+      "image": "assets/vehicles/brands/kgm.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/kgm-logo.svg",
+      "author": "KGM (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Kia",
+      "image": "assets/vehicles/brands/kia.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/kia-logo.svg",
+      "author": "Kia (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Land Rover",
+      "image": "assets/vehicles/brands/landrover.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/land-rover-logo.svg",
+      "author": "Land Rover (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Leapmotor",
+      "image": "assets/vehicles/brands/leapmotor.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/leapmotor-logo.png",
+      "author": "Leapmotor (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Lexus",
+      "image": "assets/vehicles/brands/lexus.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/lexus-logo.png",
+      "author": "Lexus (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Lynk & Co",
+      "image": "assets/vehicles/brands/lynk-co.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Lynk_%26_Co_2016_logo.svg",
+      "author": "Lynk & Co",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo"
+    },
+    {
+      "brand": "Mahindra",
+      "image": "assets/vehicles/brands/mahindra.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/mahindra-logo.png",
+      "author": "Mahindra (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Maserati",
+      "image": "assets/vehicles/brands/maserati.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/maserati-logo.png",
+      "author": "Maserati (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Mazda",
+      "image": "assets/vehicles/brands/mazda.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/mazda-logo.svg",
+      "author": "Mazda (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "image": "assets/vehicles/brands/mercedesbenz.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/mercedes-benz-logo.svg",
+      "author": "Mercedes-Benz (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "MG",
+      "image": "assets/vehicles/brands/mg.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/mg-logo.png",
+      "author": "MG (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Mini",
+      "image": "assets/vehicles/brands/mini.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/mini-logo.svg",
+      "author": "Mini (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Mitsubishi",
+      "image": "assets/vehicles/brands/mitsubishi.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/mitsubishi-logo.svg",
+      "author": "Mitsubishi (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Neo Motors",
+      "image": "assets/vehicles/brands/neo-motors.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Neo_Motors.svg",
+      "author": "Neo Motors",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo"
+    },
+    {
+      "brand": "Nissan",
+      "image": "assets/vehicles/brands/nissan.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/nissan-logo.svg",
+      "author": "Nissan (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Omoda",
+      "image": "assets/vehicles/brands/omoda.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/omoda-logo.png",
+      "author": "Omoda (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Opel",
+      "image": "assets/vehicles/brands/opel.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/opel-logo.svg",
+      "author": "Opel (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Peugeot",
+      "image": "assets/vehicles/brands/peugeot.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/peugeot-logo.svg",
+      "author": "Peugeot (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Porsche",
+      "image": "assets/vehicles/brands/porsche.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/porsche-logo.svg",
+      "author": "Porsche (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Renault",
+      "image": "assets/vehicles/brands/renault.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/renault-logo.svg",
+      "author": "Renault (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "ROX",
+      "image": "assets/vehicles/brands/rox.webp",
+      "sourcePage": "https://motomarks.io/logos/rox",
+      "author": "Motomarks",
+      "license": "Marque déposée; usage d’identification selon la source",
+      "licenseUrl": "https://motomarks.io/logos/rox"
+    },
+    {
+      "brand": "Seat",
+      "image": "assets/vehicles/brands/seat.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/seat-logo.svg",
+      "author": "Seat (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Seres",
+      "image": "assets/vehicles/brands/seres.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/seres-logo.png",
+      "author": "Seres (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Skoda",
+      "image": "assets/vehicles/brands/skoda.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/skoda-logo.svg",
+      "author": "Skoda (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Smart",
+      "image": "assets/vehicles/brands/smart.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/smart-logo.png",
+      "author": "Smart (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "soueast",
+      "image": "assets/vehicles/brands/soueast.png",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Soueast_Logo.png",
+      "author": "东南（福建）汽车工业股份有限公司",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo"
+    },
+    {
+      "brand": "Suzuki",
+      "image": "assets/vehicles/brands/suzuki.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/suzuki-logo.svg",
+      "author": "Suzuki (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Tata",
+      "image": "assets/vehicles/brands/tata.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/tata-logo.png",
+      "author": "Tata (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Tesla",
+      "image": "assets/vehicles/brands/tesla.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/tesla-logo.svg",
+      "author": "Tesla (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Toyota",
+      "image": "assets/vehicles/brands/toyota.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/toyota-logo.svg",
+      "author": "Toyota (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Volkswagen",
+      "image": "assets/vehicles/brands/volkswagen.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/volkswagen-logo.svg",
+      "author": "Volkswagen (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Volvo",
+      "image": "assets/vehicles/brands/volvo.svg",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/volvo-logo.svg",
+      "author": "Volvo (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "XPENG",
+      "image": "assets/vehicles/brands/xpeng.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/xpeng-logo.png",
+      "author": "XPENG (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    },
+    {
+      "brand": "Zeekr",
+      "image": "assets/vehicles/brands/zeekr.png",
+      "sourcePage": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/zeekr-logo.png",
+      "author": "Zeekr (curated by VehicleSpecs)",
+      "license": "Marque d?pos?e; identification et r?f?rence selon la source",
+      "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
+    }
+  ]
+}

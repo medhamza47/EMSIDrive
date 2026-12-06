@@ -11,6 +11,7 @@ import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/form_section.dart';
 import '../../profile/data/profile_repository_provider.dart';
 import '../../vehicles/data/vehicles_repository.dart';
+import '../../vehicles/presentation/vehicle_brand_selector.dart';
 import '../data/marketplace_api.dart';
 import '../domain/marketplace_models.dart';
 import '../domain/marrakech_trip.dart';
@@ -36,6 +37,7 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
   bool _touched = false;
   int _seats = 1;
   String? _vehicleId;
+  String? _vehicleBrandFilter;
   EmsiCampus _campus = EmsiCampus.centre;
   CampusDirection _direction = CampusDirection.toCampus;
   LatLng? _cityPoint;
@@ -197,6 +199,15 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
     final cityPoint = _cityPoint;
     final toCampus = _direction == CampusDirection.toCampus;
     final ownedVehicles = widget.isOffer ? ref.watch(vehiclesProvider) : null;
+    final availableVehicles = ownedVehicles?.value
+        ?.where(
+          (vehicle) =>
+              (_vehicle != 1 || vehicle.type == 'CAR') &&
+              (_vehicleBrandFilter == null ||
+                  vehicle.brand.toLowerCase() ==
+                      _vehicleBrandFilter!.toLowerCase()),
+        )
+        .toList(growable: false);
     final selectedVehicles = ownedVehicles?.value?.where(
       (v) => v.id == _vehicleId,
     );
@@ -329,7 +340,7 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
                       value: '',
                       child: Text(l.tripVehicleUnspecified),
                     ),
-                    for (final vehicle in ownedVehicles.value!)
+                    for (final vehicle in availableVehicles!)
                       DropdownMenuItem(
                         value: vehicle.id,
                         child: Text(
@@ -347,6 +358,9 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
                               .firstOrNull;
                           if (vehicle != null) {
                             _vehicle = vehicle.type == 'MOTO' ? 0 : 1;
+                            _vehicleBrandFilter = vehicle.type == 'MOTO'
+                                ? null
+                                : vehicle.brand;
                             _seats = _vehicle == 0
                                 ? 1
                                 : _seats.clamp(1, vehicle.seats.clamp(1, 4));
@@ -379,6 +393,25 @@ class _RideRequestScreenState extends ConsumerState<RideRequestScreen> {
                   ),
               ],
             ),
+            if (widget.isOffer && _vehicle == 1) ...[
+              VehicleBrandSelector(
+                selectedBrand: _vehicleBrandFilter,
+                onChanged: (brand) => _edit(() {
+                  _vehicleBrandFilter = brand;
+                  if (brand != null &&
+                      selectedVehicle?.brand.toLowerCase() !=
+                          brand.toLowerCase()) {
+                    _vehicleId = null;
+                  }
+                }),
+              ),
+              if (_vehicleBrandFilter != null &&
+                  availableVehicles?.isEmpty == true)
+                Text(
+                  'Aucune voiture de cette marque n’est enregistrée. Ajoutez-la dans « Mes véhicules ».',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+            ],
             Text(l.seatCount, style: Theme.of(context).textTheme.titleSmall),
             Row(
               children: [

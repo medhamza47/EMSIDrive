@@ -29,6 +29,7 @@ dependencies:
   local_auth_darwin: 2.0.5
   firebase_core: ^5.2.0
   firebase_messaging: ^17.1.0
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -42,4 +43,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/vehicles/
+    - assets/vehicles/brands/
     - assets/maps/marrakech.geojson

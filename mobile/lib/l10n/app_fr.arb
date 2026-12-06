@@ -84,11 +84,11 @@
   "@forgotPasswordLabel": {
     "description": "Link opening the password reset flow"
   },
-  "forgotPasswordTitle": "Mot de passe oublié",
+  "forgotPasswordTitle": "Mot de passe oublié ?",
   "@forgotPasswordTitle": {
     "description": "Title of the forgot password screen"
   },
-  "forgotPasswordSubtitle": "Saisissez votre adresse EMSI. Nous vous enverrons un code à 6 chiffres pour choisir un nouveau mot de passe.",
+  "forgotPasswordSubtitle": "Entrez votre adresse email étudiant pour recevoir un code de réinitialisation.",
   "@forgotPasswordSubtitle": {
     "description": "Explanation under the forgot password title"
   },
@@ -96,6 +96,8 @@
   "@forgotPasswordSubmitLabel": {
     "description": "Button sending the reset code"
   },
+  "backToLoginLabel": "Retour à la connexion",
+  "@backToLoginLabel": { "description": "Link returning from an authentication step to login" },
   "resetPasswordTitle": "Nouveau mot de passe",
   "@resetPasswordTitle": {
     "description": "Title of the reset password screen"
@@ -174,11 +176,11 @@
   "@loginNoAccountPrompt": {
     "description": "Prompt shown at the bottom of the login screen before the register link"
   },
-  "registerTitle": "Inscription",
+  "registerTitle": "Créer un compte",
   "@registerTitle": {
     "description": "Title of the register screen"
   },
-  "registerSubtitle": "Créez votre compte avec votre email étudiant EMSI.",
+  "registerSubtitle": "Rejoignez la communauté EMSI Marrakech.",
   "@registerSubtitle": {
     "description": "Subtitle of the register screen"
   },
@@ -190,6 +192,14 @@
   "@fullNameHint": {
     "description": "Placeholder shown in the full name field"
   },
+  "firstNameLabel": "Prénom",
+  "@firstNameLabel": { "description": "First name field on the student registration screen" },
+  "firstNameHint": "Ali",
+  "@firstNameHint": { "description": "First name placeholder on the student registration screen" },
+  "lastNameLabel": "Nom",
+  "@lastNameLabel": { "description": "Last name field on the student registration screen" },
+  "lastNameHint": "Mahraoui",
+  "@lastNameHint": { "description": "Last name placeholder on the student registration screen" },
   "phoneNumberLabel": "Téléphone (optionnel)",
   "@phoneNumberLabel": {
     "description": "Label of the optional phone number field"
@@ -222,7 +232,7 @@
   "@registerSuccessMessage": {
     "description": "Confirmation shown after a successful registration"
   },
-  "verifyEmailTitle": "Vérifiez votre e-mail",
+  "verifyEmailTitle": "Vérifiez votre adresse email",
   "@verifyEmailTitle": {
     "description": "Title of the email confirmation screen shown during registration"
   },
@@ -235,7 +245,7 @@
       }
     }
   },
-  "verifyEmailSubmitLabel": "Confirmer et créer mon compte",
+  "verifyEmailSubmitLabel": "Continuer",
   "@verifyEmailSubmitLabel": {
     "description": "Button creating the account with the emailed code"
   },
@@ -332,7 +342,7 @@
   "@timeoutErrorMessage": {
     "description": "Message shown when the request times out"
   },
-  "homeGreeting": "Bonjour",
+  "homeGreeting": "Bonjour,",
   "@homeGreeting": {
     "description": "Greeting prefix shown above the student first name on the home screen"
   },
@@ -348,7 +358,7 @@
   "@homeOfferRideTitle": {
     "description": "Title of the home action leading to publishing a ride"
   },
-  "homeOfferRideSubtitle": "Une place à partager ?",
+  "homeOfferRideSubtitle": "Partagez votre trajet avec d'autres étudiants.",
   "@homeOfferRideSubtitle": {
     "description": "Subtitle of the home action leading to publishing a ride"
   },
@@ -900,7 +910,7 @@
   "biometricEnabledMessage": "Connexion par empreinte activée.",
   "homeHeroTitle": "On y va ?",
   "homePlanTitle": "Mon planning",
-  "homePlanSubtitle": "Mes horaires, mes trajets.",
+  "homePlanSubtitle": "Consultez vos trajets et réservations.",
   "homeSeeAll": "Tout voir",
   "timetableHero": "Votre emploi du temps",
   "timetableStepImport": "1. Importer",
@@ -1131,7 +1141,7 @@
   "tripVehicleHint": "Choisissez votre véhicule pour que les passagers puissent le reconnaître.",
   "tripVehicleLabel": "Véhicule de cette offre",
   "tripVehicleUnspecified": "Véhicule non renseigné",
-  "tripRatingLabel": "★ {rating}/5 · {count} avis",
+  "tripRatingLabel": "{rating}/5 · {count} avis",
   "@tripRatingLabel": {
     "placeholders": {
       "rating": {

@@ -9,6 +9,7 @@ import '../../../shared/widgets/primary_button.dart';
 import '../../auth/data/session_id_provider.dart';
 import '../../profile/presentation/profile_edit_screen.dart';
 import '../data/vehicles_repository.dart';
+import 'vehicle_photo.dart';
 
 class VehiclesScreen extends ConsumerStatefulWidget {
   const VehiclesScreen({super.key});
@@ -109,11 +110,17 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                         children: [
                           Row(
                             children: [
-                              Icon(
-                                vehicle.type == 'MOTO'
-                                    ? Icons.two_wheeler
-                                    : Icons.directions_car_outlined,
-                              ),
+                              if (vehicle.type == 'MOTO')
+                                const SizedBox(
+                                  width: 72,
+                                  height: 52,
+                                  child: Icon(Icons.two_wheeler),
+                                )
+                              else
+                                VehiclePhoto(
+                                  brand: vehicle.brand,
+                                  model: vehicle.model,
+                                ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(

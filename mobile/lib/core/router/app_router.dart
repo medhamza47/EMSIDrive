@@ -32,6 +32,7 @@ import '../../features/rides/presentation/rides_screen.dart';
 import '../../features/schedule/presentation/schedule_screens.dart';
 import '../../features/schedule/domain/schedule_models.dart';
 import '../../shared/widgets/app_bottom_nav_bar.dart';
+import '../../shared/widgets/app_background.dart';
 import 'routes.dart';
 
 part 'app_router.g.dart';
@@ -103,24 +104,31 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (context, state) => const LoginScreen(),
+        pageBuilder: (context, state) =>
+            _authTransitionPage(state, const LoginScreen()),
       ),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) => const RegisterScreen(),
+        pageBuilder: (context, state) =>
+            _authTransitionPage(state, const RegisterScreen()),
       ),
       GoRoute(
         path: AppRoutes.verifyEmail,
         // The form only lives in memory: without it, start the registration again.
         redirect: (_, state) =>
             state.extra is RegisterRequestDto ? null : AppRoutes.register,
-        builder: (_, state) =>
-            EmailVerificationScreen(form: state.extra! as RegisterRequestDto),
+        pageBuilder: (_, state) => _authTransitionPage(
+          state,
+          EmailVerificationScreen(form: state.extra! as RegisterRequestDto),
+        ),
       ),
       GoRoute(
         path: AppRoutes.forgotPassword,
-        builder: (_, state) => ForgotPasswordScreen(
-          initialEmail: state.uri.queryParameters['email'] ?? '',
+        pageBuilder: (_, state) => _authTransitionPage(
+          state,
+          ForgotPasswordScreen(
+            initialEmail: state.uri.queryParameters['email'] ?? '',
+          ),
         ),
       ),
       GoRoute(
@@ -129,8 +137,10 @@ GoRouter createAppRouter({
             (state.uri.queryParameters['email'] ?? '').isEmpty
             ? AppRoutes.forgotPassword
             : null,
-        builder: (_, state) =>
-            ResetPasswordScreen(email: state.uri.queryParameters['email']!),
+        pageBuilder: (_, state) => _authTransitionPage(
+          state,
+          ResetPasswordScreen(email: state.uri.queryParameters['email']!),
+        ),
       ),
       GoRoute(
         path: '/trip/:id',
@@ -300,6 +310,32 @@ GoRouter createAppRouter({
   );
 }
 
+CustomTransitionPage<void> _authTransitionPage(
+  GoRouterState state,
+  Widget child,
+) => CustomTransitionPage<void>(
+  key: state.pageKey,
+  child: child,
+  transitionDuration: const Duration(milliseconds: 240),
+  reverseTransitionDuration: const Duration(milliseconds: 200),
+  transitionsBuilder: (context, animation, secondaryAnimation, child) {
+    final eased = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+    );
+    return FadeTransition(
+      opacity: eased,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 0.025),
+          end: Offset.zero,
+        ).animate(eased),
+        child: child,
+      ),
+    );
+  },
+);
+
 /// Shell hosting the four tab branches and the bottom navigation bar.
 class AppShell extends ConsumerWidget {
   const AppShell({required this.navigationShell, super.key});
@@ -310,7 +346,14 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      body: BiometricOfferHost(child: navigationShell),
+      backgroundColor: Colors.white,
+      body: AppBackground(
+        child: Theme(
+          data: Theme.of(context)
+              .copyWith(scaffoldBackgroundColor: Colors.transparent),
+          child: BiometricOfferHost(child: navigationShell),
+        ),
+      ),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

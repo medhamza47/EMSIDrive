@@ -19,6 +19,7 @@ import 'auth_validators.dart';
 import 'widgets/auth_error_banner.dart';
 import 'widgets/auth_footer_link.dart';
 import 'widgets/auth_header.dart';
+import 'widgets/auth_page_frame.dart';
 
 /// Login screen matching the first mockup of `EMSIDrive_maquettes_mobile.html`.
 ///
@@ -40,7 +41,6 @@ bool _autoPromptedThisRun = false;
 void resetLoginAutoPrompt() => _autoPromptedThisRun = false;
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -162,118 +162,102 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
     });
 
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.pageHorizontal,
-              vertical: AppSpacing.pageVertical,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
-              child: link != null && !_usePassword
-                  ? _quickLogin(link)
-                  : AutofillGroup(
-                      child: Form(
-                        key: _formKey,
-                        autovalidateMode: _submitted
-                            ? AutovalidateMode.onUserInteraction
-                            : AutovalidateMode.disabled,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            AuthHeader(
-                              title: l10n.loginTitle,
-                              subtitle: l10n.loginSubtitle,
-                            ),
-                            const SizedBox(height: AppSpacing.xl),
-                            AppTextField(
-                              label: l10n.emailLabel,
-                              controller: _emailController,
-                              hint: l10n.emailHint,
-                              prefixIcon: Icons.alternate_email,
-                              keyboardType: TextInputType.emailAddress,
-                              textInputAction: TextInputAction.next,
-                              autofillHints: const <String>[
-                                AutofillHints.email,
-                              ],
-                              validator: _validators.email,
-                              errorText: _serverErrors['email'],
-                              onChanged: (_) => _clearServerErrors(),
-                              onFieldSubmitted: (_) =>
-                                  FocusScope.of(context).nextFocus(),
-                            ),
-                            const SizedBox(height: AppSpacing.lg),
-                            AppTextField(
-                              label: l10n.passwordLabel,
-                              controller: _passwordController,
-                              obscureText: true,
-                              textInputAction: TextInputAction.done,
-                              autofillHints: const <String>[
-                                AutofillHints.password,
-                              ],
-                              validator: _validators.loginPassword,
-                              errorText: _serverErrors['password'],
-                              onChanged: (_) => _clearServerErrors(),
-                              onFieldSubmitted: (_) => _submit(),
-                            ),
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: TextButton(
-                                onPressed: state.isSubmitting
-                                    ? null
-                                    : _openForgotPassword,
-                                child: Text(l10n.forgotPasswordLabel),
-                              ),
-                            ),
-                            if (_bannerMessage case final message?) ...<Widget>[
-                              AuthErrorBanner(message: message),
-                              const SizedBox(height: AppSpacing.lg),
-                            ],
-                            PrimaryButton(
-                              label: l10n.loginSubmitLabel,
-                              expanded: true,
-                              isLoading: state.isSubmitting,
-                              onPressed: _submit,
-                            ),
-                            if (link != null) ...<Widget>[
-                              const SizedBox(height: AppSpacing.sm),
-                              TextButton.icon(
-                                onPressed: state.isSubmitting
-                                    ? null
-                                    : () => setState(() {
-                                        _usePassword = false;
-                                        _bannerMessage = null;
-                                      }),
-                                icon: const Icon(Icons.fingerprint),
-                                label: Text(l10n.biometricSignInButton),
-                              ),
-                            ],
-                            const SizedBox(height: AppSpacing.xl),
-                            AuthFooterLink(
-                              prompt: l10n.loginNoAccountPrompt,
-                              action: l10n.createAccountLinkLabel,
-                              onPressed: state.isSubmitting
-                                  ? null
-                                  : () => context.push(AppRoutes.register),
-                            ),
-                            const SizedBox(height: AppSpacing.sm),
-                            Text(
-                              l10n.appName,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
+    return AuthPageFrame(
+      child: link != null && !_usePassword
+          ? _quickLogin(link)
+          : AutofillGroup(
+              child: Form(
+                key: _formKey,
+                autovalidateMode: _submitted
+                    ? AutovalidateMode.onUserInteraction
+                    : AutovalidateMode.disabled,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    AuthHeader(
+                      title: l10n.loginTitle,
+                      subtitle: l10n.loginSubtitle,
+                    ),
+                    const SizedBox(height: AppSpacing.xl),
+                    AppTextField(
+                      label: l10n.emailLabel,
+                      controller: _emailController,
+                      hint: l10n.emailHint,
+                      prefixIcon: Icons.alternate_email,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const <String>[AutofillHints.email],
+                      validator: _validators.email,
+                      errorText: _serverErrors['email'],
+                      onChanged: (_) => _clearServerErrors(),
+                      onFieldSubmitted: (_) =>
+                          FocusScope.of(context).nextFocus(),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    AppTextField(
+                      label: l10n.passwordLabel,
+                      controller: _passwordController,
+                      prefixIcon: Icons.lock_outline,
+                      obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const <String>[AutofillHints.password],
+                      validator: _validators.loginPassword,
+                      errorText: _serverErrors['password'],
+                      onChanged: (_) => _clearServerErrors(),
+                      onFieldSubmitted: (_) => _submit(),
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: state.isSubmitting
+                            ? null
+                            : _openForgotPassword,
+                        child: Text(l10n.forgotPasswordLabel),
                       ),
                     ),
+                    if (_bannerMessage case final message?) ...<Widget>[
+                      AuthErrorBanner(message: message),
+                      const SizedBox(height: AppSpacing.lg),
+                    ],
+                    PrimaryButton(
+                      label: l10n.loginSubmitLabel,
+                      expanded: true,
+                      isLoading: state.isSubmitting,
+                      onPressed: _submit,
+                    ),
+                    if (link != null) ...<Widget>[
+                      const SizedBox(height: AppSpacing.sm),
+                      TextButton.icon(
+                        onPressed: state.isSubmitting
+                            ? null
+                            : () => setState(() {
+                                _usePassword = false;
+                                _bannerMessage = null;
+                              }),
+                        icon: const Icon(Icons.fingerprint),
+                        label: Text(l10n.biometricSignInButton),
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.xl),
+                    AuthFooterLink(
+                      prompt: l10n.loginNoAccountPrompt,
+                      action: l10n.createAccountLinkLabel,
+                      onPressed: state.isSubmitting
+                          ? null
+                          : () => context.push(AppRoutes.register),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      l10n.appName,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }

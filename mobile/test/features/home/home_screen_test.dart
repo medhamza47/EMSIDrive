@@ -39,6 +39,27 @@ const HomeOverview _overview = HomeOverview(
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
   group('HomeScreen content', () {
+    testWidgets('fits compact, standard, and wide mobile screens', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(320, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await _pumpHome(tester, _StubHomeRepository());
+
+      for (final size in <Size>[
+        const Size(320, 640),
+        const Size(390, 844),
+        const Size(768, 1024),
+      ]) {
+        await tester.binding.setSurfaceSize(size);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(NavigationDestination), findsNWidgets(4));
+        expect(find.text(l10nOf().homeSearchRideTitle), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: 'Layout at $size');
+      }
+    });
+
     testWidgets('greets the student and shows both actions', (tester) async {
       await _pumpHome(tester, _StubHomeRepository());
       final l10n = l10nOf();

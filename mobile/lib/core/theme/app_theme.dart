@@ -10,7 +10,7 @@ import 'app_typography.dart';
 ///
 /// The brand colors are set explicitly instead of through
 /// [ColorScheme.fromSeed] because `CONTEXT.md` §5 mandates the exact EMSI green
-/// values (`#015629` / `#7ECC18`).
+/// values from [AppColors] so every screen follows the same EMSI palette.
 abstract final class AppTheme {
   /// Theme used when the platform is in light mode.
   static ThemeData light() =>
@@ -130,7 +130,8 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         color: scheme.surfaceContainerLow,
         surfaceTintColor: Colors.transparent,
-        elevation: 0,
+        elevation: 1,
+        shadowColor: scheme.shadow.withValues(alpha: 0.08),
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.cardShape,
