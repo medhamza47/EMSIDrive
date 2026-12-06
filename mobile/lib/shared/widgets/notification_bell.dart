@@ -16,6 +16,7 @@ class NotificationBell extends ConsumerWidget {
       tooltip: AppLocalizations.of(context).navNotifications,
       onPressed: () => context.push(AppRoutes.notifications),
       icon: Badge(
+        backgroundColor: const Color(0xFF007A43),
         isLabelVisible: unread,
         // Outline like the other icons; slightly larger so it balances the
         // logo and avatar.

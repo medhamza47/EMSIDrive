@@ -2,22 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_assets.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/theme/brand_palette.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/avatar.dart';
 import '../../../shared/widgets/error_state.dart';
 import '../../../shared/widgets/notification_bell.dart';
-import '../../../shared/widgets/section_title.dart';
 import '../../../shared/widgets/skeleton_loader.dart';
 import '../application/home_controller.dart';
 import '../application/home_state.dart';
 import '../domain/home_overview.dart';
-import '../domain/upcoming_trip.dart';
 
-const Color _homeGreen = BrandPalette.green;
-const double _cardRadius = 22;
+const Color _homeGreen = Color(0xFF007A43);
 
 /// Accueil tab with the student's next trips and the main ride actions.
 class HomeScreen extends ConsumerWidget {
@@ -39,15 +36,11 @@ class HomeScreen extends ConsumerWidget {
           color: _homeGreen,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
             children: switch (state) {
               HomeLoading() => _buildSkeleton(),
               HomeError(:final failure) => _buildError(ref, l10n, failure),
-              HomeLoaded(:final overview) => _buildContent(
-                context,
-                l10n,
-                overview,
-              ),
+              HomeLoaded(:final overview) => _buildContent(context, overview),
             },
           ),
         ),
@@ -55,75 +48,68 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  List<Widget> _buildContent(
-    BuildContext context,
-    AppLocalizations l10n,
-    HomeOverview overview,
-  ) {
+  List<Widget> _buildContent(BuildContext context, HomeOverview overview) {
     return <Widget>[
       _GreetingHeader(name: overview.displayName),
       const SizedBox(height: 20),
-      _MainRideCard(
-        title: l10n.homeHeroTitle,
-        subtitle: l10n.homeSearchRideSubtitle,
-        buttonLabel: l10n.homeSearchRideTitle,
-        onPressed: () => context.go('${AppRoutes.rides}?tab=offers'),
+      IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Container(
+              width: 5,
+              decoration: BoxDecoration(
+                color: const Color(0xFF007A43),
+                borderRadius: BorderRadius.circular(5),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                'Que souhaitez-vous faire ?',
+                maxLines: 2,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: const Color(0xFF00552F),
+                  fontWeight: FontWeight.w800,
+                  height: 1.12,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(left: 19, top: 4),
+        child: Text(
+          'Proposez un trajet ou recherchez une place en covoiturage.',
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: const Color(0xFF626773), height: 1.3),
+        ),
+      ),
+      const SizedBox(height: 14),
+      _QuickActionCard(
+        eyebrow: 'Mode Conducteur',
+        title: 'Proposer un trajet',
+        subtitle: 'Proposez un trajet et prenez des passagers.',
+        imagePath: AppAssets.homeDriverPhoto,
+        imageAlignment: Alignment.centerRight,
+        flipImage: true,
+        icon: Icons.directions_car_rounded,
+        onTap: () => context.go(AppRoutes.rideOffer),
       ),
       const SizedBox(height: 16),
-      LayoutBuilder(
-        builder: (context, constraints) {
-          final offer = _QuickActionCard(
-            title: l10n.homeOfferRideTitle,
-            subtitle: l10n.homeOfferRideSubtitle,
-            icon: Icons.directions_car_outlined,
-            onTap: () => context.go(AppRoutes.rideOffer),
-          );
-          final planning = _QuickActionCard(
-            title: l10n.homePlanTitle,
-            subtitle: l10n.homePlanSubtitle,
-            icon: Icons.calendar_month_outlined,
-            onTap: () => context.go(AppRoutes.planning),
-          );
-
-          if (constraints.maxWidth < 330 ||
-              MediaQuery.textScalerOf(context).scale(16) > 20) {
-            return Column(
-              children: <Widget>[offer, const SizedBox(height: 12), planning],
-            );
-          }
-
-          return IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Expanded(child: offer),
-                const SizedBox(width: 12),
-                Expanded(child: planning),
-              ],
-            ),
-          );
-        },
+      _QuickActionCard(
+        eyebrow: 'Mode Passager',
+        title: 'Trouver un trajet',
+        subtitle: 'Trouvez un conducteur et r\u00e9servez une place.',
+        imagePath: AppAssets.homePassengerPhoto,
+        imageAlignment: Alignment.center,
+        flipImage: true,
+        icon: Icons.people_alt_rounded,
+        onTap: () => context.go('${AppRoutes.rides}?tab=offers'),
       ),
-      const SizedBox(height: 24),
-      SectionTitle(
-        title: l10n.homeUpcomingTripsTitle,
-        action: l10n.homeSeeAll,
-        onActionPressed: () => context.go('${AppRoutes.rides}?tab=mine'),
-      ),
-      const SizedBox(height: 8),
-      if (overview.hasNoUpcomingTrips)
-        _EmptyTripsMessage(
-          title: l10n.homeNoUpcomingTripsTitle,
-          subtitle: l10n.homeNoUpcomingTripsMessage,
-        )
-      else
-        ...overview.upcomingTrips.map(
-          (trip) => Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: _UpcomingTripRow(trip: trip, l10n: l10n),
-          ),
-        ),
-      const SizedBox(height: 4),
+      const SizedBox(height: 27),
+      const _TrustCard(),
     ];
   }
 
@@ -161,19 +147,12 @@ class HomeScreen extends ConsumerWidget {
       ],
     ),
     SizedBox(height: 20),
-    SkeletonLoader(height: 176, radius: _cardRadius),
+    SizedBox(height: 20),
+    SkeletonLoader(height: 140, radius: 28),
     SizedBox(height: 16),
-    Row(
-      children: <Widget>[
-        Expanded(child: SkeletonLoader(height: 132, radius: _cardRadius)),
-        SizedBox(width: 12),
-        Expanded(child: SkeletonLoader(height: 132, radius: _cardRadius)),
-      ],
-    ),
-    SizedBox(height: 24),
-    SkeletonLoader.line(width: 150),
-    SizedBox(height: 12),
-    SkeletonLoader(height: 76, radius: _cardRadius),
+    SkeletonLoader(height: 140, radius: 28),
+    SizedBox(height: 16),
+    SkeletonLoader(height: 70, radius: 28),
   ];
 
   String _failureMessage(AppLocalizations l10n, AppFailure failure) {
@@ -193,340 +172,372 @@ class _GreetingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                l10n.homeGreeting,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF111111),
-                ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: <Widget>[
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFDDE2DE)),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: const Color(0xFF14291D).withValues(alpha: .08),
+                    blurRadius: 12,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
               ),
-              Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  color: const Color(0xFF111111),
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
+              child: const NotificationBell(),
+            ),
+            const SizedBox(width: 10),
+            IconButton(
+              tooltip: l10n.navProfile,
+              onPressed: () => context.go(AppRoutes.profile),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 36, height: 36),
+              icon: Avatar(name: name, size: 32, showBorder: false),
+            ),
+          ],
         ),
-        IconButton(
-          tooltip: l10n.navProfile,
-          onPressed: () => context.go(AppRoutes.profile),
-          padding: EdgeInsets.zero,
-          constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-          icon: Avatar(name: name, size: 40, showBorder: false),
-        ),
-        const NotificationBell(),
-      ],
-    );
-  }
-}
-
-class _MainRideCard extends StatelessWidget {
-  const _MainRideCard({
-    required this.title,
-    required this.subtitle,
-    required this.buttonLabel,
-    required this.onPressed,
-  });
-
-  final String title;
-  final String subtitle;
-  final String buttonLabel;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: <Color>[BrandPalette.green, Color(0xFF004A26)],
-        ),
-        borderRadius: BorderRadius.circular(_cardRadius),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: BrandPalette.green.withValues(alpha: .16),
-            blurRadius: 22,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  title,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
+        const SizedBox(height: 2),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              l10n.homeGreeting,
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(color: const Color(0xFF626773)),
+            ),
+            Row(
+              children: <Widget>[
+                Flexible(
+                  child: Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      color: const Color(0xFF111111),
+                      fontWeight: FontWeight.w800,
+                      height: 1.1,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              const Icon(Icons.route_rounded, color: Colors.white, size: 30),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: onPressed,
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: _homeGreen,
-              minimumSize: const Size.fromHeight(52),
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-              ),
+                const SizedBox(width: 6),
+                const Text('\u{1F44B}', style: TextStyle(fontSize: 24)),
+              ],
             ),
-            icon: const Icon(Icons.search_rounded),
-            label: Text(buttonLabel),
-          ),
-        ],
-      ),
+            const SizedBox(height: 3),
+            Text(
+              'Content de te revoir sur EMSIDrive !',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: const Color(0xFF626773)),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
 class _QuickActionCard extends StatelessWidget {
   const _QuickActionCard({
+    required this.eyebrow,
     required this.title,
     required this.subtitle,
+    required this.imagePath,
+    required this.imageAlignment,
+    this.flipImage = false,
     required this.icon,
     required this.onTap,
   });
 
+  final String eyebrow;
   final String title;
   final String subtitle;
+  final String imagePath;
+  final Alignment imageAlignment;
+  final bool flipImage;
   final IconData icon;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     return Material(
-      color: BrandPalette.white,
+      color: _homeGreen,
+      elevation: 9,
+      shadowColor: const Color(0xFF00552F).withValues(alpha: .25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(_cardRadius),
-        side: const BorderSide(color: Color(0xFFDCE5DF)),
+        borderRadius: BorderRadius.circular(28),
+        side: BorderSide(color: Colors.white.withValues(alpha: .72), width: 1),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        child: SizedBox(
+          height: 140,
+          child: Stack(
+            fit: StackFit.expand,
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Icon(icon, color: _homeGreen, size: 27),
-                  const Spacer(),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE4F2E9),
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.all(7),
-                      child: Icon(
-                        Icons.arrow_forward_rounded,
-                        color: _homeGreen,
-                        size: 18,
-                      ),
-                    ),
+              if (flipImage)
+                Transform.flip(
+                  flipX: true,
+                  child: Image.asset(
+                    imagePath,
+                    fit: BoxFit.cover,
+                    alignment: imageAlignment,
+                    errorBuilder: (context, error, stackTrace) =>
+                        const ColoredBox(color: _homeGreen),
                   ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                title,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: const Color(0xFF111111),
-                  fontWeight: FontWeight.w700,
+                )
+              else
+                Image.asset(
+                  imagePath,
+                  fit: BoxFit.cover,
+                  alignment: imageAlignment,
+                  errorBuilder: (context, error, stackTrace) =>
+                      const ColoredBox(color: _homeGreen),
+                ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: <Color>[
+                      Color(0xF200552F),
+                      Color(0xE600552F),
+                      Color(0x9900552F),
+                      Color(0x0000552F),
+                    ],
+                    stops: <double>[0, .47, .7, 1],
+                  ),
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: const Color(0xFF111111),
-                  height: 1.35,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyTripsMessage extends StatelessWidget {
-  const _EmptyTripsMessage({required this.title, required this.subtitle});
-
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: BrandPalette.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xFFDCE5DF)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
-        child: Row(
-          children: <Widget>[
-            const Icon(Icons.alt_route_rounded, color: _homeGreen, size: 30),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    title,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: const Color(0xFF111111),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    subtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: const Color(0xFF111111),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              Icons.chevron_right_rounded,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _UpcomingTripRow extends StatelessWidget {
-  const _UpcomingTripRow({required this.trip, required this.l10n});
-
-  final UpcomingTrip trip;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final detail = trip.status == TripStatus.ongoing
-        ? '${l10n.rideStatusOngoing} · ${trip.timeLabel}'
-        : trip.driverName == null
-        ? l10n.homeTripPending(trip.timeLabel)
-        : l10n.homeTripWithDriver(trip.timeLabel, trip.driverName!);
-
-    return Material(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Color(0xFFE2E8E3)),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push(AppRoutes.acceptedRide(trip.id)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(
-            children: <Widget>[
-              const Icon(
-                Icons.directions_car_outlined,
-                color: _homeGreen,
-                size: 21,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
+              Padding(
+                padding: const EdgeInsets.all(17),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: .18),
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: .38),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Icon(icon, color: Colors.white, size: 18),
+                            const SizedBox(width: 8),
+                            Text(
+                              eyebrow,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
                     Row(
                       children: <Widget>[
                         Expanded(
-                          child: Text(
-                            l10n.homeTripRoute(trip.origin, trip.destination),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              color: const Color(0xFF111111),
-                              fontWeight: FontWeight.w600,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  fontSize: 20,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.1,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                subtitle,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontSize: 13,
+                                  color: Colors.white.withValues(alpha: .92),
+                                  height: 1.3,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(18),
+                            boxShadow: <BoxShadow>[
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: .16),
+                                blurRadius: 12,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: const SizedBox(
+                            width: 38,
+                            height: 38,
+                            child: Icon(
+                              Icons.arrow_forward_rounded,
+                              color: _homeGreen,
+                              size: 25,
                             ),
                           ),
                         ),
-                        if (trip.status != TripStatus.ongoing) ...<Widget>[
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFE4F2E9),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              trip.status == TripStatus.confirmed
-                                  ? l10n.tripStatusConfirmed
-                                  : l10n.tripStatusPending,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: _homeGreen,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
                       ],
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      detail,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: const Color(0xFF111111),
-                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              const Icon(Icons.chevron_right, color: Color(0xFF111111)),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _TrustCard extends StatelessWidget {
+  const _TrustCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      height: 70,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: const Color(0xFFDCECE2)),
+        gradient: const LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: <Color>[Colors.white, Color(0xFFDDF5E7)],
+        ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: const Color(0xFF00552F).withValues(alpha: .09),
+            blurRadius: 22,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Positioned(
+            right: 0,
+            top: 0,
+            bottom: 0,
+            width: 94,
+            child: Image.asset(
+              AppAssets.homeTrustPhoto,
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+            ),
+          ),
+          const Positioned(
+            top: 0,
+            bottom: 0,
+            right: 56,
+            width: 42,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: <Color>[Color(0x00DDF5E7), Color(0xFFDDF5E7)],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 81, 8),
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF00552F),
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                        color: const Color(0xFF00552F).withValues(alpha: .18),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.verified_user_rounded,
+                    color: Colors.white,
+                    size: 19,
+                  ),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Voyagez ensemble, en toute confiance',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontSize: 12,
+                          color: const Color(0xFF111111),
+                          fontWeight: FontWeight.w800,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        'Une communauté EMSI engagée pour un covoiturage plus responsable.',
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 11,
+                          color: const Color(0xFF626773),
+                          height: 1.25,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

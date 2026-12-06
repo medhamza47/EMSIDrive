@@ -16,6 +16,11 @@ abstract final class AppAssets {
   /// stays readable on dark surfaces.
   static const String logoDark = 'assets/images/logo_dark.png';
 
+  /// Photo backgrounds and role illustrations used on the home screen.
+  static const String homeDriverPhoto = 'assets/images/home_driver_road.jpg';
+  static const String homePassengerPhoto = 'assets/images/home_passenger.jpg';
+  static const String homeTrustPhoto = 'assets/images/home_trust.jpg';
+
   /// Wordmark matching the theme [brightness].
   static String logoFor(Brightness brightness) =>
       brightness == Brightness.dark ? logoDark : logo;

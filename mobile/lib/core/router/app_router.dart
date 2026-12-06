@@ -347,7 +347,9 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: Colors.white,
+      extendBody: true,
       body: AppBackground(
+        showFullArtwork: navigationShell.currentIndex == AppTab.home.index,
         child: Theme(
           data: Theme.of(context)
               .copyWith(scaffoldBackgroundColor: Colors.transparent),
