@@ -24,6 +24,7 @@ Thumbs.db
 .env
 .env.local
 *.log
+.railway/
 
 # Local data
 /data/

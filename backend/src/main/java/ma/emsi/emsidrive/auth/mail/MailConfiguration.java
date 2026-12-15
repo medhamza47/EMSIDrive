@@ -8,10 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.mail.javamail.JavaMailSender;
 
-/**
- * Uses SMTP when {@code spring.mail.host} is configured. Without it, requests are
- * still accepted but no email leaves the server: the code is never logged.
- */
+/** Selects Brevo's HTTPS API when configured, otherwise falls back to SMTP. */
 @Configuration
 public class MailConfiguration {
 
@@ -20,7 +17,11 @@ public class MailConfiguration {
     @Bean
     CodeMailer codeMailer(
             ObjectProvider<JavaMailSender> sender,
-            @Value("${app.mail.from:EMSIDrive <no-reply@emsidrive.local>}") String from) {
+            @Value("${app.mail.from:EMSIDrive <no-reply@emsidrive.local>}") String from,
+            @Value("${app.mail.brevo-api-key:}") String brevoApiKey) {
+        if (!brevoApiKey.isBlank()) {
+            return new BrevoApiCodeMailer(brevoApiKey, from);
+        }
         JavaMailSender smtp = sender.getIfAvailable();
         if (smtp != null) {
             return new SmtpCodeMailer(smtp, from);

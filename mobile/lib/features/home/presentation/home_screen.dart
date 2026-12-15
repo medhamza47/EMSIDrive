@@ -228,8 +228,6 @@ class _GreetingHeader extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
-                const Text('\u{1F44B}', style: TextStyle(fontSize: 24)),
               ],
             ),
             const SizedBox(height: 3),
@@ -510,7 +508,7 @@ class _TrustCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        'Voyagez ensemble, en toute confiance',
+                        'Ensemble, en toute confiance',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleSmall?.copyWith(

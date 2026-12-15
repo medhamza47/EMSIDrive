@@ -14,7 +14,7 @@ public class OpenRouterScheduleAnalyzer extends VisionScheduleAnalyzer {
 
     public OpenRouterScheduleAnalyzer(ObjectMapper mapper,
             @Value("${app.schedule.openrouter-api-key:}") String apiKey,
-            @Value("${app.schedule.openrouter-model:particle-ai/particle-1:free}") String model,
+            @Value("${app.schedule.openrouter-model:nvidia/nemotron-3.5-super-vl:free}") String model,
             @Value("${app.schedule.openrouter-url:https://openrouter.ai/api/v1/chat/completions}") String endpoint,
             @Value("${app.schedule.openrouter-timeout-seconds:120}") int timeoutSeconds) {
         super(mapper, apiKey, model, endpoint);

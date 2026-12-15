@@ -1,0 +1,13 @@
+.git
+admin-web
+deploy
+presentation
+scripts
+backend/.env*
+backend/target
+mobile/android
+mobile/ios
+mobile/build
+mobile/.dart_tool
+mobile/assets/images
+mobile/assets/vehicles

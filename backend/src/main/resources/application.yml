@@ -34,16 +34,18 @@ spring:
     baseline-on-migrate: true
 
 app:
-  # Sender of password reset emails. The SMTP server itself is configured with the
-  # standard SPRING_MAIL_HOST, SPRING_MAIL_PORT, SPRING_MAIL_USERNAME and
-  # SPRING_MAIL_PASSWORD variables; without a host, no email is sent.
+  # Prefer Brevo's HTTPS API on Railway Free, Trial, and Hobby: those plans block SMTP.
+  # The API key is a Brevo API key, not an SMTP key. Local dev can keep using Mailpit.
   mail:
     from: ${MAIL_FROM:EMSIDrive <no-reply@emsidrive.local>}
+    brevo-api-key: ${BREVO_API_KEY:}
   push:
     enabled: ${PUSH_ENABLED:false}
+    project-id: ${FIREBASE_PROJECT_ID:}
+    service-account-base64: ${FIREBASE_SERVICE_ACCOUNT_BASE64:}
   schedule:
     openrouter-api-key: ${OPENROUTER_API_KEY:}
-    openrouter-model: ${OPENROUTER_MODEL:particle-ai/particle-1:free}
+    openrouter-model: ${OPENROUTER_MODEL:nvidia/nemotron-3.5-super-vl:free}
     openrouter-url: ${OPENROUTER_URL:https://openrouter.ai/api/v1/chat/completions}
     openrouter-timeout-seconds: ${OPENROUTER_TIMEOUT_SECONDS:120}
     gemini-api-key: ${GEMINI_API_KEY:}

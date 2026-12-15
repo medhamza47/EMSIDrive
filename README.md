@@ -27,7 +27,7 @@ Le mode **« Sur ce téléphone »** fonctionne immédiatement sans configuratio
 
 ```env
 OPENROUTER_API_KEY=<cle_openrouter_partagee_en_equipe>
-OPENROUTER_MODEL=particle-ai/particle-1:free
+OPENROUTER_MODEL=nvidia/nemotron-3.5-super-vl:free
 OPENROUTER_TIMEOUT_SECONDS=120
 ```
 
@@ -274,6 +274,11 @@ Sur le PC configuré, la clé serveur est conservée dans
 `-FirebaseCredentials 'chemin-du-fichier.json'` permet d’utiliser un autre fichier.
 Le backend doit être redémarré après un changement de configuration. Les collègues
 doivent installer leur configuration locale avant de tester Firebase.
+
+Sur Railway, définir `PUSH_ENABLED=true`, `FIREBASE_PROJECT_ID=emsidrive-a62d1`
+et `FIREBASE_SERVICE_ACCOUNT_BASE64` avec le JSON du compte de service encodé en
+Base64. Le compte de service doit appartenir au même projet Firebase et avoir
+Cloud Messaging HTTP v1 activé. Ne jamais enregistrer ce JSON dans le dépôt.
 
 ### Livraison et tests
 
@@ -631,22 +636,22 @@ Sans configuration, `docker compose up -d` (lancé aussi par
 pour lire le code. Aucun e-mail ne quitte le poste. Sur l’émulateur Android, l’API
 reste `http://10.0.2.2:8081`.
 
-#### Envoyer de vrais e-mails avec votre propre SMTP (Brevo)
+#### Envoyer de vrais e-mails avec Brevo
 
 Chaque développeur utilise **son propre compte** ; la clé SMTP ne doit jamais être
 partagée ni committée. Brevo offre 300 e-mails par jour gratuitement.
 
 1. Créer un compte sur [Brevo](https://www.brevo.com).
-2. Ouvrir [Clés SMTP](https://app.brevo.com/settings/keys/smtp) (menu du compte,
-   **SMTP & API → SMTP**). Noter le **Login** affiché (forme `xxxx@smtp-brevo.com`,
-   différent de l’adresse du compte), puis **Générer une nouvelle clé SMTP**. La clé
-   n’est affichée qu’une fois.
-3. Vérifier l’adresse d’expédition dans [Expéditeurs](https://app.brevo.com/senders)
+2. Vérifier l’adresse d’expédition dans [Expéditeurs](https://app.brevo.com/senders)
    (**Senders, Domains & Dedicated IPs → Senders**) : **Add sender**, puis cliquer le
    lien de confirmation reçu. Brevo refuse tout expéditeur non vérifié.
-4. Autoriser l’IP du poste dans
-   [IP autorisées](https://app.brevo.com/security/authorised_ips) (voir le dépannage).
-5. Créer `backend/.env.local` (ignoré par Git, chargé au démarrage du backend) :
+3. En production sur Railway Free, Trial ou Hobby, créer une **clé API Brevo** sous
+   **SMTP & API → Clés API et MCP**. Railway bloque le SMTP sortant sur ces offres;
+   l’application utilise donc l’API HTTPS Brevo. La clé API est distincte de la clé SMTP.
+   Définir les variables Railway `BREVO_API_KEY` et `MAIL_FROM` (par exemple
+   `EMSIDrive <adresse-verifiee@example.com>`). Ne jamais committer la clé.
+4. En local, `backend/.env.local` (ignoré par Git, chargé au démarrage) peut utiliser
+   Mailpit par défaut ou le SMTP Brevo de développeur :
 
 ```properties
 MAIL_HOST=smtp-relay.brevo.com
@@ -658,17 +663,12 @@ spring.mail.properties.mail.smtp.auth=true
 spring.mail.properties.mail.smtp.starttls.enable=true
 ```
 
-6. Redémarrer le backend (arrêter le processus Java du port 8081, puis
-   `.\scripts\start-backend.ps1 -Port 8081`). Ces valeurs remplacent Mailpit.
+5. Pour utiliser SMTP en local, redémarrer le backend (arrêter le processus Java du
+   port 8081, puis `./scripts/start-backend.ps1 -Port 8081`). Ces valeurs remplacent Mailpit.
 
-Tout fournisseur SMTP fonctionne de la même façon (Gmail avec un mot de passe
-d’application, Mailjet…) : seuls l’hôte, le port et les identifiants changent.
-En production, utiliser les variables d’environnement `SPRING_MAIL_HOST`,
-`SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD`, `MAIL_FROM` et
-`SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true`,
-`SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=true`. Sans hôte SMTP, les
-demandes sont acceptées mais aucun e-mail n’est envoyé, et un avertissement
-apparaît dans les journaux.
+En production, la clé API Brevo est envoyée dans l’en-tête `api-key` à
+`https://api.brevo.com/v3/smtp/email`. En local, les variables SMTP restent
+disponibles; si `BREVO_API_KEY` est configurée, l’envoi HTTPS est prioritaire.
 
 #### Dépannage des e-mails
 

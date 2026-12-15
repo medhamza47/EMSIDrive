@@ -4,9 +4,13 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import com.google.firebase.messaging.*;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,11 +23,22 @@ public class FirebasePushConfiguration {
     private static final Logger LOG = LoggerFactory.getLogger(FirebasePushConfiguration.class);
 
     @Bean(destroyMethod = "delete")
-    FirebaseApp pushFirebaseApp() throws IOException {
-        return FirebaseApp.initializeApp(FirebaseOptions.builder()
-                .setCredentials(GoogleCredentials.getApplicationDefault())
-                .setConnectTimeout(3000).setReadTimeout(5000)
-                .build(), "emsidrive-push");
+    FirebaseApp pushFirebaseApp(
+            @Value("${app.push.service-account-base64:}") String serviceAccountBase64,
+            @Value("${app.push.project-id:}") String projectId) throws IOException {
+        GoogleCredentials credentials = serviceAccountBase64.isBlank()
+                ? GoogleCredentials.getApplicationDefault()
+                : GoogleCredentials.fromStream(new ByteArrayInputStream(
+                        Base64.getDecoder().decode(serviceAccountBase64.trim())));
+
+        var options = FirebaseOptions.builder()
+                .setCredentials(credentials)
+                .setConnectTimeout(3000)
+                .setReadTimeout(5000);
+        if (!projectId.isBlank()) {
+            options.setProjectId(projectId.trim());
+        }
+        return FirebaseApp.initializeApp(options.build(), "emsidrive-push");
     }
 
     @Bean

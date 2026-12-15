@@ -50,7 +50,7 @@ Les dates sont obligatoires, ordonnées, avec une validité maximale d’un an.
 
 Le mode **En ligne** utilise OpenRouter lorsque `OPENROUTER_API_KEY` est configure
 dans `backend/.env.local` (ignore par Git). La cle reste exclusivement sur le serveur.
-Le modele par defaut est `particle-ai/particle-1:free` et peut etre change avec
+Le modele par defaut est `nvidia/nemotron-3.5-super-vl:free` et peut etre change avec
 `OPENROUTER_MODEL`. Le delai maximal par requete vaut 120 secondes
 (`OPENROUTER_TIMEOUT_SECONDS`, de 1 a 300).
 
