@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
-import 'core/theme/theme_mode_provider.dart';
 import 'l10n/app_localizations.dart';
 import 'features/notifications/presentation/push_host.dart';
 
@@ -21,9 +20,10 @@ class EmsiDriveApp extends ConsumerWidget {
       builder: (_, child) => PushHost(child: child ?? const SizedBox.shrink()),
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
+      // The redesigned screens (white background, Marrakech artwork) are built
+      // for the light theme only: in dark mode their text became unreadable.
       theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      themeMode: ref.watch(themeModeProvider),
+      themeMode: ThemeMode.light,
       locale: const Locale('fr'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
