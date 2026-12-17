@@ -144,8 +144,10 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: '/trip/:id',
-        builder: (_, state) =>
-            AcceptedRideScreen(id: state.pathParameters['id']!),
+        builder: (_, state) => AcceptedRideScreen(
+          id: state.pathParameters['id']!,
+          openChat: state.uri.queryParameters['tab'] == 'chat',
+        ),
         routes: [
           GoRoute(
             path: 'summary',

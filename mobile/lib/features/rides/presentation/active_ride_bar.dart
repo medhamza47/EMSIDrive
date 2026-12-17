@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/routes.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/in_app_banner.dart';
 import '../../auth/data/session_id_provider.dart';
 import '../../notifications/data/ride_notices_provider.dart';
 import '../application/active_rides_provider.dart';
+import '../application/open_chat.dart';
+import '../data/marketplace_api.dart';
+import '../domain/marketplace_models.dart';
 import 'trip_status.dart';
 
 class ActiveRideBar extends ConsumerStatefulWidget {
@@ -18,6 +23,78 @@ class ActiveRideBar extends ConsumerStatefulWidget {
 class _ActiveRideBarState extends ConsumerState<ActiveRideBar> {
   Set<String>? _seen;
   int? _session;
+
+  /// Announces a new notice with a banner at the top of the screen.
+  Future<void> _announce(RideNotice notice) async {
+    final chat = notice.title == chatMessageNotice;
+    // The message is already on screen when its chat is open.
+    if (chat && openChatTrip.value == notice.bookingId) return;
+    final l = AppLocalizations.of(context);
+    String? preview;
+    if (chat) {
+      try {
+        final messages = await ref
+            .read(marketplaceApiProvider)
+            .messages(notice.bookingId, 0);
+        preview = messages.where((message) => !message.mine).lastOrNull?.body;
+      } catch (_) {
+        /* The banner still announces the message without its text. */
+      }
+      if (!mounted || openChatTrip.value == notice.bookingId) return;
+    }
+    final colors = Theme.of(context).colorScheme;
+    // Captured now: the banner may be tapped after this bar left the screen.
+    final router = GoRouter.of(context);
+    HapticFeedback.mediumImpact();
+    InAppBanner.show(
+      context,
+      leading: chat
+          ? CircleAvatar(
+              radius: 20,
+              backgroundColor: colors.primaryContainer,
+              foregroundColor: colors.onPrimaryContainer,
+              child: Text(
+                _initials(notice.accepter),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            )
+          : CircleAvatar(
+              radius: 20,
+              backgroundColor: colors.primaryContainer,
+              foregroundColor: colors.primary,
+              child: Icon(_noticeIcon(notice.title)),
+            ),
+      title: chat
+          ? l.tripNewMessage(notice.accepter)
+          : rideNoticeLabel(l, notice),
+      subtitle: chat ? (preview ?? l.pushChatMessage) : null,
+      onTap: () => router.push(
+        chat
+            ? AppRoutes.tripChat(notice.bookingId)
+            : AppRoutes.acceptedRide(notice.bookingId),
+      ),
+    );
+  }
+
+  static String _initials(String name) {
+    final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+    final letters = words.take(2).map((w) => w[0].toUpperCase()).join();
+    return letters.isEmpty ? '?' : letters;
+  }
+
+  static IconData _noticeIcon(String title) => switch (title) {
+    'REQUEST_ACCEPTED' ||
+    'OFFER_ACCEPTED' ||
+    'BOOKING_CONFIRMED' => Icons.check_circle_rounded,
+    'TRIP_STARTED' ||
+    'RIDE_EN_ROUTE' ||
+    'RIDE_IN_PROGRESS' => Icons.directions_car_rounded,
+    'RIDE_ARRIVED' => Icons.place_rounded,
+    'TRIP_COMPLETED' || 'RIDE_COMPLETED' => Icons.flag_rounded,
+    'TRIP_CANCELLED' || 'RIDE_CANCELLED' => Icons.cancel_rounded,
+    _ => Icons.notifications_rounded,
+  };
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionIdProvider);
@@ -35,16 +112,7 @@ class _ActiveRideBarState extends ConsumerState<ActiveRideBar> {
           : notices.where((n) => !n.seen && !_seen!.contains(n.id)).firstOrNull;
       _seen = notices.map((n) => n.id).toSet();
       if (fresh != null && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(rideNoticeLabel(l, fresh)),
-            action: SnackBarAction(
-              label: l.tripFollow,
-              onPressed: () =>
-                  context.push(AppRoutes.acceptedRide(fresh.bookingId)),
-            ),
-          ),
-        );
+        _announce(fresh);
         ref.invalidate(activeRidesProvider);
       }
     });
@@ -76,7 +144,12 @@ class _ActiveRideBarState extends ConsumerState<ActiveRideBar> {
           style: TextStyle(color: colors.onPrimaryContainer),
         ),
         trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push(AppRoutes.acceptedRide(ride.id)),
+        // With unread messages, the bar opens the chat directly.
+        onTap: () => context.push(
+          unread > 0
+              ? AppRoutes.tripChat(ride.id)
+              : AppRoutes.acceptedRide(ride.id),
+        ),
       ),
     );
   }

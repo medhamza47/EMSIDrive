@@ -15,6 +15,7 @@ import '../../auth/data/session_id_provider.dart';
 import '../../notifications/data/ride_notices_provider.dart';
 import '../application/active_rides_provider.dart';
 import '../application/driver_tracking_provider.dart';
+import '../application/open_chat.dart';
 import '../data/marketplace_api.dart';
 import '../data/road_route_repository.dart';
 import '../domain/marketplace_models.dart';
@@ -26,8 +27,15 @@ import '../../home/application/home_controller.dart';
 import '../../reports/presentation/report_screens.dart';
 
 class AcceptedRideScreen extends ConsumerStatefulWidget {
-  const AcceptedRideScreen({required this.id, super.key});
+  const AcceptedRideScreen({
+    required this.id,
+    this.openChat = false,
+    super.key,
+  });
   final String id;
+
+  /// Opens on the Chat tab, e.g. from a new-message banner.
+  final bool openChat;
   @override
   ConsumerState<AcceptedRideScreen> createState() => _AcceptedRideScreenState();
 }
@@ -35,8 +43,14 @@ class AcceptedRideScreen extends ConsumerStatefulWidget {
 class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   static const _chatIndex = 1;
-  late final _tabs = TabController(length: 2, vsync: this)
-    ..addListener(_onTabChanged);
+
+  /// Shared height of the chat field and its send button.
+  static const double _composerHeight = 52;
+  late final _tabs = TabController(
+    length: 2,
+    vsync: this,
+    initialIndex: widget.openChat ? _chatIndex : 0,
+  )..addListener(_onTabChanged);
   bool _markingRead = false;
   late final MarketplaceApi _api = ref.read(marketplaceApiProvider);
   late final int _session = ref.read(sessionIdProvider);
@@ -62,6 +76,12 @@ class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _trackOpenChat();
+    if (widget.openChat) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_markMessagesRead());
+      });
+    }
     _refresh();
     _timer = Timer.periodic(const Duration(seconds: 4), (_) => _refresh());
   }
@@ -69,6 +89,7 @@ class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _foreground = state == AppLifecycleState.resumed;
+    _trackOpenChat();
     if (_foreground) {
       setState(() {});
       unawaited(_refresh());
@@ -270,8 +291,17 @@ class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
   }
 
   void _onTabChanged() {
-    if (!_tabs.indexIsChanging && _tabs.index == _chatIndex) {
-      unawaited(_markMessagesRead());
+    if (_tabs.indexIsChanging) return;
+    _trackOpenChat();
+    if (_tabs.index == _chatIndex) unawaited(_markMessagesRead());
+  }
+
+  /// Tells the app this trip's chat is on screen, so no banner announces it.
+  void _trackOpenChat() {
+    if (_tabs.index == _chatIndex && _foreground) {
+      openChatTrip.value = widget.id;
+    } else if (openChatTrip.value == widget.id) {
+      openChatTrip.value = null;
     }
   }
 
@@ -295,6 +325,7 @@ class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    if (openChatTrip.value == widget.id) openChatTrip.value = null;
     _tabs.dispose();
     _timer?.cancel();
     _routeVersion++;
@@ -744,28 +775,102 @@ class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
           )
         else
           Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _draft,
-                    maxLength: 1000,
-                    maxLines: 3,
-                    minLines: 1,
-                    decoration: InputDecoration(
-                      hintText: l.writeChatMessage,
-                      counterText: '',
-                    ),
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            // One pill: the round send button sits inside it, on the right.
+            // Grey while there is nothing to send, green as soon as there is.
+            child: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _draft,
+              builder: (context, draft, _) {
+                final ready = draft.text.trim().isNotEmpty && !_sending;
+                return Container(
+                  constraints: const BoxConstraints(minHeight: _composerHeight),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(_composerHeight / 2),
                   ),
-                ),
-                IconButton.filled(
-                  tooltip: l.sendChatMessage,
-                  onPressed: _sending ? null : _send,
-                  icon: const Icon(Icons.send),
-                ),
-              ],
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          key: const ValueKey('chat-draft'),
+                          controller: _draft,
+                          maxLength: 1000,
+                          maxLines: 4,
+                          minLines: 1,
+                          textCapitalization: TextCapitalization.sentences,
+                          decoration: InputDecoration(
+                            hintText: l.writeChatMessage,
+                            counterText: '',
+                            isDense: true,
+                            filled: false,
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            contentPadding: const EdgeInsets.fromLTRB(
+                              20,
+                              15,
+                              8,
+                              15,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(5),
+                        child: Tooltip(
+                          message: l.sendChatMessage,
+                          child: Semantics(
+                            button: true,
+                            enabled: ready,
+                            child: AnimatedScale(
+                              scale: ready || _sending ? 1 : .86,
+                              duration: const Duration(milliseconds: 180),
+                              curve: Curves.easeOutBack,
+                              child: AnimatedContainer(
+                                key: const ValueKey('chat-send'),
+                                duration: const Duration(milliseconds: 180),
+                                width: _composerHeight - 10,
+                                height: _composerHeight - 10,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: ready || _sending
+                                      ? colors.primary
+                                      : colors.outlineVariant,
+                                ),
+                                child: Material(
+                                  type: MaterialType.transparency,
+                                  child: InkWell(
+                                    customBorder: const CircleBorder(),
+                                    onTap: ready ? _send : null,
+                                    child: Center(
+                                      child: _sending
+                                          ? SizedBox.square(
+                                              dimension: 18,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2.2,
+                                                color: colors.onPrimary,
+                                              ),
+                                            )
+                                          : Icon(
+                                              Icons.arrow_upward_rounded,
+                                              size: 22,
+                                              color: ready
+                                                  ? colors.onPrimary
+                                                  : colors.surface,
+                                            ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
       ],
