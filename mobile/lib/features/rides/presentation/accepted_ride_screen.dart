@@ -33,7 +33,11 @@ class AcceptedRideScreen extends ConsumerStatefulWidget {
 }
 
 class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
+  static const _chatIndex = 1;
+  late final _tabs = TabController(length: 2, vsync: this)
+    ..addListener(_onTabChanged);
+  bool _markingRead = false;
   late final MarketplaceApi _api = ref.read(marketplaceApiProvider);
   late final int _session = ref.read(sessionIdProvider);
   final _draft = TextEditingController();
@@ -265,9 +269,33 @@ class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
     }
   }
 
+  void _onTabChanged() {
+    if (!_tabs.indexIsChanging && _tabs.index == _chatIndex) {
+      unawaited(_markMessagesRead());
+    }
+  }
+
+  /// Opening the chat reads its new messages: the red badge goes away.
+  Future<void> _markMessagesRead() async {
+    final unread = ref.read(unreadMessagesProvider(widget.id));
+    if (_markingRead || unread.isEmpty) return;
+    _markingRead = true;
+    try {
+      await Future.wait([
+        for (final notice in unread) _api.markRead(notice.id),
+      ]);
+    } catch (_) {
+      /* The badge stays and the next refresh tries again. */
+    } finally {
+      _markingRead = false;
+    }
+    if (mounted) ref.invalidate(rideNoticesProvider);
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _tabs.dispose();
     _timer?.cancel();
     _routeVersion++;
     _draft.dispose();
@@ -363,54 +391,65 @@ class _AcceptedRideScreenState extends ConsumerState<AcceptedRideScreen>
     final l = AppLocalizations.of(context),
         colors = Theme.of(context).colorScheme;
     final ride = _current ? _ride : null;
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(ride?.partner ?? l.acceptedRideTitle),
-          actions: [
-            if (ride != null && ride.stage.active)
-              IconButton(
-                tooltip: l.tripCall,
-                onPressed: () => _call(ride),
-                icon: const Icon(Icons.call),
-              ),
-            if (ride != null)
-              IconButton(
-                tooltip: l.reportTitle,
-                icon: const Icon(Icons.flag_outlined),
-                onPressed: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        ReportScreen(contextData: {'bookingId': ride.id}),
-                  ),
+    final unread = ref.watch(unreadMessagesProvider(widget.id)).length;
+    ref.listen(unreadMessagesProvider(widget.id), (_, next) {
+      // A message arriving while the chat is open is read right away.
+      if (next.isNotEmpty && _tabs.index == _chatIndex) {
+        unawaited(_markMessagesRead());
+      }
+    });
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(ride?.partner ?? l.acceptedRideTitle),
+        actions: [
+          if (ride != null && ride.stage.active)
+            IconButton(
+              tooltip: l.tripCall,
+              onPressed: () => _call(ride),
+              icon: const Icon(Icons.call),
+            ),
+          if (ride != null)
+            IconButton(
+              tooltip: l.reportTitle,
+              icon: const Icon(Icons.flag_outlined),
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      ReportScreen(contextData: {'bookingId': ride.id}),
                 ),
               ),
+            ),
+        ],
+        bottom: TabBar(
+          controller: _tabs,
+          labelColor: colors.primary,
+          unselectedLabelColor: colors.onSurfaceVariant,
+          indicatorColor: colors.primary,
+          tabs: [
+            Tab(text: l.tripFollow, icon: const Icon(Icons.near_me_outlined)),
+            Tab(
+              text: l.rideChat,
+              icon: Badge(
+                key: const ValueKey('chat-unread-badge'),
+                isLabelVisible: unread > 0,
+                label: Text(unread > 9 ? '9+' : '$unread'),
+                child: const Icon(Icons.chat_outlined),
+              ),
+            ),
           ],
-          bottom: TabBar(
-            labelColor: colors.primary,
-            unselectedLabelColor: colors.onSurfaceVariant,
-            indicatorColor: colors.primary,
-            tabs: [
-              Tab(text: l.tripFollow, icon: const Icon(Icons.near_me_outlined)),
-              Tab(text: l.rideChat, icon: const Icon(Icons.chat_outlined)),
-            ],
-          ),
         ),
-        body: SafeArea(
-          child: ride == null
-              ? Center(
-                  child: _loadingError
-                      ? TextButton(
-                          onPressed: _refresh,
-                          child: Text(l.retryLabel),
-                        )
-                      : const CircularProgressIndicator(),
-                )
-              : TabBarView(
-                  children: [_mapTab(context, ride), _chatTab(context)],
-                ),
-        ),
+      ),
+      body: SafeArea(
+        child: ride == null
+            ? Center(
+                child: _loadingError
+                    ? TextButton(onPressed: _refresh, child: Text(l.retryLabel))
+                    : const CircularProgressIndicator(),
+              )
+            : TabBarView(
+                controller: _tabs,
+                children: [_mapTab(context, ride), _chatTab(context)],
+              ),
       ),
     );
   }

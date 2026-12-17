@@ -50,13 +50,19 @@ class _ActiveRideBarState extends ConsumerState<ActiveRideBar> {
     });
     final ride = ref.watch(activeRidesProvider).asData?.value.firstOrNull;
     if (ride == null) return const SizedBox.shrink();
+    final unread = ref.watch(unreadMessagesProvider(ride.id)).length;
     return Material(
       color: colors.primaryContainer,
       child: ListTile(
         dense: true,
-        leading: Icon(
-          Icons.directions_car_filled,
-          color: colors.onPrimaryContainer,
+        leading: Badge(
+          key: const ValueKey('active-ride-unread-badge'),
+          isLabelVisible: unread > 0,
+          label: Text(unread > 9 ? '9+' : '$unread'),
+          child: Icon(
+            Icons.directions_car_filled,
+            color: colors.onPrimaryContainer,
+          ),
         ),
         title: Text(
           ride.partner,
