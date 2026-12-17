@@ -1384,6 +1384,204 @@ abstract class AppLocalizations {
   /// **'Mes trajets'**
   String get myAcceptedRides;
 
+  /// Ride mode switch: looking for a ride
+  ///
+  /// In fr, this message translates to:
+  /// **'Passager'**
+  String get rideModePassenger;
+
+  /// Ride mode switch: offering a ride
+  ///
+  /// In fr, this message translates to:
+  /// **'Conducteur'**
+  String get rideModeDriver;
+
+  /// Passenger section listing drivers' offers
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajets proposés'**
+  String get rideSectionOffersForPassenger;
+
+  /// Passenger section listing their own requests
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes demandes'**
+  String get rideSectionMyRequests;
+
+  /// Driver section listing passengers' requests
+  ///
+  /// In fr, this message translates to:
+  /// **'Passagers'**
+  String get rideSectionPassengers;
+
+  /// Driver section listing their own offers
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes offres'**
+  String get rideSectionMyOffers;
+
+  /// Floating button opening the request sheet
+  ///
+  /// In fr, this message translates to:
+  /// **'Je cherche un trajet'**
+  String get rideFabRequest;
+
+  /// Floating button opening the offer sheet
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer un trajet'**
+  String get rideFabOffer;
+
+  /// Driver mode without any vehicle
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute ton véhicule pour proposer des trajets aux passagers.'**
+  String get rideDriverNeedsVehicle;
+
+  /// Button opening the vehicles screen from driver mode
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un véhicule'**
+  String get rideAddVehicle;
+
+  /// Empty passenger offers section
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun trajet proposé pour le moment. Publie une demande : les conducteurs la verront.'**
+  String get rideEmptyOffersForPassenger;
+
+  /// Empty driver passengers section
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun passager ne cherche de trajet pour le moment.'**
+  String get rideEmptyPassengers;
+
+  /// Empty passenger requests section
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu n’as pas encore de demande.'**
+  String get rideEmptyMyRequests;
+
+  /// Empty driver offers section
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu n’as pas encore proposé de trajet.'**
+  String get rideEmptyMyOffers;
+
+  /// Title of the request creation sheet
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle demande'**
+  String get composerRequestTitle;
+
+  /// Title of the offer creation sheet
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle offre'**
+  String get composerOfferTitle;
+
+  /// Composer step 1 title
+  ///
+  /// In fr, this message translates to:
+  /// **'Où vas-tu ?'**
+  String get composerStepWhere;
+
+  /// Composer step 2 title
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand pars-tu ?'**
+  String get composerStepWhen;
+
+  /// Composer step 3 title
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers détails'**
+  String get composerStepDetails;
+
+  /// Composer step indicator for screen readers
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {step} sur 3'**
+  String composerStepCounter(int step);
+
+  /// Composer button to the next step
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get composerNext;
+
+  /// Composer button to the previous step
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get composerBack;
+
+  /// Composer label above the campus choice
+  ///
+  /// In fr, this message translates to:
+  /// **'Campus'**
+  String get composerCampusLabel;
+
+  /// Composer helper under the map point
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton point de rendez-vous en ville'**
+  String get composerCityPointHint;
+
+  /// Quick departure chip
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans 30 min'**
+  String get composerWhenIn30;
+
+  /// Quick departure chip
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans 1 h'**
+  String get composerWhenIn1h;
+
+  /// Quick departure chip
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain 8:00'**
+  String get composerWhenTomorrow8;
+
+  /// Quick departure chip opening the date and time pickers
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre date…'**
+  String get composerWhenOther;
+
+  /// Composer price label
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix par place'**
+  String get composerPricePerSeat;
+
+  /// Composer price validation
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prix doit être supérieur à 0 DH.'**
+  String get composerPriceMustBePositive;
+
+  /// Composer price value
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} DH'**
+  String composerPriceValue(String price);
+
+  /// Snackbar after publishing a request
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande publiée. Les conducteurs peuvent la voir.'**
+  String get composerPublishedRequest;
+
+  /// Snackbar after publishing an offer
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajet publié. Les passagers peuvent le réserver.'**
+  String get composerPublishedOffer;
+
   /// No description provided for @refreshListings.
   ///
   /// In fr, this message translates to:

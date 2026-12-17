@@ -97,7 +97,9 @@
     "description": "Button sending the reset code"
   },
   "backToLoginLabel": "Retour à la connexion",
-  "@backToLoginLabel": { "description": "Link returning from an authentication step to login" },
+  "@backToLoginLabel": {
+    "description": "Link returning from an authentication step to login"
+  },
   "resetPasswordTitle": "Nouveau mot de passe",
   "@resetPasswordTitle": {
     "description": "Title of the reset password screen"
@@ -193,13 +195,21 @@
     "description": "Placeholder shown in the full name field"
   },
   "firstNameLabel": "Prénom",
-  "@firstNameLabel": { "description": "First name field on the student registration screen" },
+  "@firstNameLabel": {
+    "description": "First name field on the student registration screen"
+  },
   "firstNameHint": "Ali",
-  "@firstNameHint": { "description": "First name placeholder on the student registration screen" },
+  "@firstNameHint": {
+    "description": "First name placeholder on the student registration screen"
+  },
   "lastNameLabel": "Nom",
-  "@lastNameLabel": { "description": "Last name field on the student registration screen" },
+  "@lastNameLabel": {
+    "description": "Last name field on the student registration screen"
+  },
   "lastNameHint": "Mahraoui",
-  "@lastNameHint": { "description": "Last name placeholder on the student registration screen" },
+  "@lastNameHint": {
+    "description": "Last name placeholder on the student registration screen"
+  },
   "phoneNumberLabel": "Téléphone (optionnel)",
   "@phoneNumberLabel": {
     "description": "Label of the optional phone number field"
@@ -546,6 +556,148 @@
   "rideRequests": "Demandes",
   "rideOffers": "Offres",
   "myAcceptedRides": "Mes trajets",
+  "rideModePassenger": "Passager",
+  "@rideModePassenger": {
+    "description": "Ride mode switch: looking for a ride"
+  },
+  "rideModeDriver": "Conducteur",
+  "@rideModeDriver": {
+    "description": "Ride mode switch: offering a ride"
+  },
+  "rideSectionOffersForPassenger": "Trajets proposés",
+  "@rideSectionOffersForPassenger": {
+    "description": "Passenger section listing drivers' offers"
+  },
+  "rideSectionMyRequests": "Mes demandes",
+  "@rideSectionMyRequests": {
+    "description": "Passenger section listing their own requests"
+  },
+  "rideSectionPassengers": "Passagers",
+  "@rideSectionPassengers": {
+    "description": "Driver section listing passengers' requests"
+  },
+  "rideSectionMyOffers": "Mes offres",
+  "@rideSectionMyOffers": {
+    "description": "Driver section listing their own offers"
+  },
+  "rideFabRequest": "Je cherche un trajet",
+  "@rideFabRequest": {
+    "description": "Floating button opening the request sheet"
+  },
+  "rideFabOffer": "Proposer un trajet",
+  "@rideFabOffer": {
+    "description": "Floating button opening the offer sheet"
+  },
+  "rideDriverNeedsVehicle": "Ajoute ton véhicule pour proposer des trajets aux passagers.",
+  "@rideDriverNeedsVehicle": {
+    "description": "Driver mode without any vehicle"
+  },
+  "rideAddVehicle": "Ajouter un véhicule",
+  "@rideAddVehicle": {
+    "description": "Button opening the vehicles screen from driver mode"
+  },
+  "rideEmptyOffersForPassenger": "Aucun trajet proposé pour le moment. Publie une demande : les conducteurs la verront.",
+  "@rideEmptyOffersForPassenger": {
+    "description": "Empty passenger offers section"
+  },
+  "rideEmptyPassengers": "Aucun passager ne cherche de trajet pour le moment.",
+  "@rideEmptyPassengers": {
+    "description": "Empty driver passengers section"
+  },
+  "rideEmptyMyRequests": "Tu n’as pas encore de demande.",
+  "@rideEmptyMyRequests": {
+    "description": "Empty passenger requests section"
+  },
+  "rideEmptyMyOffers": "Tu n’as pas encore proposé de trajet.",
+  "@rideEmptyMyOffers": {
+    "description": "Empty driver offers section"
+  },
+  "composerRequestTitle": "Nouvelle demande",
+  "@composerRequestTitle": {
+    "description": "Title of the request creation sheet"
+  },
+  "composerOfferTitle": "Nouvelle offre",
+  "@composerOfferTitle": {
+    "description": "Title of the offer creation sheet"
+  },
+  "composerStepWhere": "Où vas-tu ?",
+  "@composerStepWhere": {
+    "description": "Composer step 1 title"
+  },
+  "composerStepWhen": "Quand pars-tu ?",
+  "@composerStepWhen": {
+    "description": "Composer step 2 title"
+  },
+  "composerStepDetails": "Derniers détails",
+  "@composerStepDetails": {
+    "description": "Composer step 3 title"
+  },
+  "composerStepCounter": "Étape {step} sur 3",
+  "@composerStepCounter": {
+    "description": "Composer step indicator for screen readers",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "composerNext": "Suivant",
+  "@composerNext": {
+    "description": "Composer button to the next step"
+  },
+  "composerBack": "Retour",
+  "@composerBack": {
+    "description": "Composer button to the previous step"
+  },
+  "composerCampusLabel": "Campus",
+  "@composerCampusLabel": {
+    "description": "Composer label above the campus choice"
+  },
+  "composerCityPointHint": "Ton point de rendez-vous en ville",
+  "@composerCityPointHint": {
+    "description": "Composer helper under the map point"
+  },
+  "composerWhenIn30": "Dans 30 min",
+  "@composerWhenIn30": {
+    "description": "Quick departure chip"
+  },
+  "composerWhenIn1h": "Dans 1 h",
+  "@composerWhenIn1h": {
+    "description": "Quick departure chip"
+  },
+  "composerWhenTomorrow8": "Demain 8:00",
+  "@composerWhenTomorrow8": {
+    "description": "Quick departure chip"
+  },
+  "composerWhenOther": "Autre date…",
+  "@composerWhenOther": {
+    "description": "Quick departure chip opening the date and time pickers"
+  },
+  "composerPricePerSeat": "Prix par place",
+  "@composerPricePerSeat": {
+    "description": "Composer price label"
+  },
+  "composerPriceMustBePositive": "Le prix doit être supérieur à 0 DH.",
+  "@composerPriceMustBePositive": {
+    "description": "Composer price validation"
+  },
+  "composerPriceValue": "{price} DH",
+  "@composerPriceValue": {
+    "description": "Composer price value",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "composerPublishedRequest": "Demande publiée. Les conducteurs peuvent la voir.",
+  "@composerPublishedRequest": {
+    "description": "Snackbar after publishing a request"
+  },
+  "composerPublishedOffer": "Trajet publié. Les passagers peuvent le réserver.",
+  "@composerPublishedOffer": {
+    "description": "Snackbar after publishing an offer"
+  },
   "refreshListings": "Actualiser",
   "marketplaceLoadError": "Connexion au service indisponible. Réessayez.",
   "noRideRequests": "Aucune demande à venir.",

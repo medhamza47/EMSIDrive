@@ -6,7 +6,7 @@ import 'package:emsidrive_mobile/features/home/data/home_repository.dart';
 import 'package:emsidrive_mobile/features/home/data/home_repository_provider.dart';
 import 'package:emsidrive_mobile/features/home/domain/home_overview.dart';
 import 'package:emsidrive_mobile/features/home/domain/upcoming_trip.dart';
-import 'package:emsidrive_mobile/features/rides/presentation/ride_request_screen.dart';
+import 'package:emsidrive_mobile/features/rides/presentation/ride_composer_sheet.dart';
 import 'package:emsidrive_mobile/shared/widgets/avatar.dart';
 import 'package:emsidrive_mobile/shared/widgets/skeleton_loader.dart';
 import 'package:flutter/material.dart';
@@ -184,7 +184,7 @@ void main() {
       await tester.tap(find.text(l10n.homeSearchRideTitle));
       await tester.pumpAndSettle();
 
-      expect(find.text(l10n.rideOffers), findsOneWidget);
+      expect(find.text(l10n.rideSectionOffersForPassenger), findsOneWidget);
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         AppTab.rides.index,
@@ -199,12 +199,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester
-            .widget<RideRequestScreen>(find.byType(RideRequestScreen))
-            .isOffer,
+        tester.widget<RideComposerSheet>(find.byType(RideComposerSheet)).isOffer,
         isTrue,
       );
-      expect(find.text(l10n.offerTitle), findsOneWidget);
+      expect(find.text(l10n.composerOfferTitle), findsOneWidget);
     });
 
     testWidgets('reloads the overview on pull to refresh', (tester) async {

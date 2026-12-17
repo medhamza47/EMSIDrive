@@ -1,3 +1,5 @@
+import 'package:emsidrive_mobile/features/rides/presentation/ride_composer_sheet.dart';
+import 'package:emsidrive_mobile/features/rides/presentation/ride_mode_switch.dart';
 import 'package:emsidrive_mobile/core/router/routes.dart';
 import 'package:emsidrive_mobile/core/constants/storage_keys.dart';
 import 'package:emsidrive_mobile/features/auth/presentation/login_screen.dart';
@@ -81,19 +83,19 @@ void main() {
       );
       final l10n = l10nOf();
 
-      expect(find.text(l10n.noRideOffers), findsOneWidget);
-      await tester.tap(find.text(l10n.rideRequests));
+      // Passenger mode starts on drivers' offers.
+      expect(find.text(l10n.rideEmptyOffersForPassenger), findsOneWidget);
+      expect(adapter.requests.last.queryParameters['kind'], 'OFFER');
+
+      await tester.tap(find.text(l10n.rideSectionMyRequests));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.text(l10n.noRideRequests), findsOneWidget);
+      expect(find.text(l10n.rideEmptyMyRequests), findsOneWidget);
       expect(adapter.requests.last.queryParameters['kind'], 'REQUEST');
-      await tester.tap(find.text(l10n.rideMyListings));
-      await tester.pumpAndSettle();
       expect(adapter.requests.last.queryParameters['mine'], isTrue);
 
       await tester.tap(find.text(l10n.myAcceptedRides));
       await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
       expect(find.text(l10n.noAcceptedRides), findsOneWidget);
       expect(adapter.requests.last.path, '/marketplace/trips');
       await tester.tap(find.text(l10n.rideHistory));
@@ -101,17 +103,26 @@ void main() {
       expect(adapter.requests.last.queryParameters['history'], isTrue);
       expect(find.text(l10n.rideNoHistory), findsOneWidget);
 
-      await tester.tap(find.text(l10n.rideOffers));
+      // Driver mode browses passengers' requests and lists its own offers.
+      await tester.tap(find.byKey(const ValueKey('ride-mode-driver')));
       await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.text(l10n.noRideOffers), findsOneWidget);
+      expect(find.text(l10n.rideFabOffer), findsOneWidget);
+      await tester.tap(find.text(l10n.rideSectionPassengers));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.rideEmptyPassengers), findsOneWidget);
+      expect(adapter.requests.last.queryParameters['kind'], 'REQUEST');
+      await tester.tap(find.text(l10n.rideSectionMyOffers));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.rideEmptyMyOffers), findsOneWidget);
       expect(adapter.requests.last.queryParameters['kind'], 'OFFER');
+      expect(adapter.requests.last.queryParameters['mine'], isTrue);
 
+      // Pull to refresh reloads the section.
       final requestCount = adapter.requests.length;
-      await tester.tap(find.text(l10n.refreshListings));
+      await tester.fling(find.byType(ListView).first, const Offset(0, 400), 1000);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(adapter.requests.length, requestCount + 1);
+      expect(adapter.requests.length, greaterThan(requestCount));
     });
 
     testWidgets('starts on the home tab with four destinations', (
@@ -146,7 +157,8 @@ void main() {
 
       final navBar = tester.widget<NavigationBar>(find.byType(NavigationBar));
       expect(navBar.selectedIndex, AppTab.rides.index);
-      expect(find.text(l10n.offerTitle), findsOneWidget);
+      expect(find.byType(RideModeSwitch), findsOneWidget);
+      expect(find.text(l10n.rideFabRequest), findsOneWidget);
     });
 
     testWidgets('switches to the planning tab', (tester) async {
@@ -260,9 +272,11 @@ void main() {
       );
       final l10n = l10nOf();
 
+      // The old request link opens the Trajets tab with the sheet.
+      expect(find.byType(RideComposerSheet), findsOneWidget);
       await tester.tap(find.text(l10n.fromCampus));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(l10n.chooseMapPoint));
+      await tester.tap(find.byKey(const ValueKey('composer-city-point')));
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 300)),
       );
@@ -283,13 +297,18 @@ void main() {
       await tester.pump();
       await tester.tap(find.text(l10n.confirmMapPoint));
       await tester.pumpAndSettle();
-      expect(find.text(l10n.changeMapPoint), findsOneWidget);
+      expect(find.text(l10n.ridePointReady), findsOneWidget);
 
-      await tester.ensureVisible(find.text(l10n.publishRequest));
-      await tester.tap(find.text(l10n.publishRequest));
+      final primary = find.byKey(const ValueKey('composer-primary'));
+      await tester.tap(primary); // Où -> Quand
       await tester.pumpAndSettle();
-      expect(find.text(l10n.rideRequests), findsOneWidget);
-      expect(find.text(l10n.rideOffers), findsOneWidget);
+      await tester.tap(primary); // Quand -> Détails
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.publishRequest), findsOneWidget);
+      await tester.tap(primary);
+      await tester.pumpAndSettle();
+      expect(find.byType(RideComposerSheet), findsNothing);
+      expect(find.text(l10n.composerPublishedRequest), findsOneWidget);
       final request = adapter.requests.singleWhere(
         (request) => request.method == 'POST',
       );

@@ -705,6 +705,115 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myAcceptedRides => 'Mes trajets';
 
   @override
+  String get rideModePassenger => 'Passager';
+
+  @override
+  String get rideModeDriver => 'Conducteur';
+
+  @override
+  String get rideSectionOffersForPassenger => 'Trajets proposés';
+
+  @override
+  String get rideSectionMyRequests => 'Mes demandes';
+
+  @override
+  String get rideSectionPassengers => 'Passagers';
+
+  @override
+  String get rideSectionMyOffers => 'Mes offres';
+
+  @override
+  String get rideFabRequest => 'Je cherche un trajet';
+
+  @override
+  String get rideFabOffer => 'Proposer un trajet';
+
+  @override
+  String get rideDriverNeedsVehicle =>
+      'Ajoute ton véhicule pour proposer des trajets aux passagers.';
+
+  @override
+  String get rideAddVehicle => 'Ajouter un véhicule';
+
+  @override
+  String get rideEmptyOffersForPassenger =>
+      'Aucun trajet proposé pour le moment. Publie une demande : les conducteurs la verront.';
+
+  @override
+  String get rideEmptyPassengers =>
+      'Aucun passager ne cherche de trajet pour le moment.';
+
+  @override
+  String get rideEmptyMyRequests => 'Tu n’as pas encore de demande.';
+
+  @override
+  String get rideEmptyMyOffers => 'Tu n’as pas encore proposé de trajet.';
+
+  @override
+  String get composerRequestTitle => 'Nouvelle demande';
+
+  @override
+  String get composerOfferTitle => 'Nouvelle offre';
+
+  @override
+  String get composerStepWhere => 'Où vas-tu ?';
+
+  @override
+  String get composerStepWhen => 'Quand pars-tu ?';
+
+  @override
+  String get composerStepDetails => 'Derniers détails';
+
+  @override
+  String composerStepCounter(int step) {
+    return 'Étape $step sur 3';
+  }
+
+  @override
+  String get composerNext => 'Suivant';
+
+  @override
+  String get composerBack => 'Retour';
+
+  @override
+  String get composerCampusLabel => 'Campus';
+
+  @override
+  String get composerCityPointHint => 'Ton point de rendez-vous en ville';
+
+  @override
+  String get composerWhenIn30 => 'Dans 30 min';
+
+  @override
+  String get composerWhenIn1h => 'Dans 1 h';
+
+  @override
+  String get composerWhenTomorrow8 => 'Demain 8:00';
+
+  @override
+  String get composerWhenOther => 'Autre date…';
+
+  @override
+  String get composerPricePerSeat => 'Prix par place';
+
+  @override
+  String get composerPriceMustBePositive =>
+      'Le prix doit être supérieur à 0 DH.';
+
+  @override
+  String composerPriceValue(String price) {
+    return '$price DH';
+  }
+
+  @override
+  String get composerPublishedRequest =>
+      'Demande publiée. Les conducteurs peuvent la voir.';
+
+  @override
+  String get composerPublishedOffer =>
+      'Trajet publié. Les passagers peuvent le réserver.';
+
+  @override
   String get refreshListings => 'Actualiser';
 
   @override
