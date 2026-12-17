@@ -3,20 +3,33 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class VehicleBrand {
-  const VehicleBrand({required this.name, required this.logoPath});
+  const VehicleBrand({required this.name, this.logoPath});
 
   final String name;
-  final String logoPath;
+  final String? logoPath;
 
-  static Future<List<VehicleBrand>>? _brandsFuture;
+  static final Map<String, Future<List<VehicleBrand>>> _brandsFutures = {};
 
-  static Future<List<VehicleBrand>> loadAll() {
-    return _brandsFuture ??= _load();
+  static Future<List<VehicleBrand>> loadAll({String vehicleType = 'VOITURE'}) {
+    final type = vehicleType.toUpperCase();
+    return _brandsFutures.putIfAbsent(type, () => _load(type));
   }
 
-  static Future<List<VehicleBrand>> _load() async {
+  static Future<List<VehicleBrand>> _load(String vehicleType) async {
+    if (vehicleType == 'MOTO') {
+      final models = await VehicleModel.loadAll();
+      final names =
+          models
+              .where((model) => model.vehicleType == vehicleType)
+              .map((model) => model.brand)
+              .toSet()
+              .toList()
+            ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+      return names.map((name) => VehicleBrand(name: name)).toList();
+    }
     final source = await rootBundle.loadString(
       'assets/vehicles/brands/logos.json',
     );
@@ -36,32 +49,78 @@ class VehicleBrand {
 }
 
 class VehicleModel {
-  const VehicleModel({required this.brand, required this.name, this.photoPath});
+  const VehicleModel({
+    required this.brand,
+    required this.name,
+    required this.vehicleType,
+    this.photoPath,
+    this.photoAuthor,
+    this.photoLicense,
+    this.photoLicenseUrl,
+    this.photoSourcePage,
+    this.photoChanges,
+  });
 
   final String name;
   final String? photoPath;
+  final String vehicleType;
+  final String? photoAuthor;
+  final String? photoLicense;
+  final String? photoLicenseUrl;
+  final String? photoSourcePage;
+  final String? photoChanges;
 
   static Future<List<VehicleModel>>? _modelsFuture;
 
-  static Future<List<VehicleModel>> loadForBrand(String brand) async {
+  static Future<List<VehicleModel>> loadForBrand(
+    String brand, {
+    String vehicleType = 'VOITURE',
+  }) async {
     final models = await (_modelsFuture ??= _loadAll());
     return models
-        .where((model) => model.brand.toLowerCase() == brand.toLowerCase())
+        .where(
+          (model) =>
+              model.vehicleType == vehicleType.toUpperCase() &&
+              model.brand.toLowerCase() == brand.toLowerCase(),
+        )
         .toList(growable: false);
   }
+
+  static Future<List<VehicleModel>> loadAll() => _modelsFuture ??= _loadAll();
 
   final String brand;
 
   static Future<List<VehicleModel>> _loadAll() async {
     final source = await rootBundle.loadString('assets/vehicles/catalog.json');
     final data = jsonDecode(source) as Map<String, dynamic>;
+    final photoCredits = <String, Map<String, dynamic>>{
+      for (final raw in data['images'] as List<dynamic>)
+        '${(raw['type'] as String? ?? 'VOITURE').toUpperCase()}|'
+                '${(raw['brand'] as String).trim().toLowerCase()}|'
+                '${(raw['model'] as String).trim().toLowerCase()}':
+            raw as Map<String, dynamic>,
+    };
     return (data['models'] as List<dynamic>)
         .map((entry) {
           final model = entry as Map<String, dynamic>;
+          final vehicleType = (model['type'] as String? ?? 'VOITURE')
+              .toUpperCase();
+          final credit =
+              photoCredits['$vehicleType|${(model['brand'] as String).trim().toLowerCase()}|'
+                  '${(model['model'] as String).trim().toLowerCase()}'];
           return VehicleModel(
             brand: model['brand'] as String,
             name: model['model'] as String,
+            vehicleType: vehicleType,
             photoPath: model['image'] as String?,
+            photoAuthor: credit?['author'] as String?,
+            photoLicense: credit?['license'] as String?,
+            photoLicenseUrl: credit?['licenseUrl'] as String?,
+            photoSourcePage: credit?['sourcePage'] as String?,
+            photoChanges: [
+              credit?['imageChanges'] as String?,
+              credit?['imageNote'] as String?,
+            ].whereType<String>().where((value) => value.isNotEmpty).join(' '),
           );
         })
         .toList(growable: false);
@@ -74,6 +133,7 @@ class VehicleBrandSelector extends StatelessWidget {
     required this.onChanged,
     this.allowClear = true,
     this.onModelSelected,
+    this.vehicleType = 'VOITURE',
     super.key,
   });
 
@@ -81,6 +141,7 @@ class VehicleBrandSelector extends StatelessWidget {
   final ValueChanged<String?> onChanged;
   final bool allowClear;
   final ValueChanged<VehicleModel>? onModelSelected;
+  final String vehicleType;
 
   Future<void> _openPicker(BuildContext context) async {
     await showModalBottomSheet<void>(
@@ -89,6 +150,7 @@ class VehicleBrandSelector extends StatelessWidget {
       useSafeArea: true,
       showDragHandle: true,
       builder: (_) => _VehicleBrandPickerSheet(
+        vehicleType: vehicleType,
         onBrandSelected: (brand) => onChanged(brand.name),
         onModelSelected: onModelSelected,
       ),
@@ -101,7 +163,10 @@ class VehicleBrandSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Marque de voiture', style: theme.textTheme.titleSmall),
+        Text(
+          vehicleType == 'MOTO' ? 'Marque de moto' : 'Marque de voiture',
+          style: theme.textTheme.titleSmall,
+        ),
         const SizedBox(height: 8),
         OutlinedButton(
           onPressed: () => _openPicker(context),
@@ -115,7 +180,7 @@ class VehicleBrandSelector extends StatelessWidget {
             children: [
               if (selectedBrand case final brand?) ...[
                 FutureBuilder<List<VehicleBrand>>(
-                  future: VehicleBrand.loadAll(),
+                  future: VehicleBrand.loadAll(vehicleType: vehicleType),
                   builder: (context, snapshot) {
                     final matches = snapshot.data?.where(
                       (item) => item.name == brand,
@@ -128,7 +193,11 @@ class VehicleBrandSelector extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
               ] else ...[
-                const Icon(Icons.directions_car_outlined),
+                Icon(
+                  vehicleType == 'MOTO'
+                      ? Icons.two_wheeler_outlined
+                      : Icons.directions_car_outlined,
+                ),
                 const SizedBox(width: 12),
               ],
               Expanded(
@@ -160,11 +229,13 @@ class VehicleBrandSelector extends StatelessWidget {
 class _VehicleBrandPickerSheet extends StatefulWidget {
   const _VehicleBrandPickerSheet({
     required this.onBrandSelected,
+    required this.vehicleType,
     this.onModelSelected,
   });
 
   final ValueChanged<VehicleBrand> onBrandSelected;
   final ValueChanged<VehicleModel>? onModelSelected;
+  final String vehicleType;
 
   @override
   State<_VehicleBrandPickerSheet> createState() =>
@@ -242,7 +313,7 @@ class _VehicleBrandPickerSheetState extends State<_VehicleBrandPickerSheet> {
             const SizedBox(height: 8),
             Expanded(
               child: FutureBuilder<List<VehicleBrand>>(
-                future: VehicleBrand.loadAll(),
+                future: VehicleBrand.loadAll(vehicleType: widget.vehicleType),
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
                     return const Center(
@@ -254,7 +325,10 @@ class _VehicleBrandPickerSheetState extends State<_VehicleBrandPickerSheet> {
                   }
                   if (_selectedBrand != null) {
                     return FutureBuilder<List<VehicleModel>>(
-                      future: VehicleModel.loadForBrand(_selectedBrand!.name),
+                      future: VehicleModel.loadForBrand(
+                        _selectedBrand!.name,
+                        vehicleType: widget.vehicleType,
+                      ),
                       builder: (context, modelSnapshot) {
                         if (modelSnapshot.hasError) {
                           return const Center(
@@ -364,6 +438,46 @@ class _VehicleModelTile extends StatelessWidget {
   final VehicleModel model;
   final VoidCallback? onTap;
 
+  Future<void> _showPhotoCredits(BuildContext context) async {
+    final source = model.photoSourcePage;
+    final licenseUrl = model.photoLicenseUrl;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Crédits de la photo'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Auteur : ${model.photoAuthor ?? 'non renseigné'}'),
+            const SizedBox(height: 8),
+            Text('Licence : ${model.photoLicense ?? 'non renseignée'}'),
+            if (model.photoChanges case final changes?) ...[
+              const SizedBox(height: 8),
+              Text(changes),
+            ],
+          ],
+        ),
+        actions: [
+          if (source != null && source.isNotEmpty)
+            TextButton(
+              onPressed: () => launchUrl(Uri.parse(source)),
+              child: const Text('Voir la source'),
+            ),
+          if (licenseUrl != null && licenseUrl.isNotEmpty)
+            TextButton(
+              onPressed: () => launchUrl(Uri.parse(licenseUrl)),
+              child: const Text('Voir la licence'),
+            ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Fermer'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final photoPath = model.photoPath;
@@ -378,7 +492,9 @@ class _VehicleModelTile extends StatelessWidget {
               ? ColoredBox(
                   color: Theme.of(context).colorScheme.surfaceContainerHigh,
                   child: Icon(
-                    Icons.directions_car_outlined,
+                    model.vehicleType == 'MOTO'
+                        ? Icons.two_wheeler_outlined
+                        : Icons.directions_car_outlined,
                     color: Theme.of(context).colorScheme.primary,
                   ),
                 )
@@ -388,7 +504,9 @@ class _VehicleModelTile extends StatelessWidget {
                   errorBuilder: (context, error, stackTrace) => ColoredBox(
                     color: Theme.of(context).colorScheme.surfaceContainerHigh,
                     child: Icon(
-                      Icons.directions_car_outlined,
+                      model.vehicleType == 'MOTO'
+                          ? Icons.two_wheeler_outlined
+                          : Icons.directions_car_outlined,
                       color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
@@ -396,7 +514,19 @@ class _VehicleModelTile extends StatelessWidget {
         ),
       ),
       title: Text(model.name),
-      trailing: onTap == null ? null : const Icon(Icons.add_circle_outline),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (model.photoAuthor != null || model.photoLicense != null)
+            IconButton(
+              tooltip: 'Crédits de la photo',
+              visualDensity: VisualDensity.compact,
+              onPressed: () => _showPhotoCredits(context),
+              icon: const Icon(Icons.info_outline, size: 20),
+            ),
+          if (onTap != null) const Icon(Icons.add_circle_outline),
+        ],
+      ),
       onTap: onTap,
     );
   }
@@ -410,9 +540,15 @@ class _BrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = brand.logoPath.toLowerCase().endsWith('.svg')
-        ? SvgPicture.asset(brand.logoPath, fit: BoxFit.contain)
-        : Image.asset(brand.logoPath, fit: BoxFit.contain);
+    final logoPath = brand.logoPath;
+    final image = logoPath == null
+        ? Icon(
+            Icons.two_wheeler_outlined,
+            color: Theme.of(context).colorScheme.primary,
+          )
+        : logoPath.toLowerCase().endsWith('.svg')
+        ? SvgPicture.asset(logoPath, fit: BoxFit.contain)
+        : Image.asset(logoPath, fit: BoxFit.contain);
     return Container(
       width: size,
       height: size,

@@ -43,6 +43,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    - assets/vehicles/
+    - assets/vehicles/catalog.json
     - assets/vehicles/brands/
+    - assets/vehicles/cars/
+    - assets/vehicles/motorcycles/
     - assets/maps/marrakech.geojson

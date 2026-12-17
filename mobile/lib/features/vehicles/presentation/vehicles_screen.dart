@@ -185,9 +185,7 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
   void initState() {
     super.initState();
     _session = ref.read(sessionIdProvider);
-    _selectedBrand = widget.vehicle?.type == 'MOTO'
-        ? null
-        : widget.vehicle?.brand;
+    _selectedBrand = widget.vehicle?.brand;
   }
 
   final _form = GlobalKey<FormState>();
@@ -285,8 +283,34 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
                   ],
                   onChanged: _saving
                       ? null
-                      : (value) => setState(() => _type = value!),
+                      : (value) => setState(() {
+                          if (value != _type) {
+                            _selectedBrand = null;
+                            _brand.clear();
+                            _model.clear();
+                          }
+                          _type = value!;
+                        }),
                 ),
+                if (_type == 'MOTO')
+                  VehicleBrandSelector(
+                    selectedBrand: _selectedBrand,
+                    vehicleType: 'MOTO',
+                    onModelSelected: (model) {
+                      setState(() {
+                        _selectedBrand = model.brand;
+                        _brand.text = model.brand;
+                        _model.text = model.name;
+                      });
+                    },
+                    onChanged: _saving
+                        ? (_) {}
+                        : (brand) => setState(() {
+                            _selectedBrand = brand;
+                            _brand.text = brand ?? '';
+                            _model.clear();
+                          }),
+                  ),
                 if (_type == 'VOITURE')
                   FormField<String>(
                     initialValue: _selectedBrand,
@@ -299,6 +323,7 @@ class _VehicleEditScreenState extends ConsumerState<VehicleEditScreen> {
                         VehicleBrandSelector(
                           selectedBrand: _selectedBrand,
                           allowClear: false,
+                          vehicleType: 'VOITURE',
                           onModelSelected: (model) {
                             setState(() {
                               _selectedBrand = model.brand;

@@ -19,7 +19,7 @@ from io import BytesIO
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "mobile/assets/vehicles/catalog.json"
-ASSET_DIR = ROOT / "mobile/assets/vehicles"
+ASSET_DIR = ROOT / "mobile/assets/vehicles/cars"
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "EMSIDrive vehicle image catalog (open data research)"}
 CARMAX_HEADERS = {
@@ -236,7 +236,7 @@ def main() -> int:
         filename = f"{slug(brand)}-{slug(name)}.jpg"
         path = ASSET_DIR / filename
         result["image"].save(path, format="JPEG", quality=86, optimize=True)
-        model["image"] = f"assets/vehicles/{filename}"
+        model["image"] = f"assets/vehicles/cars/{filename}"
         model["imageStatus"] = (
             "photo_catalogue_source_license_non_precisee"
             if result.get("sourceType") == "catalog_page"
@@ -256,7 +256,7 @@ def main() -> int:
                     if result.get("sourceType") != "catalog_page"
                     else {}
                 ),
-                "image": f"assets/vehicles/{filename}",
+                "image": f"assets/vehicles/cars/{filename}",
                 **(
                     {"sourceType": "CarMax model page"}
                     if result.get("sourceType") == "catalog_page"
