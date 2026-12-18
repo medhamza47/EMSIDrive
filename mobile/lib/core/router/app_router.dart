@@ -26,8 +26,8 @@ import '../../features/rides/presentation/active_ride_bar.dart';
 import '../../features/rides/presentation/trip_summary_screen.dart';
 import '../../features/rides/presentation/marketplace_screens.dart';
 import '../../features/rides/presentation/driver_screens.dart';
-import '../../features/rides/presentation/ride_request_screen.dart';
 import '../../features/rides/presentation/ride_tracking_screen.dart';
+import '../../features/rides/application/ride_mode_provider.dart';
 import '../../features/rides/presentation/rides_screen.dart';
 import '../../features/schedule/presentation/schedule_screens.dart';
 import '../../features/schedule/domain/schedule_models.dart';
@@ -144,8 +144,10 @@ GoRouter createAppRouter({
       ),
       GoRoute(
         path: '/trip/:id',
-        builder: (_, state) =>
-            AcceptedRideScreen(id: state.pathParameters['id']!),
+        builder: (_, state) => AcceptedRideScreen(
+          id: state.pathParameters['id']!,
+          openChat: state.uri.queryParameters['tab'] == 'chat',
+        ),
         routes: [
           GoRoute(
             path: 'summary',
@@ -186,20 +188,27 @@ GoRouter createAppRouter({
             routes: <RouteBase>[
               GoRoute(
                 path: AppRoutes.rides,
-                builder: (_, state) => RidesScreen(
-                  key: ValueKey(
-                    '${state.uri.queryParameters['tab']}-${state.uri.queryParameters['history']}-${state.uri.queryParameters['passenger']}',
-                  ),
-                  passengerMode:
-                      state.uri.queryParameters['passenger'] == 'true',
-                  initialHistory:
-                      state.uri.queryParameters['history'] == 'true',
-                  initialTab: state.uri.queryParameters['tab'] == 'requests'
-                      ? 0
-                      : state.uri.queryParameters['tab'] == 'mine'
-                      ? 2
-                      : 1,
-                ),
+                builder: (_, state) {
+                  final query = state.uri.queryParameters;
+                  // Older links: passenger=true, tab=offers|requests|mine.
+                  final mode = switch (query['mode']) {
+                    'driver' => RideMode.driver,
+                    'passenger' => RideMode.passenger,
+                    _ => query['passenger'] == 'true' ? RideMode.passenger : null,
+                  };
+                  final section = switch (query['section'] ?? query['tab']) {
+                    'mine' || 'trips' => RideSection.trips,
+                    'own' => RideSection.mine,
+                    _ => RideSection.browse,
+                  };
+                  return RidesScreen(
+                    key: ValueKey(state.uri.query),
+                    initialMode: mode,
+                    initialSection: section,
+                    initialHistory: query['history'] == 'true',
+                    openComposer: query['create'] == 'true',
+                  );
+                },
                 routes: [
                   GoRoute(
                     path: 'listings/:kind/:id',
@@ -210,13 +219,16 @@ GoRouter createAppRouter({
                       id: state.pathParameters['id']!,
                     ),
                   ),
+                  // Creation now happens in the Trajets bottom sheet.
                   GoRoute(
                     path: 'request',
-                    builder: (_, _) => const RideRequestScreen(),
+                    redirect: (_, _) =>
+                        '${AppRoutes.rides}?mode=passenger&create=true',
                   ),
                   GoRoute(
                     path: 'offer',
-                    builder: (_, _) => const RideRequestScreen(isOffer: true),
+                    redirect: (_, _) =>
+                        '${AppRoutes.rides}?mode=driver&create=true',
                   ),
                   GoRoute(
                     path: 'nearby',

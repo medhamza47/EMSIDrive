@@ -168,9 +168,20 @@ void main() {
       await tester.tap(find.text(l.rideChat));
       await tester.pumpAndSettle();
       expect(find.text(l.noChatMessages), findsOneWidget);
+      // The send button stays grey and inactive while the field is empty.
+      final send = find.byKey(const ValueKey('chat-send'));
+      expect(
+        (tester.widget<AnimatedContainer>(send).decoration as BoxDecoration).color,
+        colors.outlineVariant,
+      );
       await tester.enterText(
         find.byType(TextField),
         'Je suis devant le campus.',
+      );
+      await tester.pump();
+      expect(
+        (tester.widget<AnimatedContainer>(send).decoration as BoxDecoration).color,
+        colors.primary,
       );
       await tester.tap(find.byTooltip(l.sendChatMessage));
       await tester.pumpAndSettle();

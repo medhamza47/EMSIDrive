@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/routes.dart';
-import '../../../core/theme/theme_mode_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/flow_page.dart';
@@ -54,55 +53,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return FlowPage(
       title: l.navProfile,
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
-              children: [
-                Text(
-                  l.appearanceTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                SegmentedButton<ThemeMode>(
-                  segments: [
-                    ButtonSegment(
-                      value: ThemeMode.light,
-                      icon: const Icon(Icons.light_mode_outlined),
-                      label: Text(l.appearanceLight),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.dark,
-                      icon: const Icon(Icons.dark_mode_outlined),
-                      label: Text(l.appearanceDark),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.system,
-                      icon: const Icon(Icons.phone_android),
-                      label: Text(l.appearanceSystem),
-                    ),
-                  ],
-                  selected: {ref.watch(themeModeProvider)},
-                  showSelectedIcon: false,
-                  onSelectionChanged: (selection) async {
-                    try {
-                      await ref
-                          .read(themeModeProvider.notifier)
-                          .choose(selection.single);
-                    } catch (_) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(l.appearanceSaveError)),
-                        );
-                      }
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
         const ImportJobCard(),
         ref
             .watch(profileControllerProvider)

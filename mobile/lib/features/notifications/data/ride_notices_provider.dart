@@ -38,3 +38,20 @@ final rideNoticesProvider = StreamProvider.autoDispose<List<RideNotice>>((ref) {
   });
   return updates.stream;
 });
+
+/// Notification title the server uses for each new chat message.
+const chatMessageNotice = 'CHAT_MESSAGE';
+
+/// Unread chat-message notices of one trip (booking id), newest first.
+final unreadMessagesProvider = Provider.autoDispose
+    .family<List<RideNotice>, String>((ref, bookingId) {
+      final notices = ref.watch(rideNoticesProvider).asData?.value ?? const [];
+      return notices
+          .where(
+            (n) =>
+                n.title == chatMessageNotice &&
+                !n.seen &&
+                n.bookingId == bookingId,
+          )
+          .toList(growable: false);
+    });

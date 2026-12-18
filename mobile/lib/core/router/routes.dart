@@ -56,6 +56,9 @@ abstract final class AppRoutes {
   static String suggestionDetail(String driverId) => '$suggestions/$driverId';
   static String listing(String kind, String id) => '$rides/listings/$kind/$id';
   static String acceptedRide(String id) => '/trip/$id';
+
+  /// Same trip, opened directly on its Chat tab.
+  static String tripChat(String id) => '/trip/$id?tab=chat';
   static String tripSummary(String id) => '/trip/$id/summary';
 
   /// Initial location shown when the app starts.
