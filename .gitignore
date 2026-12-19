@@ -34,6 +34,7 @@ Thumbs.db
 # Environment / secrets
 .env
 .env.local
+docs/report-preview/
 google-services.json
 GoogleService-Info.plist
 firebase-service-account*.json

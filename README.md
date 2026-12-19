@@ -39,6 +39,15 @@ OpenRouter. Réessayez ultérieurement ou utilisez le mode « Sur ce téléphone
 
 ## État du projet
 
+### Rapport de projet
+
+Le rapport conforme aux neuf livrables de la consigne est disponible en formats
+[Word](./docs/Rapport_projet_EMSIDrive.docx) et [PDF](./docs/Rapport_projet_EMSIDrive.pdf).
+Il présente le cahier des charges, les acteurs, les cas d’utilisation, l’architecture,
+le modèle de données, l’API, les tests, les limites et le plan de livraison. Le script
+[`generate_project_report.py`](./scripts/generate_project_report.py) permet de le
+régénérer depuis l’état courant du dépôt.
+
 ### Mise à jour du 23 novembre 2026
 
 Les changements de `feature/full-integration-ocr-presentation` sont intégrés dans
