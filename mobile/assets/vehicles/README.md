@@ -10,6 +10,12 @@ Les 432 modèles du catalogue ont maintenant un chemin d’image. Les photos Wik
 
 Les images sont enregistrées individuellement dans ce dossier et affichées par le sélecteur de modèles ainsi que par le widget `VehiclePhoto`.
 
+## Motos
+
+Les fiches motos sont séparées des voitures par le champ `type: "MOTO"` dans `catalog.json`. Leurs images sont rangées dans `motorcycles/`; le sélecteur de véhicules filtre les marques et les modèles selon le type choisi. Les photos disponibles sont aussi affichées sur les véhicules motos enregistrés.
+
+La liste fournie contient 668 modèles répartis sur 40 marques. Au 20 décembre 2026, 487 de ces modèles ont une photo libre correspondante dans le catalogue; les autres utilisent l’icône moto jusqu’à ce qu’une photo réutilisable soit trouvée. Les crédits, licences et sources des photos figurent dans `catalog.json`.
+
 ## Logos
 
 Les logos de marques sont dans `brands/`. Le manifeste `brands/logos.json` indique leur source et les informations de licence disponibles.

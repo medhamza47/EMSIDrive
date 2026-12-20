@@ -560,5 +560,7 @@
       "license": "Marque d?pos?e; identification et r?f?rence selon la source",
       "licenseUrl": "https://github.com/vehiclespecs/brand-logos/blob/3f0929e70e0a9a2a502063edc4b3e5c0146cba74/README.md#trademarks"
     }
-  ]
+  ],
+  "motorcycleLogos": [],
+  "motorcycleBrandSource": "https://github.com/vehiclesdb/vehiclesdb"
 }

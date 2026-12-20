@@ -8,6 +8,7 @@ class VehiclePhoto extends StatelessWidget {
   const VehiclePhoto({
     required this.brand,
     required this.model,
+    this.vehicleType = 'VOITURE',
     this.width = 72,
     this.height = 52,
     super.key,
@@ -15,6 +16,7 @@ class VehiclePhoto extends StatelessWidget {
 
   final String brand;
   final String model;
+  final String vehicleType;
   final double width;
   final double height;
 
@@ -39,7 +41,9 @@ class VehiclePhoto extends StatelessWidget {
   Widget _placeholder(BuildContext context) => ColoredBox(
     color: Theme.of(context).colorScheme.surfaceContainerHigh,
     child: Icon(
-      Icons.directions_car_outlined,
+      vehicleType.toUpperCase() == 'MOTO'
+          ? Icons.two_wheeler_outlined
+          : Icons.directions_car_outlined,
       color: Theme.of(context).colorScheme.primary,
     ),
   );

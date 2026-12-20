@@ -111,17 +111,11 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                         children: [
                           Row(
                             children: [
-                              if (vehicle.type == 'MOTO')
-                                const SizedBox(
-                                  width: 72,
-                                  height: 52,
-                                  child: Icon(Icons.two_wheeler),
-                                )
-                              else
-                                VehiclePhoto(
-                                  brand: vehicle.brand,
-                                  model: vehicle.model,
-                                ),
+                              VehiclePhoto(
+                                brand: vehicle.brand,
+                                model: vehicle.model,
+                                vehicleType: vehicle.type,
+                              ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(

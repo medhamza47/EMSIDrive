@@ -21,6 +21,18 @@ class VehicleBrand {
   static Future<List<VehicleBrand>> _load(String vehicleType) async {
     if (vehicleType == 'MOTO') {
       final models = await VehicleModel.loadAll();
+      final source = await rootBundle.loadString(
+        'assets/vehicles/brands/logos.json',
+      );
+      final data = jsonDecode(source) as Map<String, dynamic>;
+      final logos = <String, String>{
+        for (final raw in [
+          ...(data['logos'] as List<dynamic>),
+          ...((data['motorcycleLogos'] as List<dynamic>?) ?? const []),
+        ])
+          (raw['brand'] as String).trim().toLowerCase():
+              raw['image'] as String,
+      };
       final names =
           models
               .where((model) => model.vehicleType == vehicleType)
@@ -28,7 +40,14 @@ class VehicleBrand {
               .toSet()
               .toList()
             ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-      return names.map((name) => VehicleBrand(name: name)).toList();
+      return names
+          .map(
+            (name) => VehicleBrand(
+              name: name,
+              logoPath: logos[name.trim().toLowerCase()],
+            ),
+          )
+          .toList();
     }
     final source = await rootBundle.loadString(
       'assets/vehicles/brands/logos.json',
@@ -355,9 +374,21 @@ class _VehicleBrandPickerSheetState extends State<_VehicleBrandPickerSheet> {
                           children: [
                             Padding(
                               padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
-                              child: Text(
-                                '$photos photo(s) disponible(s) sur ${models.length} modèle(s)',
-                                style: theme.textTheme.bodySmall,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '$photos photo(s) disponible(s) sur ${models.length} modèle(s)',
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                  if (widget.vehicleType == 'MOTO') ...[
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      'Données modèles : VehiclesDB (CC BY 4.0)',
+                                      style: theme.textTheme.labelSmall,
+                                    ),
+                                  ],
+                                ],
                               ),
                             ),
                             Expanded(
