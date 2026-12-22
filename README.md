@@ -20,6 +20,35 @@ preserved.
 - `admin-web/` — Angular administration interface
 - `docs/` — contribution and project documentation
 
+## Run everything with Docker
+
+You only need Docker. From the repository root:
+
+```bash
+cp .env.example .env      # then change the two secrets
+docker compose up --build --wait
+```
+
+| Service | Address |
+|---|---|
+| Admin site | http://localhost:8091 |
+| API and Swagger UI | http://localhost:8090/swagger-ui/index.html |
+| Mail inbox (Mailpit) | http://localhost:8092 |
+
+The API creates the database tables at startup. Emails, such as registration
+codes, stay in Mailpit and never leave your computer. Change the ports in `.env`
+if one is already in use.
+
+To open the admin site, register an account, then give it the admin role:
+
+```bash
+docker compose exec postgres psql -U emsidrive -c \
+  "UPDATE users SET role = 'ADMIN' WHERE email = 'you@emsi-edu.ma'"
+```
+
+`docker compose down` stops the stack and keeps the data. Adding `-v` also
+deletes the data.
+
 ## Contribution workflow
 
 Create a focused branch from `main`, make a meaningful commit, and push it for
