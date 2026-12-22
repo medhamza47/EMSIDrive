@@ -47,3 +47,9 @@ handoff/
 
 # Coverage reports
 coverage/
+
+# Terraform: the state contains the generated secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+deploy/terraform/kubeconfig

@@ -1,0 +1,32 @@
+# Same dashboard, alerts and Loki settings as compose.monitoring.yaml.
+# They live outside this folder, so build with --load-restrictor LoadRestrictionsNone.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+labels:
+  - pairs: {app.kubernetes.io/part-of: emsidrive}
+resources:
+  - prometheus.yaml
+  - loki.yaml
+  - alloy.yaml
+  - grafana.yaml
+configMapGenerator:
+  - name: prometheus-config
+    namespace: monitoring
+    files:
+      - prometheus.yml
+      - ../../../monitoring/prometheus/alerts.yml
+  - name: loki-config
+    namespace: monitoring
+    files: [../../../monitoring/loki/loki.yaml]
+  - name: alloy-config
+    namespace: monitoring
+    files: [config.alloy]
+  - name: grafana-datasources
+    namespace: monitoring
+    files: [../../../monitoring/grafana/provisioning/datasources/datasources.yaml]
+  - name: grafana-providers
+    namespace: monitoring
+    files: [../../../monitoring/grafana/provisioning/dashboards/dashboards.yaml]
+  - name: grafana-dashboards
+    namespace: monitoring
+    files: [../../../monitoring/grafana/dashboards/emsidrive.json]

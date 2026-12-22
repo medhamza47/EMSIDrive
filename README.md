@@ -67,6 +67,11 @@ API serves its metrics on a private port that is not published. Alert rules are 
 [`monitoring/prometheus/alerts.yml`](./monitoring/prometheus/alerts.yml); they are
 shown in Prometheus, no message is sent yet.
 
+## Deploy to Kubernetes
+
+Terraform creates a local cluster with a staging and a production environment, and
+`deploy/deploy.sh` installs a version there. See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md).
+
 ## Contribution workflow
 
 Create a focused branch from `main`, make a meaningful commit, and push it for
