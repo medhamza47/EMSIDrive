@@ -68,7 +68,12 @@ void main() {
         );
         expect(tester.takeException(), isNull);
         if (scale > 1) {
-          await tester.ensureVisible(find.text(l10nOf().homeSearchRideTitle));
+          // The list is lazy: large text pushes the second card off screen.
+          await tester.scrollUntilVisible(
+            find.text(l10nOf().homeSearchRideTitle),
+            100,
+            scrollable: find.byType(Scrollable).first,
+          );
           await tester.pumpAndSettle();
         }
         expect(

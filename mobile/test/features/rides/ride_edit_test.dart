@@ -26,6 +26,7 @@ void main() {
       'status': 'OPEN',
       'revision': 'original-revision',
       'seats': 2,
+      'price_per_seat': 15,
       'vehicle_preference': 'CAR',
       'notes': 'Original notes',
       'origin_latitude': 31.632123,
@@ -77,6 +78,7 @@ void main() {
     });
     expect(request.data['listing']['campus'], 'TARGA');
     expect(request.data['listing']['seats'], 2);
+    expect(request.data['listing']['pricePerSeat'], 15);
     expect(request.data['listing']['notes'], 'Updated notes');
     expect(find.text('Open editor'), findsOneWidget);
     expect(tester.takeException(), isNull);

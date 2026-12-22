@@ -64,15 +64,19 @@ void main() {
 
   Future<void> fillForm(
     WidgetTester tester, {
-    String fullName = 'Yassine El Amrani',
+    String firstName = 'Yassine',
+    String lastName = 'El Amrani',
     String email = 'yassine.elamrani@emsi-edu.ma',
     String phoneNumber = '+212612345678',
     String password = 'secret123',
+    String? confirmation,
   }) async {
-    await tester.enterText(input(0), fullName);
-    await tester.enterText(input(1), email);
-    await tester.enterText(input(2), phoneNumber);
-    await tester.enterText(input(3), password);
+    await tester.enterText(input(0), firstName);
+    await tester.enterText(input(1), lastName);
+    await tester.enterText(input(2), email);
+    await tester.enterText(input(3), phoneNumber);
+    await tester.enterText(input(4), password);
+    await tester.enterText(input(5), confirmation ?? password);
     await tester.pump();
   }
 
@@ -82,19 +86,21 @@ void main() {
   }
 
   group('RegisterScreen', () {
-    testWidgets('renders the mockup copy and the four registration fields', (tester) async {
+    testWidgets('renders the mockup copy and the registration fields', (tester) async {
       await openRegisterScreen(tester, FakeAuthApi());
 
       expect(find.text(l10n.registerTitle), findsOneWidget);
       expect(find.text(l10n.registerSubtitle), findsOneWidget);
-      expect(find.text(l10n.fullNameLabel), findsOneWidget);
+      expect(find.text(l10n.firstNameLabel), findsOneWidget);
+      expect(find.text(l10n.lastNameLabel), findsOneWidget);
       expect(find.text(l10n.emailLabel), findsOneWidget);
       expect(find.text(l10n.phoneNumberLabel), findsOneWidget);
       expect(find.text(l10n.passwordLabel), findsOneWidget);
+      expect(find.text(l10n.confirmPasswordLabel), findsOneWidget);
       expect(find.text(l10n.registerSubmitLabel), findsOneWidget);
       expect(find.text(l10n.registerHasAccountPrompt), findsOneWidget);
       expect(find.text(l10n.loginLinkLabel), findsOneWidget);
-      expect(find.byType(AppTextField), findsNWidgets(4));
+      expect(find.byType(AppTextField), findsNWidgets(6));
     });
 
     testWidgets('reports the required field errors on an empty submit', (tester) async {
@@ -104,9 +110,10 @@ void main() {
       await tapSubmit(tester);
       await tester.pumpAndSettle();
 
-      expect(find.text(l10n.validationFullNameRequired), findsOneWidget);
+      // First and last name share a message, like password and confirmation.
+      expect(find.text(l10n.validationFullNameRequired), findsNWidgets(2));
       expect(find.text(l10n.validationEmailRequired), findsOneWidget);
-      expect(find.text(l10n.validationPasswordRequired), findsOneWidget);
+      expect(find.text(l10n.validationPasswordRequired), findsNWidgets(2));
       expect(api.registrationCodeRequests, isEmpty);
       expect(api.registerRequests, isEmpty);
     });
@@ -127,6 +134,18 @@ void main() {
       );
       expect(api.registrationCodeRequests, isEmpty);
       expect(api.registerRequests, isEmpty);
+    });
+
+    testWidgets('rejects a confirmation that differs from the password', (tester) async {
+      final api = FakeAuthApi();
+      await openRegisterScreen(tester, api);
+
+      await fillForm(tester, confirmation: 'other1234');
+      await tapSubmit(tester);
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.validationPasswordMismatch), findsOneWidget);
+      expect(api.registrationCodeRequests, isEmpty);
     });
 
     testWidgets('emails a code, then creates the account with it and lands on the home tab', (
@@ -294,8 +313,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(RegisterScreen), findsOneWidget);
-      expect(tester.widget<TextFormField>(input(0)).controller!.text, 'Yassine El Amrani');
-      expect(tester.widget<TextFormField>(input(1)).controller!.text, 'yassine.elamrani@emsi-edu.ma');
+      expect(tester.widget<TextFormField>(input(0)).controller!.text, 'Yassine');
+      expect(tester.widget<TextFormField>(input(1)).controller!.text, 'El Amrani');
+      expect(tester.widget<TextFormField>(input(2)).controller!.text, 'yassine.elamrani@emsi-edu.ma');
     });
 
     testWidgets('resends the code after the cooldown', (tester) async {

@@ -69,52 +69,23 @@ void main() {
       expect(find.byType(Avatar), findsOneWidget);
 
       expect(find.text(l10n.homeSearchRideTitle), findsOneWidget);
-      expect(find.text(l10n.homeSearchRideSubtitle), findsOneWidget);
+      expect(
+        find.text('Trouvez un conducteur et réservez une place.'),
+        findsOneWidget,
+      );
       expect(find.text(l10n.homeOfferRideTitle), findsOneWidget);
-      expect(find.text(l10n.homeOfferRideSubtitle), findsOneWidget);
+      expect(
+        find.text('Proposez un trajet et prenez des passagers.'),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('lists the upcoming trips with their status', (tester) async {
+    testWidgets('ends with the community trust card', (tester) async {
       await _pumpHome(tester, _StubHomeRepository());
-      final l10n = l10nOf();
-      await tester.drag(find.byType(ListView), const Offset(0, -350));
-      await tester.pumpAndSettle();
-
-      expect(find.text(l10n.homeUpcomingTripsTitle), findsOneWidget);
-      expect(
-        find.text(l10n.homeTripRoute('Guéliz', 'EMSI Marrakech')),
-        findsOneWidget,
-      );
-      expect(
-        find.text(l10n.homeTripWithDriver('Demain, 08:15', 'Salma B.')),
-        findsOneWidget,
-      );
-      expect(
-        find.text(l10n.homeTripRoute('EMSI Marrakech', 'Massira')),
-        findsOneWidget,
-      );
-      expect(find.text(l10n.homeTripPending('Jeudi, 17:30')), findsOneWidget);
-
-      expect(find.text(l10n.tripStatusConfirmed), findsOneWidget);
-      expect(find.text(l10n.tripStatusPending), findsOneWidget);
-    });
-
-    testWidgets('invites the student to ride when there is no trip', (
-      tester,
-    ) async {
-      await _pumpHome(
-        tester,
-        _StubHomeRepository(
-          overview: const HomeOverview(displayName: 'Yassine'),
-        ),
-      );
-      final l10n = l10nOf();
 
       await tester.drag(find.byType(ListView), const Offset(0, -350));
       await tester.pumpAndSettle();
-      expect(find.text(l10n.homeNoUpcomingTripsTitle), findsOneWidget);
-      expect(find.text(l10n.homeNoUpcomingTripsMessage), findsOneWidget);
-      expect(find.text(l10n.tripStatusConfirmed), findsNothing);
+      expect(find.text('Ensemble, en toute confiance'), findsOneWidget);
     });
   });
 
@@ -230,12 +201,9 @@ Future<void> _pumpHome(WidgetTester tester, HomeRepository repository) {
 /// Serves a canned overview and can fail its first calls.
 class _StubHomeRepository implements HomeRepository {
   _StubHomeRepository({
-    this.overview = _overview,
     this.failingCalls = 0,
     this.failure = const NetworkFailure(message: 'offline'),
   });
-
-  final HomeOverview overview;
 
   /// Number of leading calls that throw [failure].
   final int failingCalls;
@@ -251,7 +219,7 @@ class _StubHomeRepository implements HomeRepository {
     if (callCount <= failingCalls) {
       throw failure;
     }
-    return overview;
+    return _overview;
   }
 }
 
