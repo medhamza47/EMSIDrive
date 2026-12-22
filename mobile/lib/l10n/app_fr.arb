@@ -1,0 +1,1397 @@
+{
+  "@@locale": "fr",
+  "appName": "EMSIDrive",
+  "@appName": {
+    "description": "Application name shown in the app bar and store listing"
+  },
+  "navHome": "Accueil",
+  "@navHome": {
+    "description": "Bottom navigation label for the home tab"
+  },
+  "navRides": "Trajets",
+  "@navRides": {
+    "description": "Bottom navigation label for the rides tab"
+  },
+  "navNotifications": "Notifications",
+  "@navNotifications": {
+    "description": "Bottom navigation label for the notifications tab"
+  },
+  "navProfile": "Profil",
+  "@navProfile": {
+    "description": "Bottom navigation label for the profile tab"
+  },
+  "homeTitle": "Accueil",
+  "@homeTitle": {
+    "description": "Title of the home screen"
+  },
+  "ridesTitle": "Trajets",
+  "@ridesTitle": {
+    "description": "Title of the rides screen"
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Title of the notifications screen"
+  },
+  "profileTitle": "Profil",
+  "@profileTitle": {
+    "description": "Title of the profile screen"
+  },
+  "placeholderMessage": "Cet écran sera disponible dans une prochaine version.",
+  "@placeholderMessage": {
+    "description": "Shown on screens that are not implemented yet"
+  },
+  "retryLabel": "Réessayer",
+  "@retryLabel": {
+    "description": "Label of the retry action shown after a failed request"
+  },
+  "showPasswordTooltip": "Afficher le mot de passe",
+  "@showPasswordTooltip": {
+    "description": "Tooltip of the password visibility toggle when the password is hidden"
+  },
+  "hidePasswordTooltip": "Masquer le mot de passe",
+  "@hidePasswordTooltip": {
+    "description": "Tooltip of the password visibility toggle when the password is visible"
+  },
+  "genericErrorMessage": "Une erreur est survenue. Veuillez réessayer.",
+  "@genericErrorMessage": {
+    "description": "Fallback message for unexpected failures"
+  },
+  "networkErrorMessage": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+  "@networkErrorMessage": {
+    "description": "Message shown when the API cannot be reached"
+  },
+  "loginTitle": "Connexion",
+  "@loginTitle": {
+    "description": "Title of the login screen"
+  },
+  "loginSubtitle": "Utilisez votre adresse email étudiant EMSI.",
+  "@loginSubtitle": {
+    "description": "Subtitle of the login screen explaining which email to use"
+  },
+  "emailLabel": "Email étudiant",
+  "@emailLabel": {
+    "description": "Label of the email field"
+  },
+  "emailHint": "prenom.nom@emsi-edu.ma",
+  "@emailHint": {
+    "description": "Placeholder shown in the email field"
+  },
+  "passwordLabel": "Mot de passe",
+  "@passwordLabel": {
+    "description": "Label of the password field"
+  },
+  "forgotPasswordLabel": "Mot de passe oublié ?",
+  "@forgotPasswordLabel": {
+    "description": "Link opening the password reset flow"
+  },
+  "forgotPasswordTitle": "Mot de passe oublié ?",
+  "@forgotPasswordTitle": {
+    "description": "Title of the forgot password screen"
+  },
+  "forgotPasswordSubtitle": "Entrez votre adresse email étudiant pour recevoir un code de réinitialisation.",
+  "@forgotPasswordSubtitle": {
+    "description": "Explanation under the forgot password title"
+  },
+  "forgotPasswordSubmitLabel": "Envoyer le code",
+  "@forgotPasswordSubmitLabel": {
+    "description": "Button sending the reset code"
+  },
+  "backToLoginLabel": "Retour à la connexion",
+  "@backToLoginLabel": {
+    "description": "Link returning from an authentication step to login"
+  },
+  "resetPasswordTitle": "Nouveau mot de passe",
+  "@resetPasswordTitle": {
+    "description": "Title of the reset password screen"
+  },
+  "resetPasswordSubtitle": "Si un compte existe pour {email}, un code à 6 chiffres vient d’y être envoyé. Il est valable 15 minutes.",
+  "@resetPasswordSubtitle": {
+    "description": "Explanation under the reset password title; never confirms the account exists",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resetPasswordSignOutNote": "Après le changement, tous vos appareils seront déconnectés et la connexion par empreinte devra être réactivée.",
+  "@resetPasswordSignOutNote": {
+    "description": "Warning that a reset ends every session"
+  },
+  "resetCodeLabel": "Code reçu par e-mail",
+  "@resetCodeLabel": {
+    "description": "Label of the reset code field"
+  },
+  "resetCodeHint": "6 chiffres",
+  "@resetCodeHint": {
+    "description": "Hint of the reset code field"
+  },
+  "newPasswordLabel": "Nouveau mot de passe",
+  "@newPasswordLabel": {
+    "description": "Label of the new password field"
+  },
+  "confirmPasswordLabel": "Confirmer le mot de passe",
+  "@confirmPasswordLabel": {
+    "description": "Label of the password confirmation field"
+  },
+  "resetPasswordSubmitLabel": "Changer le mot de passe",
+  "@resetPasswordSubmitLabel": {
+    "description": "Button applying the new password"
+  },
+  "resendCodeLabel": "Renvoyer le code",
+  "@resendCodeLabel": {
+    "description": "Button asking for a new reset code"
+  },
+  "resendCodeCountdown": "Renvoyer le code dans {seconds} s",
+  "@resendCodeCountdown": {
+    "description": "Disabled resend button while the cooldown runs",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resetCodeResentMessage": "Si un compte existe, un nouveau code vient d’être envoyé.",
+  "@resetCodeResentMessage": {
+    "description": "Snackbar after asking for a new code"
+  },
+  "resetPasswordSuccessMessage": "Mot de passe modifié. Connectez-vous avec votre nouveau mot de passe.",
+  "@resetPasswordSuccessMessage": {
+    "description": "Snackbar after a successful reset"
+  },
+  "validationResetCodeInvalid": "Saisissez les 6 chiffres du code.",
+  "@validationResetCodeInvalid": {
+    "description": "Validation message for a code that is not 6 digits"
+  },
+  "validationPasswordMismatch": "Les deux mots de passe ne correspondent pas.",
+  "@validationPasswordMismatch": {
+    "description": "Validation message when the confirmation differs"
+  },
+  "invalidResetCodeErrorMessage": "Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.",
+  "@invalidResetCodeErrorMessage": {
+    "description": "Banner when the server rejects the reset code"
+  },
+  "loginSubmitLabel": "Se connecter",
+  "@loginSubmitLabel": {
+    "description": "Label of the submit button on the login screen"
+  },
+  "loginNoAccountPrompt": "Pas encore de compte ?",
+  "@loginNoAccountPrompt": {
+    "description": "Prompt shown at the bottom of the login screen before the register link"
+  },
+  "registerTitle": "Créer un compte",
+  "@registerTitle": {
+    "description": "Title of the register screen"
+  },
+  "registerSubtitle": "Rejoignez la communauté EMSI Marrakech.",
+  "@registerSubtitle": {
+    "description": "Subtitle of the register screen"
+  },
+  "fullNameLabel": "Nom complet",
+  "@fullNameLabel": {
+    "description": "Label of the full name field"
+  },
+  "fullNameHint": "Yassine El Amrani",
+  "@fullNameHint": {
+    "description": "Placeholder shown in the full name field"
+  },
+  "firstNameLabel": "Prénom",
+  "@firstNameLabel": {
+    "description": "First name field on the student registration screen"
+  },
+  "firstNameHint": "Ali",
+  "@firstNameHint": {
+    "description": "First name placeholder on the student registration screen"
+  },
+  "lastNameLabel": "Nom",
+  "@lastNameLabel": {
+    "description": "Last name field on the student registration screen"
+  },
+  "lastNameHint": "Mahraoui",
+  "@lastNameHint": {
+    "description": "Last name placeholder on the student registration screen"
+  },
+  "phoneNumberLabel": "Téléphone (optionnel)",
+  "@phoneNumberLabel": {
+    "description": "Label of the optional phone number field"
+  },
+  "phoneNumberHint": "+212612345678",
+  "@phoneNumberHint": {
+    "description": "Placeholder shown in the phone number field"
+  },
+  "passwordHelper": "8 caractères minimum.",
+  "@passwordHelper": {
+    "description": "Helper text under the password field on the register screen"
+  },
+  "registerSubmitLabel": "Créer mon compte",
+  "@registerSubmitLabel": {
+    "description": "Label of the submit button on the register screen"
+  },
+  "registerHasAccountPrompt": "Déjà un compte ?",
+  "@registerHasAccountPrompt": {
+    "description": "Prompt shown at the bottom of the register screen before the login link"
+  },
+  "createAccountLinkLabel": "Créer un compte",
+  "@createAccountLinkLabel": {
+    "description": "Link switching from the login screen to the register screen"
+  },
+  "loginLinkLabel": "Se connecter",
+  "@loginLinkLabel": {
+    "description": "Link switching from the register screen back to the login screen"
+  },
+  "registerSuccessMessage": "Votre compte a été créé. Bienvenue sur EMSIDrive !",
+  "@registerSuccessMessage": {
+    "description": "Confirmation shown after a successful registration"
+  },
+  "verifyEmailTitle": "Vérifiez votre adresse email",
+  "@verifyEmailTitle": {
+    "description": "Title of the email confirmation screen shown during registration"
+  },
+  "verifyEmailSubtitle": "Nous avons envoyé un code à 6 chiffres à {email}. Saisissez-le pour créer votre compte. Il est valable 15 minutes.",
+  "@verifyEmailSubtitle": {
+    "description": "Explanation under the email confirmation title",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyEmailSubmitLabel": "Continuer",
+  "@verifyEmailSubmitLabel": {
+    "description": "Button creating the account with the emailed code"
+  },
+  "verifyEmailChangeAddressLabel": "Modifier l’adresse e-mail",
+  "@verifyEmailChangeAddressLabel": {
+    "description": "Link going back to the registration form"
+  },
+  "verifyEmailCodeResentMessage": "Un nouveau code vient d’être envoyé.",
+  "@verifyEmailCodeResentMessage": {
+    "description": "Snackbar after asking for a new registration code"
+  },
+  "invalidVerificationCodeErrorMessage": "Code incorrect ou expiré. Vérifiez-le ou demandez-en un nouveau.",
+  "@invalidVerificationCodeErrorMessage": {
+    "description": "Banner when the server rejects the registration code"
+  },
+  "verificationCodeLimitErrorMessage": "Trop de codes demandés pour cette adresse. Réessayez dans une heure.",
+  "@verificationCodeLimitErrorMessage": {
+    "description": "Banner when the hourly code limit is reached"
+  },
+  "validationEmailRequired": "L'adresse email est obligatoire.",
+  "@validationEmailRequired": {
+    "description": "Validation message when the email field is empty"
+  },
+  "validationEmailInvalid": "Saisissez une adresse email valide.",
+  "@validationEmailInvalid": {
+    "description": "Validation message when the email is malformed"
+  },
+  "validationEmailDomain": "Utilisez votre adresse email étudiante EMSI (@{domain}).",
+  "@validationEmailDomain": {
+    "description": "Validation message when the email does not use an allowed student domain",
+    "placeholders": {
+      "domain": {
+        "type": "String",
+        "example": "emsi-edu.ma"
+      }
+    }
+  },
+  "validationPasswordRequired": "Le mot de passe est obligatoire.",
+  "@validationPasswordRequired": {
+    "description": "Validation message when the password field is empty"
+  },
+  "validationPasswordTooShort": "Le mot de passe doit contenir au moins {min} caractères.",
+  "@validationPasswordTooShort": {
+    "description": "Validation message when the password is shorter than the backend minimum",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordTooLong": "Le mot de passe ne peut pas dépasser {max} caractères.",
+  "@validationPasswordTooLong": {
+    "description": "Validation message when the password exceeds the backend maximum",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "validationFullNameRequired": "Le nom complet est obligatoire.",
+  "@validationFullNameRequired": {
+    "description": "Validation message when the full name field is empty"
+  },
+  "validationFullNameTooLong": "Le nom complet ne peut pas dépasser {max} caractères.",
+  "@validationFullNameTooLong": {
+    "description": "Validation message when the full name exceeds the backend maximum",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPhoneNumberInvalid": "Saisissez un numéro valide (9 à 20 chiffres, indicatif autorisé).",
+  "@validationPhoneNumberInvalid": {
+    "description": "Validation message when the phone number does not match the backend pattern"
+  },
+  "invalidCredentialsErrorMessage": "Email ou mot de passe incorrect.",
+  "@invalidCredentialsErrorMessage": {
+    "description": "Message shown when the backend rejects the credentials"
+  },
+  "emailDomainNotAllowedErrorMessage": "L'inscription est réservée aux emails étudiants EMSI.",
+  "@emailDomainNotAllowedErrorMessage": {
+    "description": "Message shown when the email domain is not in the backend allow-list"
+  },
+  "emailAlreadyUsedErrorMessage": "Un compte existe déjà avec cette adresse email.",
+  "@emailAlreadyUsedErrorMessage": {
+    "description": "Message shown when registering with an existing email"
+  },
+  "accountDisabledErrorMessage": "Ce compte est désactivé. Contactez l'administration.",
+  "@accountDisabledErrorMessage": {
+    "description": "Message shown when the account is disabled"
+  },
+  "timeoutErrorMessage": "Le serveur met trop de temps à répondre. Réessayez.",
+  "@timeoutErrorMessage": {
+    "description": "Message shown when the request times out"
+  },
+  "homeGreeting": "Bonjour,",
+  "@homeGreeting": {
+    "description": "Greeting prefix shown above the student first name on the home screen"
+  },
+  "homeSearchRideTitle": "Trouver un trajet",
+  "@homeSearchRideTitle": {
+    "description": "Title of the home action leading to the ride search"
+  },
+  "homeSearchRideSubtitle": "Votre campus, en bonne compagnie.",
+  "@homeSearchRideSubtitle": {
+    "description": "Subtitle of the home action leading to the ride search"
+  },
+  "homeOfferRideTitle": "Proposer un trajet",
+  "@homeOfferRideTitle": {
+    "description": "Title of the home action leading to publishing a ride"
+  },
+  "homeOfferRideSubtitle": "Partagez votre trajet avec d'autres étudiants.",
+  "@homeOfferRideSubtitle": {
+    "description": "Subtitle of the home action leading to publishing a ride"
+  },
+  "homeUpcomingTripsTitle": "Prochains trajets",
+  "@homeUpcomingTripsTitle": {
+    "description": "Title of the upcoming trips section on the home screen"
+  },
+  "homeTripRoute": "{origin} vers {destination}",
+  "@homeTripRoute": {
+    "description": "Route line of an upcoming trip card",
+    "placeholders": {
+      "origin": {
+        "type": "String",
+        "example": "Guéliz"
+      },
+      "destination": {
+        "type": "String",
+        "example": "EMSI Marrakech"
+      }
+    }
+  },
+  "homeTripWithDriver": "{time} - avec {driver}",
+  "@homeTripWithDriver": {
+    "description": "Subtitle of an upcoming trip card that names the driver",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Demain, 08:15"
+      },
+      "driver": {
+        "type": "String",
+        "example": "Salma B."
+      }
+    }
+  },
+  "homeTripPending": "{time} - en attente",
+  "@homeTripPending": {
+    "description": "Subtitle of an upcoming trip card whose booking is not confirmed yet",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Jeudi, 17:30"
+      }
+    }
+  },
+  "homeNoUpcomingTripsTitle": "Aucun trajet à venir",
+  "@homeNoUpcomingTripsTitle": {
+    "description": "Empty state title when the student has no upcoming trip"
+  },
+  "homeNoUpcomingTripsMessage": "Vos prochains trajets confirmés apparaîtront ici.",
+  "@homeNoUpcomingTripsMessage": {
+    "description": "Empty state message when the student has no upcoming trip"
+  },
+  "homeErrorTitle": "Impossible de charger l'accueil",
+  "@homeErrorTitle": {
+    "description": "Title of the error state on the home screen"
+  },
+  "tripStatusConfirmed": "Confirmé",
+  "@tripStatusConfirmed": {
+    "description": "Badge label for a confirmed trip"
+  },
+  "tripStatusPending": "En attente",
+  "@tripStatusPending": {
+    "description": "Badge label for a trip waiting for the driver answer"
+  },
+  "requestTitle": "Nouvelle demande",
+  "offerTitle": "Proposer un trajet",
+  "vehicleMotorcycle": "Moto",
+  "vehicleCar": "Voiture",
+  "vehicleAny": "Peu importe",
+  "flowRequired": "Renseignez ce champ.",
+  "demoOrigin": "Guéliz, Marrakech",
+  "demoDistrict": "Guéliz",
+  "demoCampus": "EMSI Marrakech",
+  "tripOrigin": "Départ",
+  "tripDestination": "Destination",
+  "vehiclePreference": "Véhicule souhaité",
+  "seatCount": "Nombre de places",
+  "removeSeat": "Retirer une place",
+  "addSeat": "Ajouter une place",
+  "optionalMessage": "Message (facultatif)",
+  "demoRideMessage": "Je peux aussi partir à 08:30.",
+  "publishOffer": "Publier le trajet",
+  "publishRequest": "Publier la demande",
+  "demoOfferSaved": "Trajet proposé dans la démonstration.",
+  "nearbyTitle": "Conducteurs proches",
+  "nearestSort": "Plus proches",
+  "ratingSort": "Mieux notés",
+  "driverTitle": "Conducteur",
+  "averageRating": "Note moyenne",
+  "vehicleLabel": "Véhicule",
+  "offeredTrip": "Trajet proposé",
+  "demoDay": "Lundi 2 nov.",
+  "remainingSeats": "Places restantes",
+  "fuelContribution": "Part des frais d’essence",
+  "sendRequest": "Envoyer une demande",
+  "trackingTitle": "Suivi du trajet",
+  "arrivalDistance": "À 1,2 km de votre point de départ.",
+  "onTheWay": "En route",
+  "messageDriver": "Message",
+  "callDriver": "Appeler",
+  "cancelRideRequest": "Annuler la demande",
+  "demoOnlyAction": "Action indisponible dans la démonstration.",
+  "fuelTitle": "Frais d’essence",
+  "fuelAmountError": "Saisissez un montant avec deux décimales maximum.",
+  "fuelRemovePassenger": "Retirer un passager",
+  "fuelAddPassenger": "Ajouter un passager",
+  "fuelSummary": "Total 40 MAD, partagé entre 4 personnes",
+  "yourShare": "Votre part",
+  "costBreakdown": "Répartition",
+  "totalAmount": "Montant total",
+  "passengers": "Passagers",
+  "sharePerPerson": "Part de chacun",
+  "participants": "Participants",
+  "youLabel": "Vous",
+  "confirmShare": "Confirmer ma part",
+  "reviewTitle": "Évaluer le trajet",
+  "reviewPrompt": "Comment était le trajet avec Salma ?",
+  "demoRoute": "Guéliz vers EMSI Marrakech",
+  "reviewHighlights": "Ce qui vous a plu",
+  "reviewPunctual": "Ponctuelle",
+  "reviewSafe": "Conduite sûre",
+  "reviewFriendly": "Sympathique",
+  "reviewClean": "Véhicule propre",
+  "reviewComment": "Commentaire (facultatif)",
+  "demoReviewComment": "Trajet agréable, arrivée à l’heure avant le cours.",
+  "submitReview": "Envoyer l’évaluation",
+  "demoReviewSaved": "Évaluation envoyée dans la démonstration.",
+  "scheduleTitle": "Mon emploi du temps",
+  "scheduleImportTitle": "Importez votre emploi du temps",
+  "scheduleFormats": "Photo, capture d’écran ou PDF",
+  "chooseFile": "Choisir un fichier",
+  "takePhoto": "Prendre une photo",
+  "removeFile": "Retirer",
+  "scheduleAssistant": "L’assistant repère vos heures d’arrivée et de départ et cherche les conducteurs aux mêmes horaires. Cet aperçu utilise un emploi du temps de démonstration.",
+  "analyzeSchedule": "Analyser mon emploi du temps",
+  "slotsTitle": "Vérifier mes créneaux",
+  "reviewSlotsHint": "Corrigez si besoin avant de lancer la recherche.",
+  "mondayShort": "Lun",
+  "tuesdayShort": "Mar",
+  "wednesdayShort": "Mer",
+  "thursdayShort": "Jeu",
+  "fridayShort": "Ven",
+  "monday": "Lundi",
+  "tuesday": "Mardi",
+  "wednesday": "Mercredi",
+  "thursday": "Jeudi",
+  "friday": "Vendredi",
+  "morningTrip": "Trajet du matin",
+  "eveningTrip": "Trajet du soir",
+  "searchSharedTrips": "Chercher des trajets partagés",
+  "aiLabel": "IA",
+  "suggestionsTitle": "Suggestions",
+  "suggestionsIntro": "4 conducteurs ont des horaires proches des vôtres. Triés par compatibilité.",
+  "mondayMorning": "Lun matin",
+  "tuesdayMorning": "Mar matin",
+  "thursdayMorning": "Jeu matin",
+  "wednesdayEvening": "Mer soir",
+  "fridayEvening": "Ven soir",
+  "proposeAction": "Proposer",
+  "compatibilityTitle": "Compatibilité",
+  "yourClasses": "Vos cours",
+  "driverClasses": "Ses cours",
+  "sharedClasses": "En commun",
+  "matchEveningTime": "Retour 18:30",
+  "matchRoundTrip": "Aller 08:15 – retour 12:30",
+  "fuelPerTrip": "Part d’essence par trajet",
+  "proposeCarpool": "Proposer le covoiturage",
+  "ignoreSuggestion": "Ignorer",
+  "demoProposalSaved": "Proposition envoyée dans la démonstration.",
+  "proposalNotification": "Omar K. vous propose de covoiturer",
+  "proposalNotificationBody": "4 créneaux en commun : lundi, mardi et jeudi matin. Compatibilité 85 %.",
+  "acceptedNotification": "Salma B. a accepté votre proposition",
+  "acceptedNotificationBody": "Premier trajet lundi à 08:15, départ Guéliz.",
+  "matchNotification": "Nouveau conducteur compatible",
+  "matchNotificationBody": "Imane R. a un trajet mercredi soir qui correspond à votre emploi du temps.",
+  "reminderNotification": "Rappel de trajet",
+  "reminderNotificationBody": "Demain 08:15 avec Salma B. Pensez à confirmer votre part d’essence.",
+  "acceptProposal": "Accepter",
+  "declineProposal": "Refuser",
+  "proposalAccepted": "Proposition acceptée",
+  "proposalDeclined": "Proposition refusée",
+  "signOutLabel": "Se déconnecter",
+  "signOutError": "La déconnexion a échoué. Réessayez.",
+  "rideRequests": "Demandes",
+  "rideOffers": "Offres",
+  "myAcceptedRides": "Mes trajets",
+  "rideModePassenger": "Passager",
+  "@rideModePassenger": {
+    "description": "Ride mode switch: looking for a ride"
+  },
+  "rideModeDriver": "Conducteur",
+  "@rideModeDriver": {
+    "description": "Ride mode switch: offering a ride"
+  },
+  "rideSectionOffersForPassenger": "Trajets proposés",
+  "@rideSectionOffersForPassenger": {
+    "description": "Passenger section listing drivers' offers"
+  },
+  "rideSectionMyRequests": "Mes demandes",
+  "@rideSectionMyRequests": {
+    "description": "Passenger section listing their own requests"
+  },
+  "rideSectionPassengers": "Passagers",
+  "@rideSectionPassengers": {
+    "description": "Driver section listing passengers' requests"
+  },
+  "rideSectionMyOffers": "Mes offres",
+  "@rideSectionMyOffers": {
+    "description": "Driver section listing their own offers"
+  },
+  "rideFabRequest": "Je cherche un trajet",
+  "@rideFabRequest": {
+    "description": "Floating button opening the request sheet"
+  },
+  "rideFabOffer": "Proposer un trajet",
+  "@rideFabOffer": {
+    "description": "Floating button opening the offer sheet"
+  },
+  "rideDriverNeedsVehicle": "Ajoute ton véhicule pour proposer des trajets aux passagers.",
+  "@rideDriverNeedsVehicle": {
+    "description": "Driver mode without any vehicle"
+  },
+  "rideAddVehicle": "Ajouter un véhicule",
+  "@rideAddVehicle": {
+    "description": "Button opening the vehicles screen from driver mode"
+  },
+  "rideEmptyOffersForPassenger": "Aucun trajet proposé pour le moment. Publie une demande : les conducteurs la verront.",
+  "@rideEmptyOffersForPassenger": {
+    "description": "Empty passenger offers section"
+  },
+  "rideEmptyPassengers": "Aucun passager ne cherche de trajet pour le moment.",
+  "@rideEmptyPassengers": {
+    "description": "Empty driver passengers section"
+  },
+  "rideEmptyMyRequests": "Tu n’as pas encore de demande.",
+  "@rideEmptyMyRequests": {
+    "description": "Empty passenger requests section"
+  },
+  "rideEmptyMyOffers": "Tu n’as pas encore proposé de trajet.",
+  "@rideEmptyMyOffers": {
+    "description": "Empty driver offers section"
+  },
+  "composerRequestTitle": "Nouvelle demande",
+  "@composerRequestTitle": {
+    "description": "Title of the request creation sheet"
+  },
+  "composerOfferTitle": "Nouvelle offre",
+  "@composerOfferTitle": {
+    "description": "Title of the offer creation sheet"
+  },
+  "composerStepWhere": "Où vas-tu ?",
+  "@composerStepWhere": {
+    "description": "Composer step 1 title"
+  },
+  "composerStepWhen": "Quand pars-tu ?",
+  "@composerStepWhen": {
+    "description": "Composer step 2 title"
+  },
+  "composerStepDetails": "Derniers détails",
+  "@composerStepDetails": {
+    "description": "Composer step 3 title"
+  },
+  "composerStepCounter": "Étape {step} sur 3",
+  "@composerStepCounter": {
+    "description": "Composer step indicator for screen readers",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "composerNext": "Suivant",
+  "@composerNext": {
+    "description": "Composer button to the next step"
+  },
+  "composerBack": "Retour",
+  "@composerBack": {
+    "description": "Composer button to the previous step"
+  },
+  "composerCampusLabel": "Campus",
+  "@composerCampusLabel": {
+    "description": "Composer label above the campus choice"
+  },
+  "composerCityPointHint": "Ton point de rendez-vous en ville",
+  "@composerCityPointHint": {
+    "description": "Composer helper under the map point"
+  },
+  "composerWhenIn30": "Dans 30 min",
+  "@composerWhenIn30": {
+    "description": "Quick departure chip"
+  },
+  "composerWhenIn1h": "Dans 1 h",
+  "@composerWhenIn1h": {
+    "description": "Quick departure chip"
+  },
+  "composerWhenTomorrow8": "Demain 8:00",
+  "@composerWhenTomorrow8": {
+    "description": "Quick departure chip"
+  },
+  "composerWhenOther": "Autre date…",
+  "@composerWhenOther": {
+    "description": "Quick departure chip opening the date and time pickers"
+  },
+  "composerPricePerSeat": "Prix par place",
+  "@composerPricePerSeat": {
+    "description": "Composer price label"
+  },
+  "composerPriceMustBePositive": "Le prix doit être supérieur à 0 DH.",
+  "@composerPriceMustBePositive": {
+    "description": "Composer price validation"
+  },
+  "composerPriceValue": "{price} DH",
+  "@composerPriceValue": {
+    "description": "Composer price value",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "composerPublishedRequest": "Demande publiée. Les conducteurs peuvent la voir.",
+  "@composerPublishedRequest": {
+    "description": "Snackbar after publishing a request"
+  },
+  "composerPublishedOffer": "Trajet publié. Les passagers peuvent le réserver.",
+  "@composerPublishedOffer": {
+    "description": "Snackbar after publishing an offer"
+  },
+  "refreshListings": "Actualiser",
+  "marketplaceLoadError": "Connexion au service indisponible. Réessayez.",
+  "noRideRequests": "Aucune demande à venir.",
+  "noRideOffers": "Aucune offre à venir.",
+  "noAcceptedRides": "Aucun trajet accepté.",
+  "rideRequestDetail": "Demande de trajet",
+  "rideOfferDetail": "Offre de trajet",
+  "approximatePickup": "Le point en ville est approximatif avant l’acceptation.",
+  "acceptRide": "Accepter le trajet",
+  "acceptRideError": "Impossible d’accepter ce trajet. Vérifiez sa disponibilité.",
+  "ownRideListing": "Vous avez publié cette annonce.",
+  "rideUnavailable": "Ce trajet n’est plus disponible.",
+  "acceptedRideTitle": "Trajet accepté",
+  "rideChat": "Chat",
+  "driverLocation": "Position du conducteur",
+  "sendChatError": "Le message n’a pas pu être envoyé.",
+  "liveSharingError": "Le partage de position a rencontré un problème.",
+  "youDrive": "Vous conduisez",
+  "youRide": "Vous êtes passager",
+  "locationSharingHint": "Votre passager voit votre position pendant que cet écran reste ouvert et que le partage est actif.",
+  "startLiveSharing": "Partager ma position",
+  "stopLiveSharing": "Arrêter le partage",
+  "noLiveLocation": "Le conducteur ne partage pas sa position actuellement.",
+  "noChatMessages": "Aucun message pour le moment.",
+  "writeChatMessage": "Écrire un message",
+  "sendChatMessage": "Envoyer le message",
+  "noRideNotices": "Aucune notification de trajet.",
+  "openAcceptedRide": "Ouvrir le trajet et le chat",
+  "departureMustBeFuture": "Choisissez une date et une heure de départ à venir.",
+  "publishRideError": "Impossible de publier le trajet. Réessayez.",
+  "requestAcceptedNotice": "{name} a accepté votre demande",
+  "offerAcceptedNotice": "{name} a accepté votre offre",
+  "@requestAcceptedNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@offerAcceptedNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campusTarga": "EMSI Marrakech Targa",
+  "campusCentre": "EMSI Marrakech Centre",
+  "campusCentreAddress": "Lot Bouizgaren, route de Safi",
+  "campusDirectionHint": "Choisissez le sens du trajet et un campus EMSI.",
+  "towardCampus": "Vers l’EMSI",
+  "fromCampus": "Depuis l’EMSI",
+  "chooseMapPoint": "Choisir un point sur la carte",
+  "changeMapPoint": "Modifier le point ou voir l’itinéraire",
+  "marrakechMapTitle": "Carte de Marrakech",
+  "mapUnavailable": "La carte de Marrakech est indisponible.",
+  "pickPointHint": "Touchez la carte pour placer le repère à Marrakech.",
+  "pointOutsideMarrakech": "Choisissez un point à l’intérieur de Marrakech.",
+  "locationDisabled": "Activez la localisation ou choisissez un point sur la carte.",
+  "locationDenied": "Autorisez la localisation dans les réglages ou choisissez un point sur la carte.",
+  "locationUnavailable": "Position introuvable. Choisissez un point sur la carte.",
+  "locatingPosition": "Recherche de la position…",
+  "useMyLocation": "Ma position",
+  "previewRoadRoute": "Voir l’itinéraire",
+  "calculatingRoute": "Calcul en cours…",
+  "roadRouteError": "Impossible de calculer l’itinéraire. Vous pouvez réessayer.",
+  "routingPrivacyHint": "Le calcul d’itinéraire envoie les deux points à OSRM.",
+  "roadRouteSource": "Itinéraire routier estimé · OSRM",
+  "confirmMapPoint": "Confirmer ce point",
+  "chosenCoordinates": "Point choisi : {latitude}, {longitude}",
+  "@chosenCoordinates": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "roadRouteSummary": "{distance} km · environ {minutes} min",
+  "@roadRouteSummary": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "seatsValue": "{count, plural, one{1 place} other{{count} places}}",
+  "@seatsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyDriverSummary": "{major} · {distance} km · {time}",
+  "@nearbyDriverSummary": {
+    "placeholders": {
+      "major": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "driverAcademicSummary": "{major} · EMSI Marrakech",
+  "@driverAcademicSummary": {
+    "placeholders": {
+      "major": {
+        "type": "String"
+      }
+    }
+  },
+  "amountMad": "{amount} MAD",
+  "@amountMad": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "arrivalEstimate": "{name} arrive dans 4 min",
+  "@arrivalEstimate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingOutOfFive": "{value} sur 5",
+  "@ratingOutOfFive": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "detectedSlots": "{count, plural, one{1 cours détecté cette semaine} other{{count} cours détectés cette semaine}}",
+  "@detectedSlots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonSlots": "{count, plural, one{1 créneau en commun} other{{count} créneaux en commun}}",
+  "@commonSlots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suggestionDriverSummary": "{major} · {distance} km de chez vous",
+  "@suggestionDriverSummary": {
+    "placeholders": {
+      "major": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "matchMorningTime": "Aller {time}",
+  "@matchMorningTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableImportHint": "Photo ou PDF (1 à 3 pages) · 8 Mo max.",
+  "timetableGroup": "Classe / groupe",
+  "timetableGroupHint": "Indiquez le groupe exact si le document en contient plusieurs.",
+  "timetableAiNotice": "Le service en ligne reçoit votre document pour lire les horaires. Le serveur efface le document après traitement.",
+  "timetableManual": "Saisir mes horaires manuellement",
+  "timetableEdit": "Modifier mon emploi du temps",
+  "timetableDelete": "Supprimer mon emploi du temps",
+  "timetableDeleteConfirm": "Supprimer les cours enregistrés et désactiver leurs suggestions ?",
+  "timetableCancel": "Annuler",
+  "timetableReload": "Actualiser",
+  "timetableReview": "Vérifiez les jours, horaires et dates de validité, puis cochez la confirmation pour enregistrer. Les séances complètes peuvent être confirmées ensemble ; corrigez seulement celles qui en ont besoin.",
+  "timetableOriginal": "Voir la photo originale",
+  "timetableName": "Nom de l’emploi du temps",
+  "timetableFrom": "Valable à partir du",
+  "timetableUntil": "Valable jusqu’au",
+  "timetableUnknown": "À renseigner",
+  "timetableNeedsReview": "Vérifiez cette séance. Touchez-la pour corriger ; si tout est juste, cochez la confirmation en bas.",
+  "timetableRemoveCourse": "Supprimer cette séance",
+  "timetableAddCourse": "Ajouter une séance",
+  "timetableOverlap": "Des cours se chevauchent le même jour. Corrigez les horaires.",
+  "timetableIncomplete": "Renseignez le nom, la période de validité (un an maximum) et les jours et horaires des séances. Validez les horaires incertains.",
+  "timetableConfirm": "J’ai vérifié les jours, les horaires et la période de validité.",
+  "timetableSave": "Enregistrer mon emploi du temps",
+  "timetableThursday": "Jeudi",
+  "timetableFriday": "Vendredi",
+  "timetableSaturday": "Samedi",
+  "timetableSunday": "Dimanche",
+  "timetableCourse": "Modifier une séance",
+  "timetableSubject": "Matière",
+  "timetableDay": "Jour",
+  "timetableStart": "Début (HH:mm)",
+  "timetableEnd": "Fin (HH:mm)",
+  "timetableCampus": "Campus",
+  "timetableRoom": "Salle / lieu (facultatif)",
+  "timetableRequired": "Champ obligatoire",
+  "timetableTimeInvalid": "Utilisez HH:mm et une fin après le début.",
+  "timetableValidateCourse": "Valider la séance",
+  "timetableMatchingHint": "Offres disponibles dans les 7 prochains jours, pour votre campus et près de votre point sur la carte. Aller : arrivée avant votre premier horaire, avec la durée estimée et 10 min de marge. Retour : départ dans l’heure après votre dernier horaire. La proximité est calculée à vol d’oiseau ; vérifiez le rendez-vous et l’itinéraire avant de réserver.",
+  "timetableCommute": "Durée estimée de votre trajet : {minutes} min",
+  "@timetableCommute": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timetableNoMatches": "Aucun trajet disponible pour ces horaires pour le moment. Vous pouvez consulter les autres trajets ou revenir plus tard.",
+  "timetableBeforeCourse": "Début du premier cours :",
+  "timetableAfterCourse": "Fin du dernier cours :",
+  "timetableFileSize": "Le fichier doit contenir entre 1 octet et 8 Mo.",
+  "timetablePdfPages": "Choisissez un PDF de 1 à 3 pages.",
+  "timetableFileError": "Document illisible ou format non pris en charge. Choisissez une image JPEG/PNG ou un PDF non protégé.",
+  "timetableSignIn": "Reconnectez-vous pour accéder à votre emploi du temps.",
+  "timetableNetworkError": "Connexion impossible ou délai dépassé. Vérifiez votre connexion puis réessayez.",
+  "timetableAmbiguous": "Plusieurs groupes ou tableaux sont visibles. Recadrez votre emploi du temps ou précisez le groupe exact.",
+  "timetableNotDetected": "Aucun emploi du temps exploitable détecté. Choisissez une image plus nette et bien cadrée.",
+  "timetableRateLimit": "Analyse occupée. Réessayez dans un instant ou saisissez vos horaires.",
+  "timetableAiError": "Les modèles d’analyse n’ont pas fourni de résultat exploitable. Réimportez votre document ou saisissez vos horaires manuellement ; votre planning enregistré reste disponible.",
+  "timetableChanged": "Votre emploi du temps a changé depuis son ouverture. Revenez à l’import, actualisez puis ouvrez la dernière version.",
+  "timetableNotSaved": "Enregistrez et confirmez d’abord votre emploi du temps.",
+  "timetableGenericError": "L’opération a échoué. Réessayez ; votre emploi du temps enregistré reste disponible.",
+  "navPlanning": "Planning",
+  "profileEdit": "Modifier mes informations",
+  "profileEditHint": "Retrouvez vos informations à chaque connexion. Les champs facultatifs peuvent être complétés plus tard.",
+  "profilePersonal": "Informations personnelles",
+  "profileStudies": "Mes études",
+  "profilePreferences": "Préférences de trajet",
+  "profilePreferencesHint": "Ces choix seront proposés dans vos prochains formulaires.",
+  "profileCampus": "Campus habituel",
+  "profileNoPreference": "Aucune préférence",
+  "profileMajor": "Filière / groupe",
+  "profileMajorHint": "Ex. : 5IIR · 2DSI",
+  "profileYear": "Année universitaire",
+  "profileYearHint": "Ex. : 2026-2027",
+  "profileNotSet": "Non renseigné",
+  "profileEmailFixed": "Cet email identifie votre compte.",
+  "profileNameRequired": "Renseignez votre nom complet.",
+  "profilePhoneInvalid": "Numéro invalide : 9 à 20 chiffres, avec éventuellement un + au début (20 caractères maximum).",
+  "profileSave": "Enregistrer les modifications",
+  "profileSaved": "Vos informations sont enregistrées.",
+  "profileSignIn": "Connectez-vous pour retrouver votre profil.",
+  "profileOperationError": "Impossible de charger ou d’enregistrer vos informations. Réessayez.",
+  "planningIntro": "Vos horaires de présence à l’EMSI et vos trajets, sans les matières.",
+  "planningEmptyTitle": "Votre semaine commence ici",
+  "planningEmptyHint": "Importez votre emploi du temps ou saisissez vos cours pour trouver des trajets adaptés à vos horaires.",
+  "planningImport": "Ajouter mon emploi du temps",
+  "planningManage": "Gérer mon emploi du temps",
+  "planningFreeDay": "Libre",
+  "homeActionsTitle": "Comment voyagez-vous ?",
+  "ridesIntro": "Trouvez une place, proposez la vôtre et retrouvez vos réservations.",
+  "ridesTools": "Autres outils",
+  "rideFormRoute": "Votre itinéraire",
+  "rideFormRouteHint": "Choisissez le campus et votre point de rendez-vous.",
+  "rideFormDeparture": "Date et heure",
+  "rideFormDetails": "Places et préférences",
+  "rideFormSummary": "Votre trajet en un coup d’œil",
+  "ridePointReady": "Point de rendez-vous sélectionné",
+  "mapSelectionTitle": "Votre point de rendez-vous",
+  "mapSelectionHint": "Touchez un lieu sur la carte ou utilisez votre position.",
+  "mapSelectedHint": "Vous pouvez déplacer le repère en touchant un autre lieu.",
+  "mapCampusSummary": "Campus du trajet",
+  "mapCoordinatesDetails": "Voir les coordonnées",
+  "mapRouteLabel": "Aperçu de l’itinéraire",
+  "rideMyListings": "Mes annonces",
+  "rideActiveTrips": "En cours et à venir",
+  "rideHistory": "Historique",
+  "rideNoHistory": "Aucun trajet terminé ou annulé.",
+  "rideEditListing": "Modifier l’annonce",
+  "rideSaveListing": "Enregistrer les modifications",
+  "rideCancelListing": "Annuler l’annonce",
+  "rideCancelBooking": "Annuler cette réservation",
+  "rideStart": "Démarrer le trajet",
+  "rideComplete": "Terminer le trajet",
+  "rideActionFailed": "Action impossible. Le trajet a peut-être changé. Actualisez puis réessayez.",
+  "rideConfirmAction": "Confirmer l’action",
+  "rideCancelListingHint": "L’annonce sera fermée et toutes ses réservations actives seront annulées. Les participants seront prévenus.",
+  "rideCancelBookingHint": "Cette réservation sera annulée et l’autre participant sera prévenu.",
+  "rideStartHint": "Le trajet commencera pour tous les passagers confirmés. Les nouvelles réservations seront fermées.",
+  "rideCompleteHint": "Le trajet sera terminé pour tous les passagers et le partage de position sera arrêté.",
+  "rideConfirm": "Confirmer",
+  "rideKeep": "Retour",
+  "rideReadOnlyChat": "Ce trajet est clos. Les messages restent consultables.",
+  "rideEditLocked": "La modification est disponible avant toute réservation. Pour changer un trajet déjà réservé, annulez l’annonce et prévenez les participants.",
+  "rideStatusOpen": "Disponible",
+  "rideStatusFull": "Complet",
+  "rideStatusMatched": "Réservé",
+  "rideStatusOngoing": "En route",
+  "rideStatusCompleted": "Terminé",
+  "rideStatusCancelled": "Annulé",
+  "rideStatusExpired": "Expiré",
+  "rideNoticeCancelled": "Le trajet a été annulé",
+  "rideNoticeStarted": "Le conducteur a démarré le trajet",
+  "rideNoticeCompleted": "Le trajet est terminé",
+  "sessionRestoring": "Restauration de votre session…",
+  "sessionRestoreUnavailable": "Impossible de vérifier votre session. Vérifiez votre connexion et réessayez. Vos identifiants enregistrés sont conservés.",
+  "sessionRetry": "Réessayer",
+  "sessionUseAnotherAccount": "Utiliser un autre compte",
+  "biometricScanning": "Touchez le capteur d’empreinte…",
+  "biometricUnlocked": "Empreinte reconnue",
+  "biometricUsePassword": "Utiliser le mot de passe",
+  "biometricEnableReason": "Confirmez votre empreinte pour activer la connexion rapide",
+  "biometricLockedOut": "Trop de tentatives. Réessayez plus tard ou utilisez votre mot de passe.",
+  "biometricUnavailable": "Aucune empreinte n’est disponible sur cet appareil. Utilisez votre mot de passe.",
+  "biometricFailed": "Empreinte non reconnue. Réessayez.",
+  "biometricSecurityTitle": "Sécurité",
+  "biometricSettingTitle": "Connexion par empreinte",
+  "biometricSettingSubtitle": "Vous connecter avec votre empreinte au lieu de l’email et du mot de passe.",
+  "biometricSettingUnavailable": "Enregistrez une empreinte dans les réglages du téléphone pour activer cette option.",
+  "biometricOfferTitle": "Activer l’empreinte ?",
+  "biometricOfferBody": "Connectez-vous ensuite d’une simple empreinte, même après une déconnexion. Votre mot de passe n’est jamais enregistré sur le téléphone.",
+  "biometricUnlinked": "Ce téléphone n’est plus lié à votre compte. Connectez-vous avec votre mot de passe.",
+  "biometricNetworkError": "Connexion au serveur impossible. Vérifiez votre réseau et réessayez.",
+  "biometricWelcomeBack": "Bon retour, {name}",
+  "@biometricWelcomeBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricSignInButton": "Se connecter avec l’empreinte",
+  "biometricSignInReason": "Confirmez votre identité pour vous connecter à EMSIDrive",
+  "biometricSwitchAccount": "Changer de compte",
+  "biometricPromptTitle": "Connexion à EMSIDrive",
+  "biometricCancel": "Annuler",
+  "biometricPromptHint": "Vérification de votre identité",
+  "biometricCancelledHint": "Empreinte non reconnue ? Réessayez ou utilisez votre mot de passe.",
+  "biometricDisableTitle": "Désactiver la connexion par empreinte ?",
+  "biometricDisableBody": "Vous devrez saisir votre email et votre mot de passe pour vous reconnecter. Vous pourrez la réactiver depuis le Profil.",
+  "biometricDisableConfirm": "Désactiver",
+  "biometricSwitchTitle": "Changer de compte ?",
+  "biometricSwitchBody": "Ce téléphone ne sera plus lié à {email}. La connexion par empreinte devra être réactivée.",
+  "@biometricSwitchBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricOfferAccept": "Activer",
+  "biometricOfferLater": "Plus tard",
+  "biometricEnabledMessage": "Connexion par empreinte activée.",
+  "homeHeroTitle": "On y va ?",
+  "homePlanTitle": "Mon planning",
+  "homePlanSubtitle": "Consultez vos trajets et réservations.",
+  "homeSeeAll": "Tout voir",
+  "timetableHero": "Votre emploi du temps",
+  "timetableStepImport": "1. Importer",
+  "timetableStepReview": "2. Vérifier",
+  "timetableStepRide": "3. Réserver",
+  "timetableSession": "Séance",
+  "timetableSaveAndRide": "Enregistrer et réserver un trajet",
+  "timetableAnalyzing": "L’analyse des jours et horaires de votre emploi du temps est en cours. Vous pouvez annuler l’attente à tout moment.",
+  "timetableGeminiSetup": "L’analyse attend la configuration du service sur le serveur. Vous pouvez saisir vos horaires manuellement en attendant.",
+  "importCheckStatus": "Vérifier l’état de mon import",
+  "importBackgroundTitle": "Votre planning se prépare",
+  "importBackgroundHint": "Vous pouvez quitter cet écran et utiliser l’application. Retrouvez le résultat dans Planning ou Profil, même après avoir fermé l’application.",
+  "importReadyTitle": "Votre planning numérique est prêt",
+  "importReadyHint": "Vérifiez les jours et les horaires, puis enregistrez votre présence pour trouver un trajet.",
+  "importFailedTitle": "L’import n’a pas abouti",
+  "importDismiss": "Ignorer cet import",
+  "importReviewPresence": "Vérifier mon planning numérique",
+  "importUploading": "Envoi du document… L’analyse continuera en arrière-plan.",
+  "presenceDigitalTitle": "Mes horaires de présence",
+  "presenceDigitalHint": "Pour vos trajets, nous retenons l’arrivée avant la première séance et le départ après la dernière, sans matière ni enseignant.",
+  "presenceArrival": "Arrivée avant {time}",
+  "@presenceArrival": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "presenceLeaving": "Départ après {time}",
+  "@presenceLeaving": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "matchJourneyTitle": "Près de chez vous, aux bons horaires",
+  "matchJourneyHint": "Choisissez votre campus et votre point habituel. Nous cherchons des conducteurs ayant publié une offre réservable, près de ce point et compatible avec votre planning.",
+  "matchChoosePoint": "Choisir mon point sur la carte",
+  "matchPointSelected": "Point choisi · modifier sur la carte",
+  "matchPointRequired": "Choisissez votre point de départ pour rechercher des conducteurs proches.",
+  "matchRadius": "Rayon de recherche : {meters} m",
+  "@matchRadius": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "matchSearch": "Actualiser les trajets",
+  "matchBothDirections": "Aller et retour",
+  "matchOutbound": "Vers l’EMSI",
+  "matchReturn": "Depuis l’EMSI",
+  "matchDistance": "À environ {meters} m",
+  "@matchDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "matchCreateRequest": "Publier une demande de trajet",
+  "timetableSuggestedDates": "Période proposée : les 7 prochains jours. Modifiez les dates ci-dessous si votre emploi du temps s’applique plus longtemps.",
+  "timetableUseWeekPeriod": "Utiliser les 7 prochains jours",
+  "timetableMissingName": "Donnez un nom à votre emploi du temps.",
+  "timetableNoSessions": "Ajoutez au moins une séance avant d’enregistrer.",
+  "timetableTooManySessions": "Conservez au maximum 80 séances.",
+  "timetableMissingTimes": "Complétez le jour et les horaires de {count} séance(s) pour activer l’enregistrement.",
+  "@timetableMissingTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timetableInvalidDates": "Choisissez une période de validité ordonnée, d’un an maximum.",
+  "timetableProfileHint": "Consulter ou modifier mes horaires.",
+  "appearanceTitle": "Apparence",
+  "appearanceLight": "Clair",
+  "appearanceDark": "Sombre",
+  "appearanceSystem": "Auto",
+  "appearanceSaveError": "Thème appliqué, mais le choix n’a pas pu être mémorisé.",
+  "fridayStartAt15": "Commencer vendredi à 15:00",
+  "planningArrival": "Arrivée",
+  "planningLeaving": "Départ",
+  "planningReserve": "Réserver un trajet",
+  "planningReplace": "Remplacer mon emploi du temps",
+  "matchYourPoint": "Mon point de départ",
+  "matchPickupMarkers": "Points de rendez-vous approximatifs des conducteurs.",
+  "matchFilters": "Filtres et durée du trajet",
+  "matchShowOnMap": "Sur la carte",
+  "matchReserve": "Réserver",
+  "matchAddDemoRides": "Ajouter 3 trajets de test",
+  "matchDemoLabel": "Trajet de test · conducteur fictif",
+  "matchOfferCount": "{count} trajet(s) disponible(s)",
+  "@matchOfferCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matchRouteFallback": "Itinéraire indisponible. Durée utilisée : {minutes} min, modifiable dans les filtres.",
+  "@matchRouteFallback": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "demoNoUpcomingDay": "Aucun horaire à venir cette semaine. Vérifiez les dates de votre planning.",
+  "tripReserved": "Réservation confirmée",
+  "tripDriverComing": "Conducteur en route",
+  "tripDriverArrived": "Conducteur au rendez-vous",
+  "tripInProgress": "Trajet en cours",
+  "tripCompleted": "Trajet terminé",
+  "tripCancelled": "Trajet annulé",
+  "tripBookingConfirmed": "Votre trajet est confirmé",
+  "tripFollow": "Suivre le trajet",
+  "tripNewMessage": "Nouveau message de {name}",
+  "@tripNewMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRecenter": "Recentrer la carte",
+  "tripEtaMinutes": "Environ {minutes} min",
+  "@tripEtaMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "tripEtaAt": "Arrivée estimée à {time}",
+  "@tripEtaAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tripEtaPickup": "jusqu’au point de rendez-vous",
+  "tripEtaDestination": "jusqu’à votre destination",
+  "tripEtaEstimate": "Estimation routière, hors trafic en direct.",
+  "tripEtaUnavailable": "Estimation indisponible pour le moment.",
+  "tripWaitingGps": "En attente de la position du conducteur",
+  "tripCalculatingEta": "Calcul de l’arrivée…",
+  "tripGpsFresh": "Position GPS récente · suivi en direct",
+  "tripConnectionLost": "Connexion interrompue. Actualisation automatique dès le retour du réseau.",
+  "tripCancelQuestion": "Annuler ce trajet ?",
+  "tripCancelHint": "L’autre participant sera prévenu.",
+  "tripCancelAction": "Annuler le trajet",
+  "tripUpdateError": "Impossible de modifier l’état du trajet. Réessayez.",
+  "tripStartDriving": "Partir et partager ma position",
+  "tripMarkArrived": "Je suis au rendez-vous",
+  "tripStartJourney": "Passager à bord · Continuer",
+  "tripCall": "Appeler",
+  "tripContactChoice": "Comment contacter ?",
+  "tripPhoneCall": "Appel téléphonique",
+  "tripPhoneCallHint": "Ouvrir le téléphone avec le numéro du contact.",
+  "tripWhatsApp": "WhatsApp",
+  "tripWhatsAppHint": "Ouvrir la conversation, puis toucher Appeler dans WhatsApp.",
+  "tripInternationalPhone": "Un numéro avec indicatif international est nécessaire.",
+  "tripWhatsAppFailed": "Impossible d’ouvrir WhatsApp. Essaie l’appel téléphonique.",
+  "tripPhoneMissing": "Numéro indisponible. Demande à ton contact de l’ajouter dans son profil.",
+  "tripCallFailed": "Impossible d’ouvrir le téléphone. Réessaie depuis ton application Téléphone.",
+  "tripPickupStop": "1 · Passager",
+  "tripFinalStop": "2 · Destination",
+  "tripPickupInstruction": "D’abord, rejoindre le passager au point de rendez-vous.",
+  "tripDestinationInstruction": "Passager à bord : continuer vers la destination.",
+  "tripFinishJourney": "Terminer le trajet",
+  "tripGpsNotificationTitle": "EMSIDrive · partage de position",
+  "tripGpsNotificationBody": "Vos passagers suivent votre arrivée. Revenez dans EMSIDrive pour arrêter le partage.",
+  "tripSharingDisclosure": "Partage avec vos passagers pendant le trajet, même écran éteint sur Android. Vous pouvez l’arrêter ici.",
+  "timetableLocalMode": "Sur ce téléphone",
+  "timetableServerMode": "En ligne",
+  "timetableLocalHint": "Hors ligne · Document privé",
+  "timetableServerHint": "Connexion requise pour analyser",
+  "timetableLocalRunning": "Lecture en cours… Gardez cet écran ouvert.",
+  "timetableLocalReview": "Vérifiez les horaires avant de confirmer.",
+  "timetableLocalNotDetected": "Les jours ou les en-têtes horaires ne sont pas assez lisibles. Essayez une photo plus nette et droite, l’analyse en ligne ou la saisie manuelle.",
+  "timetableLocalAmbiguous": "Les horaires lus sont contradictoires ou se chevauchent. Essayez une photo plus nette, l’analyse en ligne ou la saisie manuelle.",
+  "timetableLocalMemory": "Cette image utilise trop de mémoire. Recadrez la photo autour du tableau puis réessayez.",
+  "timetableLocalBusy": "La lecture précédente se termine. Patientez quelques instants puis réessayez.",
+  "timetableLocalFailed": "La lecture sur le téléphone a échoué. Vous pouvez réessayer, choisir En ligne ou saisir vos horaires manuellement.",
+  "pushSettingTitle": "Notifications du téléphone",
+  "pushSettingEnable": "Activer les notifications",
+  "pushSettingDescription": "Recevez les acceptations, les messages et les changements de trajet même lorsque l’application est fermée.",
+  "pushSettingUnavailable": "La configuration Firebase doit être ajoutée à cette version de l’application.",
+  "pushSettingDenied": "Autorisez les notifications dans les paramètres Android, puis réessayez.",
+  "pushSettingError": "Activation incomplète. Vérifiez votre connexion et réessayez.",
+  "pushForegroundNotice": "Nouvelle activité sur votre trajet.",
+  "pushOpen": "Ouvrir",
+  "pushChatMessage": "Vous avez reçu un nouveau message dans le chat du trajet.",
+  "vehiclesTitle": "Mes véhicules",
+  "vehiclesDescription": "Gérez les véhicules associés à votre compte conducteur.",
+  "vehiclesEmpty": "Vous n’avez pas encore ajouté de véhicule.",
+  "vehiclesAdd": "Ajouter un véhicule",
+  "vehiclesEdit": "Modifier le véhicule",
+  "vehiclesDelete": "Supprimer le véhicule",
+  "vehiclesDeleteConfirm": "Supprimer {name} de votre compte ?",
+  "@vehiclesDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehiclesCancel": "Annuler",
+  "vehiclesType": "Type de véhicule",
+  "vehiclesBrand": "Marque",
+  "vehiclesModel": "Modèle",
+  "vehiclesColor": "Couleur (facultative)",
+  "vehiclesSeats": "Places passagers",
+  "vehiclesSeatCount": "{count} place(s) passager(s)",
+  "@vehiclesSeatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vehiclesRequired": "Ce champ est obligatoire.",
+  "vehiclesSave": "Enregistrer le véhicule",
+  "tripVehicleHint": "Choisissez votre véhicule pour que les passagers puissent le reconnaître.",
+  "tripVehicleLabel": "Véhicule de cette offre",
+  "tripVehicleUnspecified": "Véhicule non renseigné",
+  "tripRatingLabel": "{rating}/5 · {count} avis",
+  "@tripRatingLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tripSummaryTitle": "Bilan du trajet",
+  "tripSummaryOpen": "Voir le bilan et évaluer",
+  "tripParticipants": "Participants",
+  "tripDriver": "Conducteur",
+  "tripDuration": "Durée réelle · {minutes} min",
+  "@tripDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "tripReviewTitle": "Évaluer {name}",
+  "@tripReviewTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripReviewHint": "Une seule évaluation définitive est autorisée par participant pour ce trajet.",
+  "tripReviewStars": "{score} étoiles",
+  "@tripReviewStars": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "tripReviewSaved": "Votre évaluation a été enregistrée · {score}/5",
+  "@tripReviewSaved": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "tripReviewComment": "Commentaire (facultatif)",
+  "tripReviewSubmit": "Envoyer mon évaluation",
+  "tripCostsTitle": "Partage des frais",
+  "tripCostsRule": "Les frais en MAD sont répartis par place occupée, conducteur compris. Une réservation de plusieurs places prend en charge ces places. Les centimes restants sont répartis en commençant par le conducteur. Le montant est définitif après confirmation.",
+  "tripCostsAmount": "Frais totaux du trajet",
+  "tripCostsInvalid": "Saisissez un montant de 0 à 99 999,99 MAD, avec deux décimales maximum.",
+  "tripCostsPublish": "Confirmer le partage",
+  "tripCostConfirm": "Publier définitivement ce montant et sa répartition entre les participants ?",
+  "tripCostsTotal": "Total du trajet · {amount} MAD",
+  "@tripCostsTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tripCostsWaiting": "Le conducteur pourra renseigner les frais de ce trajet.",
+  "tripYourShare": "Votre contribution",
+  "reportTitle": "Signaler un problème",
+  "reportHint": "Décris les faits concernant ce trajet ou cette personne. Ton signalement sera examiné par un administrateur.",
+  "reportCategory": "Motif",
+  "reportHarassment": "Harcèlement",
+  "reportNoShow": "Absence au rendez-vous",
+  "reportUnsafeDriving": "Conduite dangereuse",
+  "reportFakeProfile": "Faux profil",
+  "reportPayment": "Partage des frais",
+  "reportOther": "Autre",
+  "reportDescription": "Description",
+  "reportDescriptionHint": "Explique ce qui s’est passé…",
+  "reportRequired": "Décris le problème avant de l’envoyer.",
+  "reportTooLong": "Raccourcis la description à 1 000 caractères maximum, les émojis pouvant en compter plusieurs.",
+  "reportSessionChanged": "Le compte a changé. Rouvre le trajet pour envoyer un signalement avec ton compte actuel.",
+  "reportSend": "Envoyer le signalement",
+  "reportSent": "Signalement envoyé",
+  "reportSentHint": "Tu peux suivre son traitement dans Profil → Mes signalements.",
+  "reportClose": "Fermer",
+  "reportFailed": "L’envoi n’a pas pu être confirmé. Réessaie avec une connexion active.",
+  "reportRetryHint": "Les informations sont conservées pour réessayer le même envoi sans créer de doublon.",
+  "reportReference": "Référence {id}",
+  "@reportReference": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "myReports": "Mes signalements",
+  "myReportsHint": "Les 100 derniers signalements que tu as envoyés et leur état de traitement.",
+  "myReportsEmpty": "Tu n’as envoyé aucun signalement.",
+  "reportOpen": "Ouvert",
+  "reportUnderReview": "En examen",
+  "reportResolved": "Résolu",
+  "reportDismissed": "Classé"
+}

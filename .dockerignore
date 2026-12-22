@@ -1,0 +1,14 @@
+.git
+**/.dart_tool
+**/build
+**/target
+admin-web/node_modules
+admin-web/.angular
+presentation
+deploy
+scripts
+mobile/assets/*
+!mobile/assets/maps
+mobile/assets/maps/*
+!mobile/assets/maps/marrakech.geojson
+backend/.env*

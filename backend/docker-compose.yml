@@ -1,0 +1,35 @@
+name: emsidrive
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: emsidrive-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-emsidrive}
+      POSTGRES_USER: ${POSTGRES_USER:-emsidrive}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-emsidrive}
+    ports:
+      # Host port 5433 avoids collisions with a locally installed PostgreSQL on 5432.
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - emsidrive-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-emsidrive} -d ${POSTGRES_DB:-emsidrive}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Local mail catcher: the backend sends password reset emails here in the dev
+  # profile. Read them at http://localhost:8025. Nothing leaves the machine.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    container_name: emsidrive-mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+
+volumes:
+  emsidrive-postgres-data:
