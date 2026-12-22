@@ -30,7 +30,7 @@ class AuthHeader extends StatelessWidget {
               bottom: AppSpacing.md,
             ),
             child: Image.asset(
-              AppAssets.logo,
+              AppAssets.logoFor(theme.brightness),
               width: 200,
               fit: BoxFit.contain,
               semanticLabel: title,

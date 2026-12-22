@@ -281,14 +281,16 @@ class _QuickActionCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: SizedBox(
-          height: 140,
+        // A minimum height, not a fixed one: the card grows on narrow screens
+        // and with larger system text instead of overflowing.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 140),
           child: Stack(
-            fit: StackFit.expand,
+            fit: StackFit.passthrough,
             children: <Widget>[
-              if (flipImage)
-                Transform.flip(
-                  flipX: true,
+              Positioned.fill(
+                child: Transform.flip(
+                  flipX: flipImage,
                   child: Image.asset(
                     imagePath,
                     fit: BoxFit.cover,
@@ -296,34 +298,32 @@ class _QuickActionCard extends StatelessWidget {
                     errorBuilder: (context, error, stackTrace) =>
                         const ColoredBox(color: _homeGreen),
                   ),
-                )
-              else
-                Image.asset(
-                  imagePath,
-                  fit: BoxFit.cover,
-                  alignment: imageAlignment,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const ColoredBox(color: _homeGreen),
                 ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: <Color>[
-                      Color(0xF200552F),
-                      Color(0xE600552F),
-                      Color(0x9900552F),
-                      Color(0x0000552F),
-                    ],
-                    stops: <double>[0, .47, .7, 1],
+              ),
+              const Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: <Color>[
+                        Color(0xF200552F),
+                        Color(0xE600552F),
+                        Color(0x9900552F),
+                        Color(0x0000552F),
+                      ],
+                      stops: <double>[0, .47, .7, 1],
+                    ),
                   ),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.all(17),
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
                   children: <Widget>[
                     DecoratedBox(
                       decoration: BoxDecoration(
@@ -343,18 +343,21 @@ class _QuickActionCard extends StatelessWidget {
                           children: <Widget>[
                             Icon(icon, color: Colors.white, size: 18),
                             const SizedBox(width: 8),
-                            Text(
-                              eyebrow,
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700,
+                            Flexible(
+                              child: Text(
+                                eyebrow,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelLarge?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                    const Spacer(),
                     Row(
                       children: <Widget>[
                         Expanded(
@@ -430,7 +433,7 @@ class _TrustCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      height: 70,
+      constraints: const BoxConstraints(minHeight: 70),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: const Color(0xFFDCECE2)),
@@ -449,7 +452,7 @@ class _TrustCard extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
-        fit: StackFit.expand,
+        fit: StackFit.passthrough,
         children: <Widget>[
           Positioned(
             right: 0,

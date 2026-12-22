@@ -9,6 +9,7 @@ import 'package:emsidrive_mobile/core/router/routes.dart';
 import 'package:emsidrive_mobile/features/auth/data/token_storage.dart';
 import 'package:emsidrive_mobile/features/auth/data/token_storage_provider.dart';
 import 'package:emsidrive_mobile/features/vehicles/data/vehicles_repository.dart';
+import 'package:emsidrive_mobile/features/vehicles/presentation/vehicle_brand_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -26,8 +27,43 @@ ResponseBody vehicleList(List<Map<String, dynamic>> rows) =>
       },
     );
 
+/// Opens the car catalog and picks a brand, then one of its models.
+Future<void> pickCar(WidgetTester tester, String brand, String model) async {
+  // The catalog is an asset: let its real I/O finish between frames.
+  Future<void> waitFor(Finder finder) async {
+    for (var i = 0; i < 50 && finder.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  final search = find.byType(TextField).last;
+  await tester.tap(find.text('Choisir une marque'));
+  await tester.pump(const Duration(seconds: 1));
+  await waitFor(find.byIcon(Icons.search));
+  await tester.enterText(search, brand);
+  final brandTile = find.widgetWithText(ListTile, brand);
+  await waitFor(brandTile);
+  await tester.tap(brandTile);
+  await tester.pump();
+  await tester.enterText(search, model);
+  final modelTile = find.widgetWithText(ListTile, model);
+  await waitFor(modelTile);
+  await tester.tap(modelTile);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   late TokenStorage tokens;
+  // The app caches the catalog for its lifetime: load it outside the tests'
+  // fake clocks, otherwise only the first test could read it.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await VehicleBrand.loadAll();
+    await VehicleModel.loadAll();
+  });
   setUp(() async {
     FlutterSecureStorage.setMockInitialValues({
       StorageKeys.accessToken: 'access',
@@ -77,8 +113,7 @@ void main() {
       expect(find.text(l10nOf().vehiclesEmpty), findsOneWidget);
       await tester.tap(find.text(l10nOf().vehiclesAdd));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField).at(0), ' Dacia ');
-      await tester.enterText(find.byType(TextFormField).at(1), 'Sandero');
+      await pickCar(tester, 'Dacia', 'Sandero');
       await tester.ensureVisible(find.text(l10nOf().vehiclesSave));
       await tester.tap(find.text(l10nOf().vehiclesSave));
       await tester.pumpAndSettle();
@@ -91,7 +126,7 @@ void main() {
       );
       await tester.tap(find.text(l10nOf().vehiclesEdit));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextFormField).at(1), 'Logan');
+      await tester.enterText(find.byType(TextFormField).at(0), ' Logan ');
       await tester.ensureVisible(find.text(l10nOf().vehiclesSave));
       await tester.tap(find.text(l10nOf().vehiclesSave));
       await tester.pumpAndSettle();
@@ -153,8 +188,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(l10nOf().vehiclesRequired), findsNWidgets(2));
       expect(adapter.requests.where((r) => r.method == 'POST'), isEmpty);
-      await tester.enterText(find.byType(TextFormField).at(0), 'Dacia');
-      await tester.enterText(find.byType(TextFormField).at(1), 'Logan');
+      await pickCar(tester, 'Dacia', 'Logan');
       await tester.ensureVisible(find.text(l10nOf().vehiclesSave));
       await tester.tap(find.text(l10nOf().vehiclesSave));
       await tester.pumpAndSettle();

@@ -44,3 +44,6 @@ firebase-service-account*.json
 docs/report-preview/
 handoff/
 
+
+# Coverage reports
+coverage/
