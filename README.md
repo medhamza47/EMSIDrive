@@ -49,6 +49,24 @@ docker compose exec postgres psql -U emsidrive -c \
 `docker compose down` stops the stack and keeps the data. Adding `-v` also
 deletes the data.
 
+## Monitoring and logs
+
+Add `GRAFANA_PASSWORD` to `.env`, then start the stack with its monitoring:
+
+```bash
+docker compose -f compose.yaml -f compose.monitoring.yaml up --build --wait
+```
+
+| Service | Address | Role |
+|---|---|---|
+| Grafana | http://localhost:8094 (user `admin`) | EMSIDrive dashboard: usage, speed, errors, logs |
+| Prometheus | http://localhost:8093 | Collects metrics every 15 seconds, evaluates the alerts |
+
+Loki stores the logs of all containers for 7 days and Alloy sends them there. The
+API serves its metrics on a private port that is not published. Alert rules are in
+[`monitoring/prometheus/alerts.yml`](./monitoring/prometheus/alerts.yml); they are
+shown in Prometheus, no message is sent yet.
+
 ## Contribution workflow
 
 Create a focused branch from `main`, make a meaningful commit, and push it for

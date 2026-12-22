@@ -1,0 +1,3 @@
+# Scripts and container files run on Linux.
+*.sh text eol=lf
+*.template text eol=lf
