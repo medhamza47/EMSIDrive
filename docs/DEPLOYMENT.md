@@ -54,7 +54,7 @@ Database migrations are not undone, so they must stay compatible with the previo
 
 ## Automatic deployment
 
-`.github/workflows/cd.yml` starts when CI succeeds on `main`:
+`.github/workflows/cd.yml` starts when CI succeeds on `main` or `develop`:
 
 1. It builds both images and publishes them to GitHub Container Registry, tagged with the commit.
 2. It creates the infrastructure on the GitHub runner with Terraform, then runs `deploy.sh staging`

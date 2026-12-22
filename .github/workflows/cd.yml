@@ -1,11 +1,12 @@
 name: CD
 
-# Runs after CI, and only for a commit of main whose tests passed.
+# Runs after CI, and only for a commit of the main branch (main or develop, depending on
+# the repository) whose tests passed.
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +23,7 @@ jobs:
   images:
     name: Publish images
     if: >-
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && contains(fromJSON('["refs/heads/main", "refs/heads/develop"]'), github.ref)) ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20

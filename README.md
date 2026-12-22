@@ -76,7 +76,7 @@ Terraform creates a local cluster with a staging and a production environment, a
 
 - **CI** (`.github/workflows/ci.yml`): on every push and pull request, builds and tests the API,
   the admin site and the mobile application, then runs SonarQube. Reports are attached to the run.
-- **CD** (`.github/workflows/cd.yml`): after a successful CI on `main`, publishes the images and
+- **CD** (`.github/workflows/cd.yml`): after a successful CI on `main` or `develop`, publishes the images and
   installs them in a staging environment.
 - `scripts/quality.sh` runs the same SonarQube analysis on your computer.
 
