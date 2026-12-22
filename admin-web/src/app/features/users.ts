@@ -98,7 +98,7 @@ interface Account {
         [total]="state.total()"
         [page]="state.page()"
         [loading]="state.loading()"
-        (change)="state.load(undefined, $event)"
+        (pageChange)="state.load(undefined, $event)"
       />
     </section>
     @if (message()) {

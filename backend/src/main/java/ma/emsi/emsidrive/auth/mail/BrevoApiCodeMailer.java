@@ -45,7 +45,7 @@ public class BrevoApiCodeMailer implements CodeMailer {
 
     private record Sender(String email, String name) {
         static Sender from(String formatted) {
-            var match = java.util.regex.Pattern.compile("^\\s*(.*?)\\s*<([^<>]+)>\\s*$").matcher(formatted);
+            var match = java.util.regex.Pattern.compile("([^<]*)<([^<>]+)>").matcher(formatted.trim());
             if (match.matches()) {
                 return new Sender(match.group(2).trim(), match.group(1).trim());
             }

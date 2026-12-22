@@ -53,3 +53,8 @@ coverage/
 *.tfstate
 *.tfstate.*
 deploy/terraform/kubeconfig
+
+# SonarQube reports
+quality-measures.json
+quality-issues.json
+quality-report.md
