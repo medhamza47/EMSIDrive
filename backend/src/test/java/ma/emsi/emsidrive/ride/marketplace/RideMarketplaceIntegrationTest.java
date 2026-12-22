@@ -59,7 +59,7 @@ class RideMarketplaceIntegrationTest {
                 "kind", "OFFER", "campus", "CENTRE", "toCampus", true,
                 "point", Map.of("latitude", 31.632123, "longitude", -8.011123),
                 "departure", OffsetDateTime.now().plusHours(1).toString(),
-                "seats", 2, "vehicle", "CAR", "vehicleId", vehicle));
+                "seats", 2, "vehicle", "CAR", "vehicleId", vehicle, "pricePerSeat", 15));
         exchange(HttpMethod.POST, "/listings", other, input, HttpStatus.BAD_REQUEST);
         input.put("seats", 3);
         exchange(HttpMethod.POST, "/listings", driver, input, HttpStatus.BAD_REQUEST);
@@ -265,7 +265,7 @@ class RideMarketplaceIntegrationTest {
         return exchange(HttpMethod.POST, "/listings", token, Map.of(
                 "kind", kind, "campus", "CENTRE", "toCampus", true, "point", point,
                 "departure", OffsetDateTime.now().plusHours(1).toString(),
-                "seats", seats, "vehicle", "CAR", "notes", "Test listing"), HttpStatus.OK)
+                "seats", seats, "vehicle", "CAR", "notes", "Test listing", "pricePerSeat", 15), HttpStatus.OK)
                 .path("id").asText();
     }
 
@@ -290,7 +290,7 @@ class RideMarketplaceIntegrationTest {
             Map<String, Object> input = Map.of("listing", Map.of(
                     "kind", kind, "campus", "TARGA", "toCampus", false, "point", point,
                     "departure", OffsetDateTime.now().plusHours(2).toString(), "seats", 2,
-                    "vehicle", "CAR", "notes", "Updated"), "revision", before.path("revision").asText());
+                    "vehicle", "CAR", "notes", "Updated", "pricePerSeat", 20), "revision", before.path("revision").asText());
             exchange(HttpMethod.PUT, path, other, input, HttpStatus.NOT_FOUND);
             exchange(HttpMethod.PUT, path, owner, input, HttpStatus.OK);
             exchange(HttpMethod.PUT, path, owner, input, HttpStatus.CONFLICT);
@@ -407,7 +407,7 @@ class RideMarketplaceIntegrationTest {
                 "listing", Map.of("kind", "OFFER", "campus", "CENTRE", "toCampus", true,
                         "point", Map.of("latitude", 31.632123, "longitude", -8.011123),
                         "departure", OffsetDateTime.now().plusHours(2).toString(), "seats", 4,
-                        "vehicle", "CAR", "notes", "Locked")), HttpStatus.CONFLICT);
+                        "vehicle", "CAR", "notes", "Locked", "pricePerSeat", 15)), HttpStatus.CONFLICT);
         var cancelFirst = CompletableFuture.runAsync(() -> exchange(HttpMethod.POST,
                 trip + "/actions/CANCEL", passenger, null, HttpStatus.OK));
         var cancelSecond = CompletableFuture.runAsync(() -> exchange(HttpMethod.POST,

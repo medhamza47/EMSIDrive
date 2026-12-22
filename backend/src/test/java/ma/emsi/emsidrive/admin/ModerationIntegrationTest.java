@@ -150,7 +150,7 @@ class ModerationIntegrationTest {
     private String publish(String token, String kind, String campus) {
         return call("POST", "/marketplace/listings", token, Map.of("kind", kind, "campus", campus, "toCampus", true,
                 "point", Map.of("latitude", 31.632123, "longitude", -8.011123),
-                "departure", OffsetDateTime.now().plusHours(2).toString(), "seats", 1, "vehicle", "CAR"), 200).path("id").asText();
+                "departure", OffsetDateTime.now().plusHours(2).toString(), "seats", 1, "vehicle", "CAR", "pricePerSeat", 15), 200).path("id").asText();
     }
     private JsonNode call(String method, String path, String token, Object body, int expected) {
         var headers = new HttpHeaders(); if (token != null) headers.setBearerAuth(token);

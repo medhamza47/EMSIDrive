@@ -220,7 +220,7 @@ class ScheduleIntegrationTest {
         offer(driver,day,"09:45","TARGA",true);
         call(HttpMethod.POST,"/marketplace/listings",driver,Map.of("kind","OFFER","campus","TARGA","toCampus",true,
                 "point",Map.of("latitude",31.632123,"longitude",-8.041123),
-                "departure",day.atTime(9,0).atZone(ScheduleService.ZONE).toOffsetDateTime().toString(),"seats",2,"vehicle","CAR"),HttpStatus.OK);
+                "departure",departure(day,"09:00"),"seats",2,"vehicle","CAR","pricePerSeat",15),HttpStatus.OK);
         var matches = call(HttpMethod.GET,"/schedules/matches",passenger,null,HttpStatus.OK);
         assertThat(matches.size()).isEqualTo(2);
         assertThat(matches.get(0).path("listing").path("id").asText()).isEqualTo(near);
@@ -252,9 +252,14 @@ class ScheduleIntegrationTest {
         var response = client.postForEntity("/api/v1/auth/register",Map.of("email",UUID.randomUUID()+"@emsi-edu.ma","password","TestPass123!","fullName","Schedule Test"),JsonNode.class);
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED); return response.getBody().path("accessToken").asText();
     }
+    /** Converts local time with PostgreSQL, whose time zone rules can be newer than the JDK's. */
+    String departure(LocalDate day, String hour) {
+        return jdbc.queryForObject("SELECT CAST(? AS timestamp) AT TIME ZONE 'Africa/Casablanca'",
+                OffsetDateTime.class, day.atTime(LocalTime.parse(hour))).toString();
+    }
     String offer(String token, LocalDate day, String hour, String campus, boolean toCampus) {
         return call(HttpMethod.POST,"/marketplace/listings",token,Map.of("kind","OFFER","campus",campus,"toCampus",toCampus,
-                "point",Map.of("latitude",31.632123,"longitude",-8.011123),"departure",day.atTime(LocalTime.parse(hour)).atZone(ScheduleService.ZONE).toOffsetDateTime().toString(),"seats",2,"vehicle","CAR","notes","Schedule integration test"),HttpStatus.OK).path("id").asText();
+                "point",Map.of("latitude",31.632123,"longitude",-8.011123),"departure",departure(day,hour),"seats",2,"vehicle","CAR","pricePerSeat",15,"notes","Schedule integration test"),HttpStatus.OK).path("id").asText();
     }
     JsonNode call(HttpMethod method,String path,String token,Object body,HttpStatus expected) {
         var headers = new HttpHeaders(); if (token != null) headers.setBearerAuth(token);
