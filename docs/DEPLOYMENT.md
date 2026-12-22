@@ -52,6 +52,18 @@ If the new version does not start or fails the smoke test, the script puts the p
 one back and exits with an error. To go back by hand, deploy the previous version again.
 Database migrations are not undone, so they must stay compatible with the previous version.
 
+## Automatic deployment
+
+`.github/workflows/cd.yml` starts when CI succeeds on `main`:
+
+1. It builds both images and publishes them to GitHub Container Registry, tagged with the commit.
+2. It creates the infrastructure on the GitHub runner with Terraform, then runs `deploy.sh staging`
+   with these images. The run fails if the application does not start or answer.
+
+The team has no permanent server, so this staging disappears at the end of the run. Production
+is a decision: someone runs `deploy/deploy.sh production <commit SHA> <prefix>` with the images
+that passed staging.
+
 ## Look inside
 
 ```bash
