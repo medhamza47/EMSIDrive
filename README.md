@@ -72,6 +72,17 @@ shown in Prometheus, no message is sent yet.
 Terraform creates a local cluster with a staging and a production environment, and
 `deploy/deploy.sh` installs a version there. See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md).
 
+## Quality and pipelines
+
+- **CI** (`.github/workflows/ci.yml`): on every push and pull request, builds and tests the API,
+  the admin site and the mobile application, then runs SonarQube. Reports are attached to the run.
+- **CD** (`.github/workflows/cd.yml`): after a successful CI on `main`, publishes the images and
+  installs them in a staging environment.
+- `scripts/quality.sh` runs the same SonarQube analysis on your computer.
+
+Planning is in [`docs/BACKLOG.md`](./docs/BACKLOG.md), design in [`docs/conception`](./docs/conception)
+and [`EMSIDrive_maquettes_mobile.html`](./EMSIDrive_maquettes_mobile.html).
+
 ## Contribution workflow
 
 Create a focused branch from `main`, make a meaningful commit, and push it for
