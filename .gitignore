@@ -8,7 +8,6 @@ release.properties
 # Node
 node_modules/
 dist/
-build/
 *.tsbuildinfo
 
 # Flutter / Dart
@@ -27,19 +26,35 @@ build/
 .project
 .factorypath
 
-# OS
+# Operating system
 .DS_Store
 Thumbs.db
 
-# Environment / secrets
+# Environment and secrets
 .env
 .env.local
-docs/report-preview/
+!.env.example
 google-services.json
 GoogleService-Info.plist
 firebase-service-account*.json
 **/*firebase-adminsdk*.json
 *.log
 
-# Private presentation bundles (include the team's local AI configuration).
+# Local/private artifacts
+docs/report-preview/
 handoff/
+
+
+# Coverage reports
+coverage/
+
+# Terraform: the state contains the generated secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+deploy/terraform/kubeconfig
+
+# SonarQube reports
+quality-measures.json
+quality-issues.json
+quality-report.md

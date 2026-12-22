@@ -8,14 +8,14 @@ import { Component, input, output } from '@angular/core';
       <button
         class="secondary"
         [disabled]="loading() || page() === 0"
-        (click)="change.emit(page() - 1)"
+        (click)="pageChange.emit(page() - 1)"
       >
         Précédent
       </button>
       <button
         class="secondary"
         [disabled]="loading() || (page() + 1) * 20 >= total()"
-        (click)="change.emit(page() + 1)"
+        (click)="pageChange.emit(page() + 1)"
       >
         Suivant
       </button>
@@ -26,5 +26,5 @@ export class Pager {
   total = input.required<number>();
   page = input.required<number>();
   loading = input(false);
-  change = output<number>();
+  pageChange = output<number>();
 }

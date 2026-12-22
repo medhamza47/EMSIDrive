@@ -7,6 +7,9 @@ spring:
       max-request-size: 9MB
   application:
     name: emsidrive-api
+  autoconfigure:
+    # Accounts come from the database: skip Spring's default user, whose password goes to the logs.
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/emsidrive}
@@ -87,7 +90,21 @@ logging:
     org.springframework.http.converter: INFO
 
 management:
+  # Metrics stay off the public port. The containers serve them on a private port with
+  # MANAGEMENT_SERVER_PORT and MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE.
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    # A mail outage must not make the orchestrator restart the API.
+    mail:
+      enabled: false
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: {app: api}
+  ports:
+    - {name: http, port: 8080}
+---
+# Headless: Prometheus finds every replica through DNS.
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-metrics
+spec:
+  clusterIP: None
+  selector: {app: api}
+  ports:
+    - {name: metrics, port: 9090}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 1
+  strategy:
+    # The new version must be ready before the old one stops.
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app: api}
+  template:
+    metadata:
+      labels: {app: api}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: emsidrive-api
+          env:
+            - {name: DB_URL, value: "jdbc:postgresql://postgres:5432/emsidrive"}
+            - {name: DB_USERNAME, value: emsidrive}
+            - {name: SPRING_MAIL_HOST, value: mailpit}
+            - {name: SPRING_MAIL_PORT, value: "1025"}
+            - {name: MANAGEMENT_SERVER_PORT, value: "9090"}
+            - {name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE, value: "health,prometheus"}
+            - {name: LOGGING_STRUCTURED_FORMAT_CONSOLE, value: logstash}
+          envFrom:
+            - secretRef: {name: emsidrive-secrets}
+            # Optional keys of outside services, such as BREVO_API_KEY.
+            - secretRef: {name: emsidrive-external, optional: true}
+          ports: [{containerPort: 8080}, {containerPort: 9090}]
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: 9090}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: 9090}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: 9090}
+            periodSeconds: 15
+          # Keep answering while Kubernetes stops sending traffic here.
+          lifecycle:
+            preStop:
+              sleep: {seconds: 8}
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}

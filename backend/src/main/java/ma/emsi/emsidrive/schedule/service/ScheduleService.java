@@ -112,7 +112,8 @@ public class ScheduleService {
         Campus preferredCampus = preference == null ? null : Campus.valueOf(preference);
         var now = Instant.now();
         var candidates = jdbc.queryForList("""
-                SELECT o.id, o.departure_time, o.origin_label, o.destination_label
+                SELECT o.id, o.departure_time AT TIME ZONE 'Africa/Casablanca' local_departure,
+                    o.origin_label, o.destination_label
                 FROM ride_offers o JOIN users u ON u.id = o.driver_id
                 WHERE o.marketplace AND o.status = 'OPEN' AND o.available_seats > 0
                   AND u.enabled AND o.driver_id <> ? AND o.departure_time > ? AND o.departure_time < ?
@@ -123,8 +124,8 @@ public class ScheduleService {
                 OffsetDateTime.ofInstant(now.plus(Duration.ofDays(7)), ZoneOffset.UTC), user);
         var result = new ArrayList<Suggestion>();
         for (var row : candidates) {
-            Instant instant = ((java.sql.Timestamp) row.get("departure_time")).toInstant();
-            var departure = instant.atZone(ZONE);
+            // Local time comes from PostgreSQL, like ScheduleMatchingService: the JDK's zone rules can be older.
+            var departure = ((java.sql.Timestamp) row.get("local_departure")).toLocalDateTime();
             LocalDate date = departure.toLocalDate();
             if (date.isBefore(schedule.validFrom()) || date.isAfter(schedule.validUntil())) continue;
             var day = schedule.slots().stream().filter(s -> s.weekday() == date.getDayOfWeek().getValue())
@@ -135,7 +136,7 @@ public class ScheduleService {
             boolean fromCampus = matchesCampus(last.campus() == null ? preferredCampus : last.campus(), row.get("origin_label"));
             if (!toCampus && !fromCampus) continue;
             LocalTime course = toCampus ? first.startTime() : last.endTime();
-            long gap = Duration.between(departure, date.atTime(course).atZone(ZONE)).toMinutes();
+            long gap = Duration.between(departure, date.atTime(course)).toMinutes();
             if (!matches(toCampus, gap, commuteMinutes, marginMinutes)) continue;
             result.add(new Suggestion(marketplace.listing(user, Kind.OFFER, (UUID) row.get("id")), date,
                     toCampus, course, (int) gap));

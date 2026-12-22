@@ -75,14 +75,16 @@ public class DemoRideService {
             jdbc.update("""
                     INSERT INTO ride_offers(id,driver_id,origin_label,destination_label,origin_latitude,origin_longitude,
                         destination_latitude,destination_longitude,departure_time,available_seats,vehicle_preference,notes,marketplace)
-                    VALUES (?,?,?,?,?,?,?,?,?,?, 'CAR','[TEST] Offre fictive pour tester la réservation.',true)
+                    VALUES (?,?,?,?,?,?,?,?,CAST(? AS timestamp) AT TIME ZONE 'Africa/Casablanca',?, 'CAR','[TEST] Offre fictive pour tester la réservation.',true)
                     ON CONFLICT(id) DO UPDATE SET origin_label=excluded.origin_label,destination_label=excluded.destination_label,
                         origin_latitude=excluded.origin_latitude,origin_longitude=excluded.origin_longitude,
                         destination_latitude=excluded.destination_latitude,destination_longitude=excluded.destination_longitude,
                         departure_time=excluded.departure_time
                     WHERE NOT EXISTS(SELECT 1 FROM bookings b WHERE b.ride_offer_id=ride_offers.id)
                     """, offer, driver, toCampus ? "Marrakech" : campus, toCampus ? campus : "Marrakech",
-                    origin.latitude(), origin.longitude(), destination.latitude(), destination.longitude(), departure.toOffsetDateTime(), index + 1);
+                    origin.latitude(), origin.longitude(), destination.latitude(), destination.longitude(),
+                    // PostgreSQL applies the zone, as the matching query does: its rules can be newer than the JDK's.
+                    departure.toLocalDateTime(), index + 1);
             ids.add(offer);
         }
         return ids;

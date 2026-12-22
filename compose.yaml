@@ -1,0 +1,85 @@
+# Whole EMSIDrive stack: PostgreSQL, API, admin site and a local mail inbox.
+#   cp .env.example .env    (then change the two secrets)
+#   docker compose up --build --wait
+# For day-to-day backend work, backend/docker-compose.yml only starts the database and Mailpit.
+name: emsidrive-stack
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: emsidrive
+      POSTGRES_USER: emsidrive
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U emsidrive -d emsidrive"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8092}:8025"
+    networks: [web]
+
+  api:
+    image: ${API_IMAGE:-emsidrive-api:local}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/emsidrive
+      DB_USERNAME: emsidrive
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env first}
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: "1025"
+    ports:
+      - "${API_PORT:-8090}:8080"
+    networks: [web, data]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+
+  admin:
+    image: ${ADMIN_IMAGE:-emsidrive-admin:local}
+    build:
+      context: admin-web
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: http://api:8080
+    ports:
+      - "${ADMIN_PORT:-8091}:8080"
+    networks: [web]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  web:
+  # No route to the outside: only the API can reach the database.
+  data:
+    internal: true
+
+volumes:
+  postgres-data:

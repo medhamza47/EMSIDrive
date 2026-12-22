@@ -1,0 +1,30 @@
+groups:
+  - name: emsidrive
+    rules:
+      - alert: ApiDown
+        expr: up{job="emsidrive-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: The {{ $labels.environment }} API has not answered for 1 minute
+      - alert: HighErrorRate
+        expr: |
+          sum by (environment) (rate(http_server_requests_seconds_count{job="emsidrive-api",status=~"5.."}[5m]))
+            / sum by (environment) (rate(http_server_requests_seconds_count{job="emsidrive-api"}[5m])) > 0.05
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: More than 5 % of requests fail with a server error
+      - alert: SlowRequests
+        expr: |
+          histogram_quantile(0.95, sum by (environment, le) (rate(http_server_requests_seconds_bucket{job="emsidrive-api"}[5m]))) > 1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: 5 % of requests take more than 1 second
+      - alert: DatabasePoolExhausted
+        expr: hikaricp_connections_pending{job="emsidrive-api"} > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Requests are waiting for a database connection
